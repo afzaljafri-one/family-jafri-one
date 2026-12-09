@@ -1,0 +1,637 @@
+const state = {
+  model: null,
+  activeBook: 'WELCOME',
+  activeMarriageId: null,
+  activeFocusUid: null,
+  showUrdu: false,
+  marriagesByPerson: new Map(),
+  bookOrder: {}
+};
+
+const BOOKS = [
+  { id: 'WELCOME', label: 'Welcome', rootUid: null, desc: 'Start the family story' },
+  { id: 'ORIGINS', label: '1. Origins (30)', rootUid: 'G1', desc: 'Where the Jafri family began' },
+  { id: 'TRUNK', label: '2. Central Trunk (11)', rootUid: 'K_31', desc: 'From Qazi Syed Ibraheem to Qazi Syed Shair Ali' },
+  { id: 'A', label: '3. Branch A (235)', rootUid: 'K_39.1', desc: 'Syed Sarfaraz Ali’s family' },
+  { id: 'B', label: '4. Branch B (189)', rootUid: 'K_39.2', desc: 'Syed Asad Ali’s family' },
+  { id: 'C', label: '5. Branch C (1)', rootUid: 'K_39.3', desc: 'Aleemun-nisa’s story' }
+];
+
+function escapeHtml(s) {
+  return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function formatNameWithLineage(p) {
+  if (!p) return '';
+  return p.lineageId
+    ? `${escapeHtml(p.name)} <span class="lineage-num">· ${escapeHtml(p.lineageId)}</span>`
+    : escapeHtml(p.name);
+}
+
+function getCharacterSvg(p) {
+  const isChild = !p.isCanonical ? false : ((state.marriagesByPerson.get(p.uid) || []).length === 0 && (p.generation || 0) >= 44);
+  const b = p.originBranch;
+  let robe = '#7c5326';
+  if (b === 'Branch A' || b === 'Central Trunk' || b === 'Origins') robe = p.gender === 'F' ? '#9f1239' : '#8b1e24';
+  else if (b === 'Branch B') robe = p.gender === 'F' ? '#166534' : '#15803d';
+  else if (b === 'Branch C') robe = '#b45309';
+
+  const headOverlay = p.gender === 'F'
+    ? `<path d="M23 56 Q22 20 45 20 Q68 20 67 56" fill="none" stroke="${robe}" stroke-width="6" stroke-linecap="round"/>`
+    : (p.gender === 'M' && p.generation && p.generation <= 41
+      ? `<path d="M29 31 Q45 17 61 31 L60 35 Q45 31 30 35 Z" fill="${robe}" stroke="#f7e3ab" stroke-width="1.8"/>`
+      : `<path d="M30 35 Q33 21 45 21 Q57 21 60 35 Q52 29 45 30 Q38 29 30 35 Z" fill="#2a1b14"/>`);
+
+  const beard = p.gender === 'M' && !isChild && (p.generation || 0) <= 42
+    ? `<path d="M32 45 Q45 58 58 45 Q54 54 45 55 Q36 54 32 45 Z" fill="#2a1b14" opacity="0.82"/>`
+    : '';
+
+  return `
+    <svg width="78" height="78" viewBox="0 0 90 90" aria-label="Symbolic Storybook Illustration">
+      <circle cx="45" cy="45" r="42" fill="#f7ebd2" stroke="#d4a345" stroke-width="2"/>
+      <path d="M18 81 Q23 58 45 58 Q67 58 72 81 Z" fill="${robe}" stroke="#f7e3ab" stroke-width="2"/>
+      <rect x="40" y="51" width="10" height="9" rx="4" fill="#f1caa6"/>
+      <circle cx="45" cy="40" r="15" fill="#f1caa6" stroke="#b99352" stroke-width="1.4"/>
+      ${beard}
+      ${headOverlay}
+      <circle cx="39" cy="39" r="1.8" fill="#2c1406"/>
+      <circle cx="51" cy="39" r="1.8" fill="#2c1406"/>
+      <path d="M39.5 46 Q45 50 50.5 46" fill="none" stroke="#7c2d12" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+  `;
+}
+
+function getFriendlyOriginTag(p) {
+  if (!p.isCanonical) return 'Married from outside the Jafri family';
+  if (p.originBranch === 'Branch A') return 'From Syed Sarfaraz Ali’s family';
+  if (p.originBranch === 'Branch B') return 'From Syed Asad Ali’s family';
+  if (p.originBranch === 'Branch C') return 'Aleemun-nisa’s family';
+  if (p.originBranch === 'Central Trunk') return 'From the Central Family Trunk';
+  return 'From the early Jafri family';
+}
+
+function getParentsLine(p) {
+  if (!p.isCanonical) return p.parentsText || '';
+  const f = p.fatherUid ? state.model.individuals[p.fatherUid] : null;
+  const m = p.motherUid ? state.model.individuals[p.motherUid] : null;
+  if (f && m) return `Child of ${f.name} & ${m.name}`;
+  if (f) return `Child of ${f.name}`;
+  if (m) return `Child of ${m.name}`;
+  if (p.canonicalParentUid && state.model.individuals[p.canonicalParentUid]) {
+    return `Child of ${state.model.individuals[p.canonicalParentUid].name}`;
+  }
+  return '';
+}
+
+function getExternalDetails(p) {
+  if (!p || p.isCanonical) return { parents: '', location: '' };
+  const parents = p.parentsText || '';
+  const locMatch = `${p.name} ${parents}`.match(/\((Aligarh|Umri|Amroha|Moradabad|Lucknow|Delhi|Rampur|Bijnor|Sambhal|Bareilly)\)/i);
+  return { parents, location: locMatch ? locMatch[1] : '' };
+}
+
+function renderPersonTile(p, roleLabel) {
+  const cls = p.originBranch === 'Branch A' ? 'branch-a' : (p.originBranch === 'Branch B' ? 'branch-b' : '');
+  const parentsLine = getParentsLine(p);
+  const ext = getExternalDetails(p);
+  return `
+    <article class="character-card ${cls}">
+      <div>${getCharacterSvg(p)}</div>
+      <div class="role-label">${escapeHtml(roleLabel)}</div>
+      <h3 class="char-name">${formatNameWithLineage(p)}</h3>
+      ${p.ur ? `<div class="char-urdu urdu urdu-block" lang="ur">${escapeHtml(p.ur)}</div>` : ''}
+      <div class="branch-pill">${escapeHtml(getFriendlyOriginTag(p))}</div>
+      ${parentsLine ? `<div class="char-parents">${escapeHtml(parentsLine)}</div>` : ''}
+      ${ext.location ? `<div class="char-parents"><strong>Location:</strong> ${escapeHtml(ext.location)}</div>` : ''}
+    </article>
+  `;
+}
+
+function renderCornerFiligree(posClass) {
+  return `
+    <svg class="corner-filigree ${posClass}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <path d="M6 58V18C6 11.4 11.4 6 18 6H58" stroke="#c59436" stroke-width="1.8"/>
+      <path d="M12 52V22C12 16.5 16.5 12 22 12H52" stroke="#d4a345" stroke-width="1.1" stroke-dasharray="3 2"/>
+      <path d="M18 18C26 18 28 24 22 28C16 32 18 40 24 40" stroke="#b88328" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M18 18C18 26 24 28 28 22C32 16 40 18 40 24" stroke="#b88328" stroke-width="1.4" stroke-linecap="round"/>
+      <circle cx="14" cy="14" r="3.2" fill="#d4a345"/>
+    </svg>
+  `;
+}
+
+function renderShieldCrest(color) {
+  return `
+    <svg viewBox="0 0 40 46" width="38" height="44" aria-hidden="true">
+      <path d="M20 3L35 9V22C35 32.5 28 40 20 43C12 40 5 32.5 5 22V9L20 3Z" fill="${color}" stroke="#d4a345" stroke-width="2"/>
+      <path d="M20 11L23 18L30 20L23 23L20 31L17 23L10 20L17 18Z" fill="#f7e3ab" opacity="0.9"/>
+    </svg>
+  `;
+}
+
+function renderHeritagePortrait(variant) {
+  const palette = variant === 'A'
+    ? { bg: '#f8e6e4', coat: '#8b1620', turban: '#a8202c', trim: '#e0b75e', female: false }
+    : variant === 'B'
+      ? { bg: '#e6f3ea', coat: '#166534', turban: '#1d7a42', trim: '#e0b75e', female: false }
+      : { bg: '#fbf0dc', coat: '#b46914', turban: '#d4943a', trim: '#f7e3ab', female: true };
+
+  if (palette.female) {
+    return `
+      <svg viewBox="0 0 56 56" width="54" height="54" aria-hidden="true">
+        <rect width="56" height="56" fill="${palette.bg}"/>
+        <path d="M12 56C12 40 20 34 28 34C36 34 44 40 44 56Z" fill="${palette.coat}"/>
+        <path d="M16 26C16 14 22 10 28 10C34 10 40 14 40 26L43 48H13L16 26Z" fill="${palette.turban}" opacity="0.92"/>
+        <circle cx="28" cy="24" r="8.5" fill="#eec7a5"/>
+        <path d="M24 23.5C24.5 23.5 25 23.5 25.2 23.8M30.8 23.8C31 23.5 31.5 23.5 32 23.5" stroke="#3b1d0f" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M25.5 27.5C27 28.8 29 28.8 30.5 27.5" stroke="#8b4232" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+        <path d="M17 20C21 15 35 15 39 20" stroke="${palette.trim}" stroke-width="1.5" fill="none"/>
+      </svg>
+    `;
+  }
+  return `
+    <svg viewBox="0 0 56 56" width="54" height="54" aria-hidden="true">
+      <rect width="56" height="56" fill="${palette.bg}"/>
+      <path d="M10 56C11 41 19 35 28 35C37 35 45 41 46 56Z" fill="${palette.coat}"/>
+      <path d="M28 36V56" stroke="${palette.trim}" stroke-width="1.6"/>
+      <circle cx="28" cy="25" r="8.8" fill="#e8be9a"/>
+      <path d="M20 26C21 32 24 35 28 35C32 35 35 32 36 26C33 28.5 23 28.5 20 26Z" fill="#3a2318"/>
+      <path d="M17 20C17 12 22 8 28 8C34 8 39 12 39 20C34 17 22 17 17 20Z" fill="${palette.turban}"/>
+      <path d="M19 16C24 13 32 13 37 16" stroke="${palette.trim}" stroke-width="1.4" fill="none"/>
+      <circle cx="25" cy="24" r="1" fill="#2c1406"/>
+      <circle cx="31" cy="24" r="1" fill="#2c1406"/>
+    </svg>
+  `;
+}
+
+function renderWelcome() {
+  document.getElementById('storyProgress').textContent = 'Welcome · Illuminated Heritage Book';
+  const trunkRows = [
+    ['K_31'],
+    ['K_32'],
+    ['K_33.1', 'N_361'],
+    ['K_34'],
+    ['K_35'],
+    ['K_36.1', 'N_360'],
+    ['K_37.1', 'N_359'],
+    ['K_38']
+  ];
+
+  const renderTrunkBtn = (uid) => {
+    const p = state.model.individuals[uid];
+    if (!p) return '';
+    const isPatriarch = uid === 'K_38';
+    const seal = uid === 'K_31' ? '<span class="wax-seal" title="Generation 31">31</span>'
+      : uid === 'K_38' ? '<span class="wax-seal" title="Generation 38">38</span>' : '';
+    return `
+      <button type="button" class="hier-node ${isPatriarch ? 'patriarch' : ''}" data-jump-person="${escapeHtml(uid)}">
+        <span>${formatNameWithLineage(p)}${seal}</span>
+        ${p.ur ? `<div class="urdu urdu-block" style="font-size:0.9rem;color:#451a03;" lang="ur">${escapeHtml(p.ur)}</div>` : ''}
+      </button>
+    `;
+  };
+
+  document.getElementById('storybookPage').innerHTML = `
+    <div class="illuminated-book-shell">
+      <div class="illuminated-spread">
+        <section class="book-leaf left-leaf">
+          ${renderCornerFiligree('tl')}
+          ${renderCornerFiligree('bl')}
+          <div class="book-inner-frame">
+            <div class="chapter-eyebrow">An Illustrated Family Story</div>
+            <h2 class="chapter-title" style="font-size:1.85rem;text-align:center;">Let’s meet the Jafri family!</h2>
+            <p class="story-sub" style="text-align:center;margin-bottom:6px;">
+              Central Family Trunk · Generations 31–38 (11 People)
+            </p>
+            <button type="button" class="hier-origins-btn" data-open-book="ORIGINS">
+              ↑ Early Origins (Gen 1–30 · 30 People) — Tap to Open
+            </button>
+            <div class="vine-trunk">
+              <div class="vine-stem"></div>
+              ${trunkRows.map((row, idx) => `
+                <div class="hier-row">
+                  ${row.map(uid => renderTrunkBtn(uid)).join('')}
+                </div>
+                ${idx < trunkRows.length - 1 ? '<div class="vine-stem"></div>' : ''}
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="book-leaf right-leaf">
+          ${renderCornerFiligree('tr')}
+          ${renderCornerFiligree('br')}
+          <div class="book-inner-frame">
+            <div class="chapter-eyebrow">Three Main Family Branches</div>
+            <h3 class="chapter-title" style="font-size:1.4rem;text-align:center;margin-bottom:4px;">
+              From Qazi Syed Shair Ali · 38.(37.1)
+            </h3>
+            <p class="story-sub" style="text-align:center;">
+              Choose a branch crest below to explore one family at a time.
+            </p>
+
+            <div class="right-branch-stack">
+              <article class="branch-crest-card ba" data-open-book="A">
+                <div class="crest-shield">${renderShieldCrest('#8b1620')}</div>
+                <div class="crest-portrait">${renderHeritagePortrait('A')}</div>
+                <div class="crest-meta">
+                  <div class="role-label" style="color:#991b1b;">Branch A · 235 People</div>
+                  <h4 class="char-name">${formatNameWithLineage(state.model.individuals['K_39.1'])}</h4>
+                  <div class="char-urdu urdu urdu-block" lang="ur">سید سرفراز علی</div>
+                </div>
+                <button type="button" class="crest-btn ba" data-open-book="A">Family Tree →</button>
+              </article>
+
+              <article class="branch-crest-card bb" data-open-book="B">
+                <div class="crest-shield">${renderShieldCrest('#166534')}</div>
+                <div class="crest-portrait">${renderHeritagePortrait('B')}</div>
+                <div class="crest-meta">
+                  <div class="role-label" style="color:#166534;">Branch B · 189 People</div>
+                  <h4 class="char-name">${formatNameWithLineage(state.model.individuals['K_39.2'])}</h4>
+                  <div class="char-urdu urdu urdu-block" lang="ur">سید اسد علی</div>
+                </div>
+                <button type="button" class="crest-btn bb" data-open-book="B">Family Tree →</button>
+              </article>
+
+              <article class="branch-crest-card bc" data-open-book="C">
+                <div class="crest-shield">${renderShieldCrest('#b46914')}</div>
+                <div class="crest-portrait">${renderHeritagePortrait('C')}</div>
+                <div class="crest-meta">
+                  <div class="role-label" style="color:#92400e;">Branch C · 1 Person</div>
+                  <h4 class="char-name">${formatNameWithLineage(state.model.individuals['K_39.3'])}</h4>
+                  <div class="char-urdu urdu urdu-block" lang="ur">علم النساء</div>
+                </div>
+                <button type="button" class="crest-btn bc" data-open-book="C">Family Tree →</button>
+              </article>
+            </div>
+
+            <div class="book-spread-hint">
+              Tap any ancestor plaque on the left or any branch crest above to turn the page into their story.
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  `;
+}
+
+function renderFamilyPage() {
+  const m = state.model.marriages[state.activeMarriageId];
+  if (!m) {
+    // Leaf person with no marriage/children
+    const p = state.model.individuals[state.activeFocusUid];
+    if (!p) { renderWelcome(); return; }
+    const parentUid = p.fatherUid || p.motherUid || p.canonicalParentUid;
+    document.getElementById('storyProgress').textContent = `${p.originBranch}`;
+    document.getElementById('storybookPage').innerHTML = `
+      <div class="illuminated-book-shell">
+        <div class="illuminated-spread">
+          <section class="book-leaf left-leaf">
+            ${renderCornerFiligree('tl')}
+            ${renderCornerFiligree('bl')}
+            <div class="book-inner-frame">
+              ${parentUid ? `<div class="up-nav-wrap"><button type="button" class="up-btn" data-jump-person="${escapeHtml(parentUid)}">↑ Back to ${escapeHtml(state.model.individuals[parentUid]?.name || 'Parents')}</button></div>` : ''}
+              <div class="chapter-head">
+                <div class="chapter-eyebrow">${escapeHtml(p.originBranch)}</div>
+                <h2 class="chapter-title">Meet ${escapeHtml(p.name)}</h2>
+                <p class="story-sub">This family chapter features ${escapeHtml(p.name)}.</p>
+              </div>
+              <div class="single-stage">
+                ${renderPersonTile(p, 'Family Member')}
+              </div>
+            </div>
+          </section>
+
+          <section class="book-leaf right-leaf">
+            ${renderCornerFiligree('tr')}
+            ${renderCornerFiligree('br')}
+            <div class="book-inner-frame">
+              <div class="chapter-eyebrow">Family Archive Note</div>
+              <h3 class="chapter-title" style="font-size:1.4rem;text-align:center;">Next Generation</h3>
+              <p class="story-sub" style="text-align:center;margin:18px 0;">
+                No marriage or children are recorded for ${escapeHtml(p.name)} in the family archive.
+              </p>
+              <div class="page-nav">
+                <button type="button" class="nav-btn prev" data-open-book="WELCOME">← Back to Books</button>
+                ${parentUid ? `<button type="button" class="nav-btn next" data-jump-person="${escapeHtml(parentUid)}">Back to Parents ↑</button>` : ''}
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  const p1 = state.model.individuals[m.partner1Uid];
+  const p2 = m.partner2Uid ? state.model.individuals[m.partner2Uid] : null;
+  const kids = m.childrenUids.map(u => state.model.individuals[u]).filter(Boolean);
+
+  // Check if p1 has multiple marriages
+  const allMarriagesForP1 = state.marriagesByPerson.get(p1.uid) || [];
+
+  const bookList = state.bookOrder[state.activeBook] || [];
+  const idx = bookList.indexOf(m.marriageId);
+  const prevId = idx > 0 ? bookList[idx - 1] : null;
+  const nextId = idx >= 0 && idx + 1 < bookList.length ? bookList[idx + 1] : null;
+
+  document.getElementById('storyProgress').textContent = idx >= 0
+    ? `Family ${idx + 1} of ${bookList.length}`
+    : `${p1.originBranch}`;
+
+  const bothInTreeWithLineage = Boolean(p1 && p2 && p1.isCanonical && p2.isCanonical && p1.lineageId && p2.lineageId);
+  const bothCanonical = Boolean(p1 && p2 && p1.isCanonical && p2.isCanonical);
+  let badgeText = 'Family Story';
+  let storyLead = '';
+  if (bothInTreeWithLineage && m.marriageType === 'cross-branch') {
+    badgeText = 'Married in the same family · Their families came together';
+    storyLead = `Meet ${p1.name} and ${p2.name}. Both are in the Jafri family tree with lineage numbers — they came from two parts of the family and got married!`;
+  } else if (bothInTreeWithLineage && m.marriageType === 'same-bloodline') {
+    badgeText = 'Married in the same family';
+    storyLead = `Meet ${p1.name} and ${p2.name}. Both are in the Jafri family tree with lineage numbers and got married!`;
+  } else if (bothCanonical) {
+    badgeText = 'Married in the same family';
+    storyLead = `Meet ${p1.name} and ${p2.name}. Both are in the Jafri family tree and got married.`;
+  } else if (p2) {
+    badgeText = allMarriagesForP1.length > 1
+      ? `Marriage ${m.marriageOrder} of ${allMarriagesForP1.length} · Married outside the family`
+      : 'Married outside the Jafri family';
+    const ext = getExternalDetails(p2);
+    const detailBits = [ext.parents, ext.location ? `from ${ext.location}` : ''].filter(Boolean).join(' · ');
+    storyLead = `Meet ${p1.name} and ${p2.name}. ${p2.name}${detailBits ? ` (${detailBits})` : ''} is not in the Jafri family tree (married from outside the family).`;
+  } else {
+    badgeText = 'Parent & Children';
+    storyLead = `Meet ${p1.name}.`;
+  }
+
+  const parentJumpUid = p1.fatherUid || p1.motherUid || p1.canonicalParentUid;
+  const unverifiedWarn = m.verificationStatus && m.verificationStatus.includes('Requires Verification')
+    ? `<div class="unverified-banner">Note: This family record requires verification in the source archive (${escapeHtml(m.note || 'details not separated in the source')}).</div>`
+    : '';
+
+  const multiMarriageSwitcher = allMarriagesForP1.length > 1 ? `
+    <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+      ${allMarriagesForP1.map(mid => {
+        const om = state.model.marriages[mid];
+        const osp = om.partner2Uid ? state.model.individuals[om.partner2Uid] : null;
+        return `<button type="button" class="journey-dot ${mid === m.marriageId ? 'active' : ''}" data-open-marriage="${mid}">Marriage ${om.marriageOrder}: ${escapeHtml(osp?.name || 'Spouse')}</button>`;
+      }).join('')}
+    </div>
+  ` : '';
+
+  const roleOf = (p) => p.gender === 'F' ? 'Mother / Wife' : (p.gender === 'M' ? 'Father / Husband' : 'Parent / Spouse');
+  const missingSpouseRole = p1.gender === 'M' ? 'Mother / Wife' : (p1.gender === 'F' ? 'Father / Husband' : 'Spouse');
+  const missingSpouseCard = `
+    <article class="character-card unrecorded-spouse">
+      <div style="font-size:2rem;line-height:1;margin:8px 0 6px;color:#8b5a1e;" aria-hidden="true">📜</div>
+      <div class="role-label">${escapeHtml(missingSpouseRole)}</div>
+      <h3 class="char-name" style="font-size:1rem;color:#6b4423;">Not recorded in the family archive</h3>
+      <div class="char-parents">Original 58-page family record does not list this spouse’s name.</div>
+    </article>
+  `;
+  const coupleStageHtml = p2 ? `
+    <div class="couple-stage">
+      ${renderPersonTile(p1, roleOf(p1))}
+      <div class="marriage-heart">
+        <div class="heart-medallion" aria-hidden="true">♥</div>
+        <div class="married-caption">Married</div>
+      </div>
+      ${renderPersonTile(p2, roleOf(p2))}
+    </div>
+  ` : `
+    <div class="couple-stage">
+      ${renderPersonTile(p1, roleOf(p1))}
+      <div class="marriage-heart">
+        <div class="heart-medallion" aria-hidden="true">♥</div>
+        <div class="married-caption">Family</div>
+      </div>
+      ${missingSpouseCard}
+    </div>
+  `;
+
+  const childrenHtml = kids.length ? `
+    <div class="children-banner">↓ Their ${kids.length === 1 ? 'Child' : `Children (${kids.length} Brothers & Sisters)`}</div>
+    <div class="children-row">
+      ${kids.map((k, i) => {
+        const kMarriages = state.marriagesByPerson.get(k.uid) || [];
+        const kFirst = kMarriages.length ? state.model.marriages[kMarriages[0]] : null;
+        const kSpouse = kFirst && kFirst.partner2Uid
+          ? state.model.individuals[kFirst.partner1Uid === k.uid ? kFirst.partner2Uid : kFirst.partner1Uid]
+          : null;
+        const totalKChildren = kMarriages.reduce((sum, mid) => sum + state.model.marriages[mid].childrenUids.length, 0);
+        return `
+          <article class="child-story-card clickable" data-jump-person="${escapeHtml(k.uid)}">
+            <div>
+              <div>${getCharacterSvg(k)}</div>
+              <div class="role-label">Child ${i + 1}</div>
+              <h3 class="char-name" style="font-size:1.2rem;">${formatNameWithLineage(k)}</h3>
+              ${k.ur ? `<div class="char-urdu urdu urdu-block" style="font-size:1.15rem;" lang="ur">${escapeHtml(k.ur)}</div>` : ''}
+              ${kSpouse ? `<div style="font-size:0.8rem;color:#6b4423;margin-top:4px;">${kSpouse.isCanonical ? 'Married in same family' : 'Married outside family'}: ${escapeHtml(kSpouse.name)}${kSpouse.lineageId ? ` · ${escapeHtml(kSpouse.lineageId)}` : ''}${!kSpouse.isCanonical && kSpouse.parentsText ? ` (${escapeHtml(kSpouse.parentsText)})` : ''}</div>` : ''}
+              ${totalKChildren > 0 ? `<div class="branch-pill">${totalKChildren} ${totalKChildren === 1 ? 'child' : 'children'}</div>` : ''}
+            </div>
+            <button type="button" class="tap-cta" data-jump-person="${escapeHtml(k.uid)}">
+              ${kMarriages.length ? `Meet ${escapeHtml(k.name.split(' ')[0])}’s family →` : `View ${escapeHtml(k.name.split(' ')[0])} →`}
+            </button>
+          </article>
+        `;
+      }).join('')}
+    </div>
+  ` : `<p class="story-sub" style="text-align:center;margin:16px 0;">No children are recorded for this couple in the family archive.</p>`;
+
+  document.getElementById('storybookPage').innerHTML = `
+    <div class="illuminated-book-shell">
+      <div class="illuminated-spread">
+        <section class="book-leaf left-leaf">
+          ${renderCornerFiligree('tl')}
+          ${renderCornerFiligree('bl')}
+          <div class="book-inner-frame">
+            ${parentJumpUid ? `<div class="up-nav-wrap"><button type="button" class="up-btn" data-jump-person="${escapeHtml(parentJumpUid)}">↑ Back to ${escapeHtml(state.model.individuals[parentJumpUid]?.name || 'Parents')}</button></div>` : ''}
+
+            <div class="chapter-head" style="margin-bottom:12px;">
+              <div class="chapter-eyebrow">${escapeHtml(badgeText)}</div>
+              <h2 class="chapter-title" style="font-size:1.55rem;">Meet ${escapeHtml(p1.name)}${p2 ? ` &amp; ${escapeHtml(p2.name)}` : ''}</h2>
+              <p class="story-lead" style="font-size:0.98rem;">${escapeHtml(storyLead)}</p>
+            </div>
+
+            ${multiMarriageSwitcher}
+            ${unverifiedWarn}
+            ${coupleStageHtml}
+          </div>
+        </section>
+
+        <section class="book-leaf right-leaf">
+          ${renderCornerFiligree('tr')}
+          ${renderCornerFiligree('br')}
+          <div class="book-inner-frame">
+            <div class="chapter-eyebrow">The Next Generation</div>
+            ${childrenHtml}
+
+            <div class="page-nav">
+              <button type="button" class="nav-btn prev" id="btnPrev" ${prevId ? `data-open-marriage="${prevId}"` : `data-open-book="WELCOME"`}>
+                ${prevId ? '← Previous Family' : '← Welcome Page'}
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  `;
+}
+
+function renderBookTabs() {
+  document.getElementById('bookTabs').innerHTML = BOOKS.map(b => `
+    <button type="button" class="journey-dot ${state.activeBook === b.id ? 'active' : ''}" data-open-book="${b.id}">
+      ${escapeHtml(b.label)}
+    </button>
+  `).join('');
+}
+
+function openBook(bookId) {
+  state.activeBook = bookId;
+  renderBookTabs();
+  if (bookId === 'WELCOME') {
+    state.activeMarriageId = null;
+    state.activeFocusUid = null;
+    renderWelcome();
+    return;
+  }
+  const book = BOOKS.find(b => b.id === bookId);
+  const list = state.bookOrder[bookId] || [];
+  if (list.length) {
+    state.activeMarriageId = list[0];
+    state.activeFocusUid = null;
+  } else if (book?.rootUid) {
+    state.activeMarriageId = null;
+    state.activeFocusUid = book.rootUid;
+  }
+  renderFamilyPage();
+}
+
+function jumpToPerson(uid) {
+  const p = state.model.individuals[uid];
+  if (!p) return;
+  // Switch book tab to match person's branch
+  const bMap = { 'Origins': 'ORIGINS', 'Central Trunk': 'TRUNK', 'Branch A': 'A', 'Branch B': 'B', 'Branch C': 'C' };
+  const targetBook = bMap[p.originBranch] || state.activeBook;
+  if (targetBook && targetBook !== 'WELCOME') state.activeBook = targetBook;
+  renderBookTabs();
+
+  const mids = state.marriagesByPerson.get(uid) || [];
+  if (mids.length) {
+    state.activeMarriageId = mids[0];
+    state.activeFocusUid = null;
+  } else {
+    state.activeMarriageId = null;
+    state.activeFocusUid = uid;
+  }
+  renderFamilyPage();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function buildBookOrders() {
+  const roots = { ORIGINS: 'G1', TRUNK: 'K_31', A: 'K_39.1', B: 'K_39.2', C: 'K_39.3' };
+  for (const [bookId, rootUid] of Object.entries(roots)) {
+    const order = [];
+    const seenM = new Set();
+    const seenU = new Set();
+    const q = [rootUid];
+    while (q.length) {
+      const u = q.shift();
+      if (seenU.has(u)) continue;
+      seenU.add(u);
+      const p = state.model.individuals[u];
+      if (!p) continue;
+      if (bookId === 'ORIGINS' && p.generation > 30) continue;
+      if (bookId === 'TRUNK' && (p.generation < 31 || p.generation > 38)) continue;
+
+      const mids = state.marriagesByPerson.get(u) || [];
+      for (const mid of mids) {
+        if (!seenM.has(mid)) {
+          seenM.add(mid);
+          order.push(mid);
+          for (const cid of state.model.marriages[mid].childrenUids) q.push(cid);
+        }
+      }
+    }
+    state.bookOrder[bookId] = order;
+  }
+}
+
+async function init() {
+  const resp = await fetch('./storybook-model.json');
+  state.model = await resp.json();
+
+  for (const [mid, m] of Object.entries(state.model.marriages)) {
+    if (m.partner1Uid) {
+      if (!state.marriagesByPerson.has(m.partner1Uid)) state.marriagesByPerson.set(m.partner1Uid, []);
+      state.marriagesByPerson.get(m.partner1Uid).push(mid);
+    }
+    if (m.partner2Uid) {
+      if (!state.marriagesByPerson.has(m.partner2Uid)) state.marriagesByPerson.set(m.partner2Uid, []);
+      state.marriagesByPerson.get(m.partner2Uid).push(mid);
+    }
+  }
+
+  buildBookOrders();
+  document.body.classList.add('hide-urdu');
+  renderBookTabs();
+  renderWelcome();
+
+  document.body.addEventListener('click', (e) => {
+    const bookBtn = e.target.closest('[data-open-book]');
+    if (bookBtn) {
+      openBook(bookBtn.dataset.openBook);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    const marBtn = e.target.closest('[data-open-marriage]');
+    if (marBtn) {
+      state.activeMarriageId = marBtn.dataset.openMarriage;
+      state.activeFocusUid = null;
+      renderFamilyPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    const jumpBtn = e.target.closest('[data-jump-person]');
+    if (jumpBtn) {
+      jumpToPerson(jumpBtn.dataset.jumpPerson);
+    }
+  });
+
+  document.getElementById('btnToggleUrdu').addEventListener('click', (e) => {
+    state.showUrdu = !state.showUrdu;
+    document.body.classList.toggle('hide-urdu', !state.showUrdu);
+    e.target.classList.toggle('on', state.showUrdu);
+    e.target.setAttribute('aria-pressed', String(state.showUrdu));
+    e.target.textContent = `Urdu Names: ${state.showUrdu ? 'ON' : 'OFF'}`;
+  });
+
+  // Search across all canonical + external individuals
+  const sInp = document.getElementById('storySearch');
+  const sDrop = document.getElementById('storySearchResults');
+  sInp.addEventListener('input', () => {
+    const q = sInp.value.trim().toLowerCase();
+    if (!q) { sDrop.hidden = true; return; }
+    const hits = Object.values(state.model.individuals).filter(p =>
+      p.name.toLowerCase().includes(q)
+      || (p.ur && p.ur.includes(q))
+      || (p.lineageId && p.lineageId.toLowerCase().includes(q))
+    ).slice(0, 20);
+
+    sDrop.innerHTML = hits.map(p => `
+      <button type="button" class="search-item" data-search-uid="${escapeHtml(p.uid)}">
+        <strong>${escapeHtml(p.name)}</strong>${p.lineageId ? ` <span class="lineage-num">· ${escapeHtml(p.lineageId)}</span>` : ''}
+        <div style="font-size:0.7rem;color:#6b4423;">${escapeHtml(p.originBranch)}</div>
+      </button>
+    `).join('') || `<div class="search-item">No matching person</div>`;
+    sDrop.hidden = false;
+  });
+
+  sDrop.addEventListener('click', (e) => {
+    const item = e.target.closest('[data-search-uid]');
+    if (!item) return;
+    sDrop.hidden = true;
+    jumpToPerson(item.dataset.searchUid);
+  });
+}
+
+init();

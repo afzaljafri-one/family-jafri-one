@@ -1,0 +1,19 @@
+{
+  "manifestVersion": "1.0.0",
+  "generatedAt": "2026-12-04T09:05:51.093Z",
+  "algorithm": "SHA-256",
+  "recordCount": 466,
+  "sourceCount": 4,
+  "urduPendingCount": 264,
+  "timelineEventsCount": 38,
+  "files": {
+    "jafri-genealogy.json": {
+      "sha256": "f04bcc96560387585cfb7dc19ada51e07afb95abfc6304711dac09535fe0263a",
+      "bytes": 706339
+    },
+    "jafri-family-tree.ged": {
+      "sha256": "5bfbb4b607b34fe6176021562948ca238cb5fdd23f339f0f7bfda042ebadcd6b",
+      "bytes": 111593
+    }
+  }
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Jafri Family Storybook — Complete Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=20261209g" />
+</head>
+<body>
+  <header class="storybook-header">
+    <div class="brand-area">
+      <div class="book-emblem" aria-hidden="true">📖</div>
+      <div>
+        <h1 class="book-title">The Jafri Family Storybook</h1>
+        <div class="book-subtitle">Complete Family Edition · Ages 5–7 &amp; Family Readers</div>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <input
+        type="search"
+        id="storySearch"
+        class="search-input"
+        placeholder="Find a person by name or number..."
+        autocomplete="off"
+        aria-label="Find a person in the storybook"
+      />
+      <div id="storySearchResults" class="search-dropdown" hidden></div>
+    </div>
+
+    <div class="header-controls">
+      <button type="button" id="btnToggleUrdu" class="pill-toggle" aria-pressed="false">
+        Urdu Names: OFF
+      </button>
+      <a href="./archive/" target="_blank" rel="noopener" class="pill-link">
+        Adult / Historical Archive ↗
+      </a>
+    </div>
+  </header>
+
+  <nav class="journey-bar" aria-label="Storybook Sections">
+    <div id="bookTabs" class="journey-dots"></div>
+    <div id="storyProgress" class="chapter-counter">Welcome</div>
+  </nav>
+
+  <main id="storybookPage" class="storybook-stage" aria-live="polite"></main>
+
+  <footer class="storybook-footer">
+    <span>Symbolic Storybook Artwork · Read-Only Family Archive · 466 Canonical People · ₹0 Edition</span>
+  </footer>
+
+  <script type="module" src="./app.js?v=20261209g"></script>
+</body>
+</html>

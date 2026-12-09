@@ -1,0 +1,3225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jafri Family Tree (Unified Shijrah) — jafri.one</title>
+  <meta name="description" content="Complete unified genealogical family tree (Shijrah / شجرہ نسب) of the Jafri family from Hazrat Ali (RA) across 45+ generations on one interactive page." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4e4c1;
+      --surface: #fffaf0;
+      --border: #c59b52;
+      --text: #3b1d0a;
+      --text-muted: #6b4423;
+      --primary: #5c1118;
+      --primary-dark: #3d090e;
+      --gold: #d4a345;
+      --gold-light: #f6e0a2;
+      --male-bg: linear-gradient(180deg, #fffdf7 0%, #f4e1b8 100%);
+      --male-border: #8b5a1e;
+      --male-text: #2c1406;
+      --female-bg: linear-gradient(180deg, #fffbe8 0%, #f8df94 100%);
+      --female-border: #b45309;
+      --female-text: #451a03;
+      --branch-a-bg: linear-gradient(180deg, #fff5eb 0%, #f5cfa0 100%);
+      --branch-a-border: #9a3412;
+      --branch-b-bg: linear-gradient(180deg, #f2fbf4 0%, #c8e6c9 100%);
+      --branch-b-border: #166534;
+      --branch-a4-bg: linear-gradient(180deg, #f0f9ff 0%, #bae6fd 100%);
+      --branch-a1-bg: linear-gradient(180deg, #fdf4ff 0%, #f5d0fe 100%);
+      --line-color: #8b5a1e;
+      --highlight: #dc2626;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .urdu {
+      font-family: 'Noto Naskh Arabic', 'Jameel Noori Nastaleeq', 'Geeza Pro', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 1.55;
+    }
+
+    /* Ornate Heritage Top Control Bar */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: linear-gradient(90deg, #3d090e 0%, #5c1118 50%, #3d090e 100%);
+      border-bottom: 2px solid var(--gold);
+      padding: 8px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 3px 14px rgba(44, 20, 6, 0.35);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--gold-light);
+      white-space: nowrap;
+    }
+
+    .brand-badge {
+      background: rgba(212, 163, 69, 0.2);
+      border: 1px solid var(--gold);
+      color: #fff6dc;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn {
+      background: linear-gradient(180deg, #fffaf0 0%, #f2dfb7 100%);
+      border: 1px solid var(--gold);
+      color: #3b1d0a;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.12s ease;
+    }
+
+    .btn:hover {
+      filter: brightness(0.96);
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #e5b95c 0%, #c68b2c 100%);
+      color: #2c1406;
+      border-color: #fff3d1;
+    }
+
+    .zoom-readout {
+      font-size: 0.78rem;
+      font-weight: 700;
+      min-width: 44px;
+      text-align: center;
+      color: var(--gold-light);
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 230px;
+      max-width: 340px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 7px 32px 7px 13px;
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      font-size: 0.84rem;
+      outline: none;
+      background: #fffdf7;
+      color: var(--text);
+    }
+
+    .search-input:focus {
+      box-shadow: 0 0 0 3px rgba(212, 163, 69, 0.35);
+    }
+
+    .search-input::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    .search-results {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: #fffdf7;
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(44, 20, 6, 0.25);
+      max-height: 360px;
+      overflow-y: auto;
+      z-index: 250;
+      display: none;
+    }
+
+    .search-item {
+      padding: 9px 12px;
+      border-bottom: 1px solid #f1e3c4;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-item:hover { background: #fdf3dc; }
+    .search-item:last-child { border-bottom: none; }
+    .si-name { font-weight: 600; font-size: 0.86rem; color: var(--primary-dark); }
+    .si-meta { font-size: 0.74rem; color: var(--text-muted); }
+
+    /* Interactive Heritage Parchment Viewport (No decorative tree image) */
+    #viewport {
+      position: fixed;
+      top: 56px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      overflow: hidden;
+      cursor: grab;
+      background-color: #faf3e3;
+      background-image:
+        radial-gradient(circle at 50% 45%, rgba(255, 252, 244, 0.9) 0%, rgba(242, 228, 198, 0.85) 100%),
+        radial-gradient(#d4b886 0.8px, transparent 0.8px);
+      background-size: 100% 100%, 28px 28px;
+      user-select: none;
+    }
+
+    #viewport.grabbing {
+      cursor: grabbing;
+    }
+
+    #canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: 0 0;
+      padding: 50px 110px 110px 140px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Grand Ornate Ribbon Title anchored above Primary Canopy */
+    .canvas-ribbon {
+      position: absolute;
+      background: linear-gradient(180deg, #6e151e 0%, #44090f 100%);
+      border: 2.5px solid var(--gold);
+      box-shadow: 0 6px 20px rgba(44, 20, 6, 0.35), inset 0 0 0 2px rgba(246, 224, 162, 0.35);
+      color: var(--gold-light);
+      padding: 12px 38px;
+      border-radius: 16px;
+      text-align: center;
+      z-index: 3;
+      white-space: nowrap;
+    }
+
+    .canvas-ribbon h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.2rem;
+      margin: 0;
+      letter-spacing: 0.02em;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+    }
+
+    .canvas-ribbon .sub {
+      font-size: 0.95rem;
+      color: #fdecc8;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    /* Bottom-to-Top Fixed-Coordinate Tree Structure */
+    .tf-tree {
+      position: relative;
+      z-index: 2;
+    }
+
+    #treeLines {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      overflow: visible;
+      z-index: 1;
+    }
+
+    /* Ornate Parchment Plaque (Fixed Position) */
+    .node-card {
+      position: absolute;
+      width: 154px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 6px 8px;
+      border-radius: 11px;
+      border: 2px solid var(--male-border);
+      box-shadow: 0 4px 12px rgba(44, 20, 6, 0.18), inset 0 0 0 2px rgba(255, 255, 255, 0.65);
+      overflow: hidden;
+      background: var(--male-bg);
+      color: var(--male-text);
+      cursor: pointer;
+      transition: box-shadow 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+    }
+
+    .node-card.branch-hidden {
+      display: none !important;
+    }
+
+    .node-card:hover {
+      box-shadow: 0 8px 20px rgba(139, 90, 30, 0.34), 0 0 0 2.5px var(--gold);
+      z-index: 15;
+    }
+
+    .branch-path {
+      fill: none;
+      stroke: #8b5a1e;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+    }
+
+    .branch-path.lineage-active {
+      stroke: #d97706;
+      stroke-width: 4.2;
+      filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.65));
+    }
+
+    .tree-dimmed .node-card:not(.lineage-node) {
+      opacity: 0.42;
+    }
+
+    .tree-dimmed .branch-path:not(.lineage-active) {
+      opacity: 0.25;
+    }
+
+    .node-card.lineage-node {
+      box-shadow: 0 0 0 3px #d97706, 0 8px 22px rgba(217, 119, 6, 0.4);
+      z-index: 18;
+    }
+
+    /* Left-Side Generation Ruler */
+    #genRuler {
+      position: fixed;
+      top: 64px;
+      left: 8px;
+      bottom: 60px;
+      width: 82px;
+      z-index: 85;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .gen-tick {
+      position: absolute;
+      left: 0;
+      transform: translateY(-50%);
+      pointer-events: auto;
+      background: linear-gradient(180deg, #5c1118 0%, #3d090e 100%);
+      color: var(--gold-light);
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(44, 20, 6, 0.25);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .gen-tick:hover {
+      background: #7c1822;
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    /* Interactive Minimap */
+    #minimapWrap {
+      position: fixed;
+      top: 66px;
+      right: 14px;
+      z-index: 90;
+      background: rgba(255, 250, 240, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      padding: 6px;
+      box-shadow: 0 6px 18px rgba(44, 20, 6, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .minimap-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      padding: 0 2px;
+    }
+
+    #minimapCanvas {
+      width: 190px;
+      height: 112px;
+      border-radius: 6px;
+      background: #f5e6c8;
+      border: 1px solid #d4a345;
+      cursor: crosshair;
+      display: block;
+    }
+
+    /* Upgraded Person Inspector Card */
+    .inspector-card {
+      position: fixed;
+      bottom: 14px;
+      right: 14px;
+      z-index: 95;
+      width: min(370px, 92vw);
+      max-height: 70vh;
+      overflow-y: auto;
+      background: rgba(255, 250, 240, 0.97);
+      backdrop-filter: blur(10px);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 13px 16px;
+      box-shadow: 0 10px 30px rgba(44, 20, 6, 0.28);
+      display: none;
+      animation: plaqueBloom 0.3s ease both;
+    }
+
+    .ins-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px solid #ead8b1;
+    }
+
+    .ins-btn {
+      background: #f5e6c8;
+      border: 1px solid var(--gold);
+      color: #3b1d0a;
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ins-btn:hover { background: #fde68a; }
+    .ins-btn.primary { background: var(--primary); color: var(--gold-light); border-color: var(--primary-dark); }
+
+    .ins-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #f5e6c8;
+      border: 1px solid var(--gold);
+      color: var(--primary-dark);
+      margin-top: 4px;
+    }
+
+    .ins-rel-list {
+      margin-top: 7px;
+      font-size: 0.76rem;
+      line-height: 1.5;
+    }
+
+    .ins-chip {
+      display: inline-block;
+      background: #fffdf7;
+      border: 1px solid #d4a345;
+      border-radius: 6px;
+      padding: 1px 6px;
+      margin: 2px 3px 2px 0;
+      font-size: 0.72rem;
+      cursor: pointer;
+      color: var(--primary-dark);
+    }
+
+    .ins-chip:hover { background: #fef08a; }
+
+    /* Reduced Motion & Mobile Responsiveness */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    .inspector-card .ins-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .inspector-card .ins-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--primary-dark);
+    }
+
+    .inspector-card .ins-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    .node-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 16%;
+      right: 16%;
+      height: 4px;
+      border-radius: 0 0 4px 4px;
+      background: #0f4c5c;
+    }
+
+    .node-card.female {
+      background: var(--female-bg);
+      color: var(--female-text);
+      border-color: var(--female-border);
+    }
+    .node-card.female::before { background: #d97706; }
+
+    .node-card.branch-a {
+      background: var(--branch-a-bg);
+      color: #431407;
+      border-color: var(--branch-a-border);
+    }
+    .node-card.branch-a::before { background: #c2410c; }
+
+    .node-card.branch-b {
+      background: var(--branch-b-bg);
+      color: #052e16;
+      border-color: var(--branch-b-border);
+    }
+    .node-card.branch-b::before { background: #15803d; }
+
+    .node-card.branch-a4 {
+      background: var(--branch-a4-bg);
+      color: #082f49;
+      border-color: #0284c7;
+    }
+    .node-card.branch-a4::before { background: #0284c7; }
+
+    .node-card.branch-a1 {
+      background: var(--branch-a1-bg);
+      color: #4a044e;
+      border-color: #a21caf;
+    }
+    .node-card.branch-a1::before { background: #a21caf; }
+
+    .node-card.search-hit {
+      box-shadow: 0 0 0 5px var(--highlight), 0 10px 26px rgba(220, 38, 38, 0.45);
+      z-index: 20;
+    }
+
+    .node-id {
+      font-size: 0.67rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      word-break: break-word;
+      margin-top: 2px;
+    }
+
+    .node-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin: 2px 0;
+      line-height: 1.25;
+    }
+
+    .node-urdu {
+      font-size: 0.94rem;
+    }
+
+    .node-note {
+      font-size: 0.7rem;
+      margin-top: 4px;
+      padding-top: 4px;
+      border-top: 1px dashed rgba(139, 90, 30, 0.4);
+      width: 100%;
+      line-height: 1.3;
+    }
+
+    .spouse-jump {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: rgba(92, 17, 24, 0.1);
+      border: 1px solid #8b5a1e;
+      color: #5c1118;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .toggle-btn {
+      margin-bottom: 4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid #8b5a1e;
+      background: #fffdf7;
+      color: #3b1d0a;
+      font-weight: 800;
+      font-size: 0.82rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 3px rgba(44, 20, 6, 0.25);
+    }
+
+    .toggle-btn:hover {
+      background: #fef08a;
+      transform: scale(1.1);
+    }
+
+    /* Slide-over Info & Index Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(44, 20, 6, 0.45);
+      z-index: 290;
+      display: none;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(470px, 94vw);
+      background: #fffaf0;
+      border-left: 2px solid var(--gold);
+      z-index: 300;
+      box-shadow: -8px 0 30px rgba(44, 20, 6, 0.28);
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-header {
+      padding: 14px 18px;
+      border-bottom: 2px solid var(--gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #5c1118;
+      color: var(--gold-light);
+    }
+
+    .drawer-body {
+      padding: 18px;
+      overflow-y: auto;
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .drawer-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .drawer-tab {
+      flex: 1 1 auto;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--gold);
+      background: #f5e6c8;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .drawer-tab.active {
+      background: #5c1118;
+      color: var(--gold-light);
+      border-color: #5c1118;
+    }
+
+    .idx-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 10px;
+      border-bottom: 1px solid #ead8b1;
+      cursor: pointer;
+    }
+
+    .idx-row:hover { background: #fdf3dc; }
+
+    /* Floating Legend Pill */
+    .legend-float {
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      max-width: calc(100vw - 410px);
+      z-index: 90;
+      background: rgba(255, 250, 240, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid var(--gold);
+      border-radius: 10px;
+      padding: 7px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.74rem;
+      box-shadow: 0 4px 14px rgba(44, 20, 6, 0.16);
+    }
+
+    .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+    .leg-swatch { width: 12px; height: 12px; border-radius: 3px; border: 1px solid #8b5a1e; }
+
+    @media (max-width: 768px) {
+      .topbar { padding: 6px 10px; gap: 6px; }
+      .brand-badge { display: none; }
+      #genRuler { width: 68px; }
+      .gen-tick { font-size: 0.64rem; padding: 2px 7px; }
+      #minimapWrap { display: none; }
+      .legend-float { display: none; }
+      .inspector-card { right: 8px; left: 8px; width: auto; bottom: 10px; max-height: 40vh; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Toolbar -->
+  <header class="topbar">
+    <div class="brand">
+      <span>🌳 Jafri Family Tree</span>
+      <span class="brand-badge">Unified Shijrah · Gen 1–45</span>
+    </div>
+
+    <div class="search-wrap">
+      <input type="search" id="globalSearch" class="search-input" placeholder="Search name, Urdu, ID (e.g. 42.1, Aftab)..." autocomplete="off" />
+      <button id="searchClear" class="search-clear" title="Clear">✕</button>
+      <div id="searchResults" class="search-results"></div>
+    </div>
+
+    <div class="controls-group">
+      <button class="btn" id="zoomOut" title="Zoom Out">−</button>
+      <span class="zoom-readout" id="zoomReadout">65%</span>
+      <button class="btn" id="zoomIn" title="Zoom In">+</button>
+      <button class="btn" id="fitTree" title="Fit Visible Tree">Fit All</button>
+      <button class="btn" id="focusTrunk" title="Center on Trunk (31. Qazi Syed Ibraheem)">🌳 Trunk (31)</button>
+      <button class="btn" id="focusBranchRoot" title="Center on Qazi Syed Shair Ali (38)">Gen 38</button>
+      <button class="btn" id="focusBranchA" title="Focus Branch A: Syed Sarfaraz Ali">Branch A</button>
+      <button class="btn" id="focusBranchB" title="Focus Branch B: Syed Asad Ali">Branch B</button>
+      <button class="btn" id="focusBranchC" title="Focus Branch C: Aleemun-nisa">Branch C</button>
+      <button class="btn" id="expandAll">Expand All</button>
+      <button class="btn" id="collapseGen41">Compact View</button>
+      <button class="btn" id="openGen130" title="View Generations 1–30">📜 Gen 1–30</button>
+      <button class="btn btn-primary" id="openDrawer">📖 Index &amp; History</button>
+    </div>
+  </header>
+
+  <!-- Interactive Pan/Zoom Canvas -->
+  <div id="genRuler" aria-label="Generation Ruler"></div>
+  <div id="viewport">
+    <div id="canvas">
+      <div class="canvas-ribbon">
+        <h1>Our Family Tree · <span class="urdu">شجرہ نسب</span></h1>
+        <div class="sub">Jafri Lineage (Qazi Syed Ibraheem to Present Generations) · jafri.one</div>
+      </div>
+      <div id="unifiedTree" class="tf-tree"></div>
+    </div>
+  </div>
+
+  <!-- Interactive Minimap -->
+  <div id="minimapWrap">
+    <div class="minimap-head">
+      <span>🗺️ Branch Map</span>
+      <span id="minimapToggle" style="cursor:pointer;opacity:0.8;">Hide</span>
+    </div>
+    <canvas id="minimapCanvas" width="190" height="112"></canvas>
+  </div>
+
+  <!-- Floating Person Inspector Card -->
+  <div id="inspectorCard" class="inspector-card">
+    <div class="ins-head">
+      <div>
+        <div id="insId" style="font-size:0.72rem;font-weight:700;color:var(--text-muted);"></div>
+        <div id="insName" class="ins-name"></div>
+        <div id="insUrdu" class="urdu" style="font-size:1rem;color:#451a03;"></div>
+        <div id="insBranch" class="ins-badge"></div>
+      </div>
+      <button class="btn" id="closeInspector" style="padding:2px 8px;font-size:0.75rem;">✕</button>
+    </div>
+    <div id="insMeta" class="ins-meta"></div>
+    <div id="insRelations" class="ins-rel-list"></div>
+    <div id="insActions" class="ins-actions"></div>
+  </div>
+
+  <!-- Floating Legend -->
+  <div class="legend-float">
+    <span class="leg-item"><span class="leg-swatch" style="background:var(--male-bg)"></span> Male</span>
+    <span class="leg-item"><span class="leg-swatch" style="background:var(--female-bg)"></span> Female</span>
+    <span class="leg-item"><span class="leg-swatch" style="background:var(--branch-a-bg)"></span> 39.1 Syed Sarfaraz Ali (A)</span>
+    <span class="leg-item"><span class="leg-swatch" style="background:var(--branch-b-bg)"></span> 39.2 Syed Asad Ali (B)</span>
+    <span class="leg-item"><span class="leg-swatch" style="background:var(--branch-a4-bg)"></span> 40.4.1 Haji Syed Aftab Ali</span>
+    <span class="leg-item">💡 Drag to pan · Scroll to zoom · Click 💍 to jump to spouse</span>
+  </div>
+
+  <!-- Info & Index Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="drawer" class="drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <strong>Shijrah Reference (Slides 1–8)</strong>
+      <button class="btn" id="closeDrawer" style="padding:4px 10px;">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-tabs">
+        <button class="drawer-tab active" data-tab="tab-index">Index (1–41)</button>
+        <button class="drawer-tab" data-tab="tab-gen130">Origins (1–30)</button>
+        <button class="drawer-tab" data-tab="tab-history">History (Slides 1,5,6)</button>
+        <button class="drawer-tab" data-tab="tab-guide">Lineage Guide (Slide 8)</button>
+        <button class="drawer-tab" data-tab="tab-timeline">Timeline</button>
+        <button class="drawer-tab" data-tab="tab-archive">Archive &amp; Export</button>
+      </div>
+
+      <div id="tab-index" class="drawer-pane">
+        <p style="margin-top:0; color:var(--text-muted); font-size:0.82rem;">Click any name to pan &amp; zoom directly to them in the unified tree:</p>
+        <div id="drawerIndexList"></div>
+      </div>
+
+      <div id="tab-gen130" class="drawer-pane" style="display:none;">
+        <p style="margin-top:0; color:var(--text-muted); font-size:0.82rem;">
+          Generations 1–30 from <strong>Ameerul Momineen Hazrat Ali (RA)</strong> to <strong>Syed Naimatullah</strong> (father of 31. Qazi Syed Ibraheem):
+        </p>
+        <div id="drawerGen130List" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+
+      <div id="tab-history" class="drawer-pane" style="display:none;">
+        <h4 style="margin-top:0;">Family Tree — <span class="urdu">شجرہ نسب</span></h4>
+        <p>A <strong>family tree</strong> (pedigree / genealogical chart) is a visual representation showing lineage, relationships, and history across multiple generations.</p>
+        <p class="urdu" style="background:#f8fafc; padding:10px; border-radius:8px; border:1px solid #e2e8f0;">
+          ایک خاندانی درخت، جسے تکنیکی طور پر پیڈیگری چارٹ یا نسباتی چارٹ کے نام سے جانا جاتا ہے، ایک بصری نمائندگی ہے جو کئی نسلوں پر مشتمل خاندان کے نسب، تعلقات اور تاریخ کو ظاہر کرتی ہے۔
+        </p>
+        <h4>Historical Note (Slides 5–6)</h4>
+        <p>
+          <strong>Qazi Syed Ibraheem</strong> (Gen 31) came to India from Iraq during the reign of Mughal Emperor Naseer-ud-din Humayun (1530–1540, 1555–1556) and settled at Delhi as a scholar of Islamic theology.
+        </p>
+        <p>
+          Emperor Jahangir (1605–1627) appointed his son <strong>Syed Inayatullah</strong> (Gen 32) by royal decree as the <strong>Qazi (Judge) of Azampur</strong> (Moradabad) in 1014 Hijra (1607 AD). His two sons were <strong>Syed Sadruddin</strong> (Qazi of Azampur) and <strong>Syed Ghulam Mohiuddin</strong> (appointed Qazi of Amroha).
+        </p>
+      </div>
+
+      <div id="tab-guide" class="drawer-pane" style="display:none;">
+        <h4 style="margin-top:0;">Understanding Lineage Numbers (Slide 8)</h4>
+        <ul>
+          <li><strong>Qazi Syed Shair Ali</strong> is Lineage <strong>38</strong>.</li>
+          <li>His 3 children are <strong>39.1 Syed Sarfaraz Ali (A)</strong>, <strong>39.2 Syed Asad Ali (B)</strong>, and <strong>39.3 Aleemun-nisa (C)</strong>.</li>
+          <li>Sarfaraz Ali's 4 children: <strong>A1, A2, A3, A4</strong>.</li>
+          <li>Asad Ali's 4 children: <strong>B1, B2, B3, B4</strong>.</li>
+        </ul>
+        <p><strong>Example:</strong> <code>45.2(44.43)(43.59)(42.38)(41.1.A1)</code></p>
+        <ul style="font-size:0.82rem;">
+          <li><code>45.2</code> — Your Number (Syed Musa Jafri)</li>
+          <li><code>(44.43)</code> — Father's Number (Mohammad Jawwad Jafri)</li>
+          <li><code>(43.59)</code> — Grandfather's Number (Mohammad Ahsan Jafri)</li>
+          <li><code>(42.38)</code> — Great-Grandfather (Mohammad Hasan Jafri)</li>
+          <li><code>(41.1)</code> — Great-Great-Grandfather (Syed Zareef Hussain)</li>
+          <li><code>A1</code> — Branch (Maulvi Syed Zahoor Ali)</li>
+        </ul>
+      </div>
+
+      <div id="tab-timeline" class="drawer-pane" style="display:none;">
+        <h4 style="margin-top:0;">Historical Timeline</h4>
+        <p style="font-size:0.78rem;color:var(--text-muted);margin-top:0;">Only dates explicitly supported by the archive are shown. Documented historical decrees are separated from family-reported dates.</p>
+        <div id="timelineList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+
+      <div id="tab-archive" class="drawer-pane" style="display:none;">
+        <h4 style="margin-top:0;">Digital Archive &amp; Portability (Read-Only)</h4>
+        <div style="background:#fffdf7;border:1px solid #ca8a04;border-radius:8px;padding:8px 10px;font-size:0.76rem;color:#451a03;margin-bottom:10px;">
+          🔒 <strong>Read-Only Heritage Archive:</strong> Canonical records are preserved as recorded in the 58-slide Shijrah PDF and cannot be added, edited, or deleted through this website.
+        </div>
+        <div id="archiveAuditBox" style="background:#f5e6c8;border:1px solid var(--gold);border-radius:8px;padding:10px;font-size:0.8rem;margin-bottom:12px;"></div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+          <button class="btn btn-primary" id="btnExportGedcom">⬇ Export GEDCOM 7.0 (.ged)</button>
+          <button class="btn" id="btnExportJson">⬇ Download Canonical JSON</button>
+          <button class="btn" id="btnExportManifest">⬇ SHA-256 Manifest (.json)</button>
+          <button class="btn" id="btnDownloadAudit">⬇ Audit Report (.json)</button>
+        </div>
+        <div id="gedcomStatus" style="font-size:0.78rem;margin-bottom:12px;color:var(--primary-dark);"></div>
+
+        <h4 style="margin-bottom:6px;">Source Registry (4 Canonical Sources)</h4>
+        <div id="sourceRegistryList" style="display:flex;flex-direction:column;gap:6px;margin-bottom:14px;font-size:0.76rem;"></div>
+
+        <h4 style="margin-bottom:6px;">Urdu Name Verification Records (264 Missing — Read-Only)</h4>
+        <input type="search" id="urduQueueFilter" placeholder="Filter missing Urdu names..." style="width:100%;padding:6px 10px;border:1px solid var(--gold);border-radius:8px;font-size:0.78rem;margin-bottom:8px;" />
+        <div id="urduQueueList" style="max-height:220px;overflow-y:auto;border:1px solid #ead8b1;border-radius:8px;padding:6px;background:#fffdf7;margin-bottom:14px;"></div>
+
+        <h4 style="margin-bottom:6px;margin-top:14px;">Archive Version History</h4>
+        <div id="versionHistoryList" style="font-size:0.75rem;color:var(--text-muted);"></div>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    // =========================================================================
+    // 1. UNIFIED CONNECTED FAMILY TREE (ALL 58 SLIDES MERGED: GEN 1 -> GEN 45)
+    // =========================================================================
+    const SPINE_1_TO_30 = [
+      { id: "1", name: "Ameerul Momineen Hazrat Ali (RA)", ur: "امیرالمؤمنین حضرت علی", gender: "male" },
+      { id: "2", name: "Hazrat Imam Hussain (RA)", ur: "حضرت امام حسین", gender: "male" },
+      { id: "3", name: "Imam Zainul Abidin (RA)", ur: "امام زین العابدین", gender: "male" },
+      { id: "4", name: "Imam Mohammad Baqir (RA)", ur: "امام محمد باقر", gender: "male" },
+      { id: "5", name: "Imam Jafar Sadiq (RA)", ur: "امام جعفر صادق", gender: "male" },
+      { id: "6", name: "Imam Moosa Kaazim (RA)", ur: "امام موسیٰ کاظم", gender: "male" },
+      { id: "7", name: "Syed Abdullah (RA)", ur: "سید عبد اللہ", gender: "male" },
+      { id: "8", name: "Syed Hamam (RA)", ur: "سید حمام", gender: "male" },
+      { id: "9", name: "Syed Abdul Muqtadir (RA)", ur: "سید عبد المقتدر", gender: "male" },
+      { id: "10", name: "Syed Hashim Abdul Qadir (RA)", ur: "سید ہاشم عبدالقادِر", gender: "male" },
+      { id: "11", name: "Qazi Abul Fatah", ur: "قاضی ابو الفتح", gender: "male" },
+      { id: "12", name: "Syed Yusuf Aula", ur: "سید یوسف اول", gender: "male" },
+      { id: "13", name: "Syed Mohammad Buzurg", ur: "سید محمد بزرگ", gender: "male" },
+      { id: "14", name: "Syed Abul Qasim", ur: "سید ابو القاسم", gender: "male" },
+      { id: "15", name: "Syed Abul Khair", ur: "سید ابو الخیر", gender: "male" },
+      { id: "16", name: "Syed Abu-Saeed", ur: "سید ابو سعید", gender: "male" },
+      { id: "17", name: "Syed Mohammad", ur: "سید محمد", gender: "male" },
+      { id: "18", name: "Syed Ahmad", ur: "سید احمد", gender: "male" },
+      { id: "19", name: "Syed Mohammad Yusuf", ur: "سید محمد یوسف", gender: "male" },
+      { id: "20", name: "Syed Sadruddin", ur: "سید صدر الدین", gender: "male" },
+      { id: "21", name: "Syed Ishaaq", ur: "سید اسحاق", gender: "male" },
+      { id: "22", name: "Syed Naboo Abisha", ur: "سید نابو ابیشہ", gender: "male" },
+      { id: "23", name: "Syed Alam", ur: "سید عالم", gender: "male" },
+      { id: "24", name: "Syed Abdul Kareem Aula", ur: "سید عبد الکریم اول", gender: "male" },
+      { id: "25", name: "Syed Moinuddin", ur: "سید معین الدین", gender: "male" },
+      { id: "26", name: "Syed Saadullah", ur: "سید سعد اللہ", gender: "male" },
+      { id: "27", name: "Syed Abdul Kareem Saani", ur: "سید عبد الکریم ثانی", gender: "male" },
+      { id: "28", name: "Syed Suleman", ur: "سید سلیمان", gender: "male" },
+      { id: "29", name: "Syed Alam alias Kamalullah", ur: "سید عالم عرف کمال اللہ", gender: "male" },
+      { id: "30", name: "Syed Naimatullah", ur: "سید نعمت اللہ", gender: "male" }
+    ];
+
+    const UNIFIED_TREE = {
+      key: "31", id: "31", name: "Qazi Syed Ibraheem", ur: "قاضی سید ابراہیم", gender: "male", note: "Came from Iraq to Delhi (Humayun's reign)",
+      children: [
+        {
+          key: "32", id: "32", name: "Qazi Syed Inayatullah", ur: "قاضی سید عنایت اللہ", gender: "male", note: "Appointed Qazi of Azampur (1607 AD)",
+          children: [
+            {
+              key: "33.1", id: "33.1", name: "Qazi Syed Ghulam Mohiuddin", ur: "قاضی سید غلام محی الدین", gender: "male", note: "Qazi of Amroha",
+              children: [
+                {
+                  key: "34", id: "34.(33.1)", name: "Qazi Syed Ghulam Ali", ur: "قاضی سید غلام علی", gender: "male",
+                  children: [
+                    {
+                      key: "35", id: "35.(34)(33.1)", name: "Qazi Syed Hafeez Ali", ur: "قاضی سید حفیظ علی", gender: "male",
+                      children: [
+                        {
+                          key: "36.1", id: "36.1", name: "Qazi Syed Fazl Ali", ur: "قاضی سید فضل علی", gender: "male",
+                          children: [
+                            {
+                              key: "37.1", id: "37.1(36.1)", name: "Qazi Syed Muneer Ali", ur: "قاضی سید منیر علی", gender: "male",
+                              children: [
+                                {
+                                  key: "38", id: "38.(37.1)", name: "Qazi Syed Shair Ali", ur: "قاضی سید شیر علی", gender: "male",
+                                  children: [
+                                    // ==================== BRANCH A: 39.1 SYED SARFARAZ ALI ====================
+                                    {
+                                      key: "39.1", id: "39.1 · A", name: "Syed Sarfaraz Ali", ur: "سید سرفراز علی", gender: "branch-a",
+                                      children: [
+                                        {
+                                          key: "40.1.1", id: "40.1.1 · A1", name: "Maulvi Syed Zahoor Ali", ur: "مولوی سید ظہور علی", gender: "branch-a1",
+                                          children: [
+                                            {
+                                              key: "41.1.A1", id: "41.1.A1", name: "Syed Zareef Hussain", ur: "سید ظریف حسین", gender: "male",
+                                              spouseLabel: "41.8.A4 Mufeeza Khatoon", spouseKey: "41.8.A4",
+                                              children: [
+                                                {
+                                                  id: "42.38(41.1.A1)", name: "Mohammad Hasan Jafri", ur: "محمد حسن جعفری", gender: "male",
+                                                  children: [
+                                                    { id: "43.57(42.38)(41.1.A1)", name: "Tajbee Jafri", ur: "تجبی جعفری", gender: "female" },
+                                                    { id: "43.58(42.38)(41.1.A1)", name: "Ahmadia Jafri", ur: "احمدیہ جعفری", gender: "female" },
+                                                    {
+                                                      id: "43.59(42.38)(41.1.A1)", name: "Mohammad Ahsan Jafri", ur: "محمد احسن جعفری", gender: "male",
+                                                      children: [
+                                                        {
+                                                          id: "44.43(43.59)(42.38)(41.1.A1)", name: "Mohammad Jawwad Jafri", ur: "محمد جواد جعفری", gender: "male",
+                                                          children: [
+                                                            { id: "45.1(44.43)(43.59)(42.38)(41.1.A1)", name: "Syed Yusuf Jafri", ur: "سید یوسف جعفری", gender: "male" },
+                                                            { id: "45.2(44.43)(43.59)(42.38)(41.1.A1)", name: "Syed Musa Jafri", ur: "سید موسیٰ جعفری", gender: "male" }
+                                                          ]
+                                                        },
+                                                        { id: "44.44(43.59)(42.38)(41.1.A1)", name: "M. Mustehsan Jafri", ur: "محمد مستحسن جعفری", gender: "male" },
+                                                        { id: "44.45(43.59)(42.38)(41.1.A1)", name: "Mehnaz Jafri", ur: "مھناز جعفری", gender: "female" },
+                                                        { id: "44.46(43.59)(42.38)(41.1.A1)", name: "M. Hammad Jafri", ur: "محمد حماد جعفری", gender: "male" }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            { id: "41.2.A1", name: "Zakira Khatoon", ur: "ذاکرہ خاتون", gender: "female" },
+                                            { id: "41.3.A1", name: "Mustafeeza Khatoon", ur: "مصطفیرہ خاتون", gender: "female" },
+                                            { id: "41.4.A1", name: "Tayyeba Khatoon", ur: "طیبہ خاتون", gender: "female" }
+                                          ]
+                                        },
+                                        { id: "40.2.1 · A2", name: "Waheeda Khatoon", ur: "وحیدہ خاتون", gender: "female" },
+                                        { id: "40.3.1 · A3", name: "Rasheeda Khatoon", ur: "رشیدہ خاتون", gender: "female" },
+                                        {
+                                          key: "40.4.1", id: "40.4.1(39.1) · A4", name: "Haji Syed Aftab Ali", ur: "حاجی سید آفتاب علی", gender: "branch-a4",
+                                          children: [
+                                            // 41.5.A4 Zia Ali Jafri
+                                            {
+                                              key: "41.5.A4", id: "41.5.A4", name: "Zia Ali Jafri", ur: "ضیا علی جعفری", gender: "male", note: "W1 Adeeba Khatoon · W2 Ribiya Khatoon",
+                                              children: [
+                                                {
+                                                  key: "42.1", id: "42.1(41.5.A4)", name: "Syed Murtaza Ali Jafri", ur: "سید مرتضی علی جعفری", gender: "male", note: "From Adeeba Khatoon",
+                                                  spouseLabel: "42.13 Qamar Jahan", spouseKey: "42.13",
+                                                  children: [
+                                                    {
+                                                      id: "43.1(42.1)(41.5.A4)", name: "Mustafa Ali Jafri (Pappu)", ur: "مصطفی علی جعفری", gender: "male", note: "m. Ghazala Amreen d/o Maqbool Aalam",
+                                                      children: [
+                                                        { id: "44.1(43.1)(42.1)(41.5.A4)", name: "Sarem Ali Jafri (14.01.2009)", ur: "سارم علی جعفری", gender: "male" },
+                                                        { id: "44.2(43.1)(42.1)(41.5.A4)", name: "Basit Ali Jafri (06.12.2002)", ur: "باسط علی جعفری", gender: "male" },
+                                                        { id: "44.3(43.1)(42.1)(41.5.A4)", name: "Aaisha Mustafa (18.11.2000)", ur: "عائشہ", gender: "female" },
+                                                        {
+                                                          id: "44.5(43.1)(42.1)(41.5.A4)", name: "Areesha / Aaesha Bareen (1.3.95)", ur: "عریشہ", gender: "female", note: "Married to Ali",
+                                                          children: [{ id: "1", name: "Mohammad", gender: "male" }]
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      key: "43.2", id: "43.2(42.1)(41.5.A4)", name: "Mujtaba Ali Jafri (Babu)", ur: "مجتبی علی جعفری", gender: "male",
+                                                      spouseLabel: "43.7 Samina Khatoon", spouseKey: "43.7",
+                                                      children: [
+                                                        { id: "44.6(43.2)(42.1)(41.5.A4)", name: "Manahil Mujtaba (22.6.06)", ur: "منہل", gender: "female" },
+                                                        { id: "44.7(43.2)(42.1)(41.5.A4)", name: "Tooba Mujtaba (15.7.02)", ur: "طوبٰی", gender: "female" },
+                                                        { id: "44.8(43.2)(42.1)(41.5.A4)", name: "Aamna Mujtaba (5.4.01)", ur: "آمنہ", gender: "female" }
+                                                      ]
+                                                    },
+                                                    {
+                                                      key: "43.3", id: "43.3(42.1)(41.5.A4)", name: "Nasir Ali Jafri", ur: "نصی علی جعفری", gender: "male",
+                                                      spouseLabel: "43.12 Fatima Jafri", spouseKey: "43.12",
+                                                      children: [
+                                                        { id: "44.9(43.3)(42.1)(41.5.A4)", name: "Aleeza Nasir (19.04.09)", ur: "الیزا ناصر", gender: "female" },
+                                                        { id: "44.10(43.3)(42.1)(41.5.A4)", name: "Wahhaj Ali Jafri (29.6.01)", ur: "وحاج علی جعفری", gender: "male" },
+                                                        { id: "44.11(43.3)(42.1)(41.5.A4)", name: "Sufyaan Ali Jafri (18.8.2000)", ur: "سفیان علی جعفری", gender: "male" }
+                                                      ]
+                                                    },
+                                                    {
+                                                      key: "43.4", id: "43.4(42.1)(41.5.A4)", name: "Asif Ali Jafri", ur: "آصف علی جعفری", gender: "male",
+                                                      spouseLabel: "Urooj Fatima (d/o Kaneez Fatima)", spouseKey: "urooj",
+                                                      children: [
+                                                        { id: "44.12(43.4)(42.1)(41.5.A4)", name: "Abdur Rafay Jafri (14.03.2012)", ur: "عبد الرافے جعفری", gender: "male" },
+                                                        { id: "44.13(43.4)(42.1)(41.5.A4)", name: "Mustabsira (12.1.2010)", ur: "مستبصرہ", gender: "female" },
+                                                        { id: "44.14(43.4)(42.1)(41.5.A4)", name: "Khizra (29.05.2008)", ur: "خضری", gender: "female" },
+                                                        { id: "44.15(43.4)(42.1)(41.5.A4)", name: "Waania (15.11.2006)", ur: "وانیہ", gender: "female" }
+                                                      ]
+                                                    },
+                                                    {
+                                                      id: "43.5(42.1)(41.5.A4)", name: "Sajid Ali Jafri", ur: "ساجد علی جعفری", gender: "male", note: "m. Samra d/o Mohd Daood",
+                                                      children: [
+                                                        { id: "44.16(43.5)(42.1)(41.5.A4)", name: "Shaheer Ali Jafri", ur: "شہیر علی جعفری", gender: "male" },
+                                                        { id: "44.17(43.5)(42.1)(41.5.A4)", name: "Haashir Ali Jafri (29.9.12)", ur: "حاشر علی جعفری", gender: "male" },
+                                                        { id: "44.18(43.5)(42.1)(41.5.A4)", name: "Taha Ali Jafri (4.3.10)", ur: "طہٰ علی جعفری", gender: "male" }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  key: "42.2", id: "42.2(41.5.A4)", name: "Irtaza Ali Jafri (Pyare Bhai)", ur: "انتظا علی جعفری", gender: "male", note: "From Adeeba Khatoon",
+                                                  spouseLabel: "Najma (d/o Shamim Ara)", spouseKey: "najma",
+                                                  children: [
+                                                    {
+                                                      id: "43.6(42.2)(41.5.A4)", name: "Shafia Khatoon", ur: "شافیع خاتون", gender: "female", note: "m. Zaheer Naseer",
+                                                      children: [
+                                                        { id: "3", name: "Muhammad Haris Zaheer", gender: "male" },
+                                                        { id: "2", name: "Sania Zaheer", gender: "female" },
+                                                        { id: "1", name: "Muhammad Qasim Zaheer", gender: "male" }
+                                                      ]
+                                                    },
+                                                    { key: "43.7", id: "43.7(42.2)(41.5.A4)", name: "Samina Khatoon", ur: "سمینہ خاتون", gender: "female", spouseLabel: "43.2 Mujtaba Ali Jafri", spouseKey: "43.2" },
+                                                    {
+                                                      id: "43.8(42.2)(41.5.A4)", name: "Asma Khatoon", ur: "اسماء خاتون", gender: "female", note: "m. Muhammad Mudassir Ahmed",
+                                                      children: [
+                                                        { id: "4", name: "Muhammad Bilal Ahmed", gender: "male" },
+                                                        { id: "3", name: "Nimra Mudassir", gender: "female" },
+                                                        { id: "2", name: "Ayesha Mudassir", gender: "female" },
+                                                        { id: "1", name: "Rumesha Mudassir", gender: "female" }
+                                                      ]
+                                                    },
+                                                    { id: "43.9(42.2)(41.5.A4)", name: "Mansoor Ali Jafri", ur: "منصور علی جعفری", gender: "male", note: "m. Shabana" },
+                                                    {
+                                                      id: "43.10(42.2)(41.5.A4)", name: "Maqsood Ali Jafri", ur: "مجسود علی جعفری", gender: "male", note: "m. Aliya",
+                                                      children: [
+                                                        { id: "44.38(43.10)(42.2)(41.5.A4)", name: "3. Zainub Maqsood", gender: "female" },
+                                                        { id: "44.37(43.10)(42.2)(41.5.A4)", name: "2. Syed Muhammad Usman Ali Jafri", gender: "male" },
+                                                        { id: "44.41(43.10)(42.2)(41.5.A4)", name: "1. Fatima Maqsood", gender: "female" }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  key: "42.3", id: "42.3(41.5.A4)", name: "Istifa Ali Jafri", ur: "استفا علی جعفری", gender: "male", note: "From Adeeba Khatoon · m. Ghosia Khatoon",
+                                                  children: [
+                                                    {
+                                                      id: "43.11(42.3)(41.5.A4)", name: "Bilal Jafri", ur: "بلال جعفری", gender: "male", note: "m. Nazish",
+                                                      children: [
+                                                        { id: "44.40(43.11)(42.3)(41.5.A4)", name: "2. Syed Azlan Ali Jafri", gender: "male" },
+                                                        { id: "44.39(43.11)(42.3)(41.5.A4)", name: "1. Ayzal Jafri", gender: "female" }
+                                                      ]
+                                                    },
+                                                    { key: "43.12", id: "43.12(42.3)(41.5.A4)", name: "Fatima", ur: "فاطمہ", gender: "female", spouseLabel: "43.3 Nasir Ali Jafri", spouseKey: "43.3" },
+                                                    {
+                                                      id: "43.13(42.3)(41.5.A4)", name: "Memosa Khatoon", ur: "میموسا خاتون", gender: "female", note: "m. Khalid Malik",
+                                                      children: [
+                                                        { id: "4", name: "Aman Malik", gender: "male" },
+                                                        { id: "3", name: "Faiz Malik", gender: "male" },
+                                                        { id: "2", name: "Huzaifa Malik", gender: "male" },
+                                                        { id: "1", name: "Hamza Malik", gender: "male" }
+                                                      ]
+                                                    },
+                                                    {
+                                                      id: "43.14(42.3)(41.5.A4)", name: "Afshan Khatoon", ur: "افشاں خاتون", gender: "female", note: "m. Shamsul Islam",
+                                                      children: [
+                                                        { id: "2", name: "Aleeha", gender: "female" },
+                                                        { id: "1", name: "Faisal", gender: "male" }
+                                                      ]
+                                                    },
+                                                    {
+                                                      id: "43.15(42.3)(41.5.A4)", name: "Bushra Khatoon", ur: "بشری خاتون", gender: "female", note: "m. Imran",
+                                                      children: [
+                                                        { id: "3", name: "Fuzail", gender: "male" },
+                                                        { id: "2", name: "Warisha", gender: "female" },
+                                                        { id: "1", name: "Wahib", gender: "male" }
+                                                      ]
+                                                    },
+                                                    { id: "43.16(42.3)(41.5.A4)", name: "Zulfiqar Ali Jafri", ur: "ذوالفقار علی جعفری", gender: "male", note: "m. Nadia" },
+                                                    {
+                                                      id: "43.17(42.3)(41.5.A4)", name: "Fauzia Khatoon", ur: "فوزیہ خاتون", gender: "female", note: "m. Syed Asad Jilani",
+                                                      children: [
+                                                        { id: "2", name: "Yusra Jilani", gender: "female", note: "m. Areeb Mirza", children: [{ name: "Ayaan", gender: "male" }] },
+                                                        { id: "1", name: "Syed Zia Firoz Ali Jilani", gender: "male", note: "m. Haya", children: [{ name: "Syed Zawiyar Ali Jilani", gender: "male" }] }
+                                                      ]
+                                                    },
+                                                    {
+                                                      id: "43.54(42.3)(41.5.A4)", name: "Ammbreen Khatoon", gender: "female", note: "m. Zeeshan",
+                                                      children: [
+                                                        { id: "4", name: "Faham", gender: "male" },
+                                                        { id: "3", name: "Mustafa", gender: "male" },
+                                                        { id: "2", name: "Pareesa", gender: "female" },
+                                                        { id: "1", name: "Anas", gender: "male" }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  key: "42.4", id: "42.4(41.5.A4)", name: "Iqbal Ahmad Siddiqui", ur: "اقبال احمد صدیقی", gender: "male", note: "From Adeeba Khatoon · m. Shireen Khatoon",
+                                                  children: [
+                                                    { id: "43.18(42.4)(41.5.A4)", name: "Mahvish Khatoon", ur: "مہوش خاتون", gender: "female" },
+                                                    { id: "43.19(42.4)(41.5.A4)", name: "Sadia Khatoon", ur: "سادیہ خاتون", gender: "female" },
+                                                    { id: "43.51(42.4)(41.5.A4)", name: "Saad Mudassir", ur: "مندثر اقبال", gender: "male" },
+                                                    { id: "43.53(42.4)(41.5.A4)", name: "Madiha", gender: "female" },
+                                                    { id: "43.52(42.4)(41.5.A4)", name: "Maaz", gender: "male" }
+                                                  ]
+                                                },
+                                                {
+                                                  key: "42.5", id: "42.5(41.5.A4)", name: "Kaneez Fatima", ur: "کنیز فاطمہ", gender: "female", note: "From Ribiya Khatoon · m. Syed Akhtar Ali",
+                                                  children: [
+                                                    { id: "5", name: "Zareen Khatoon", gender: "female", note: "m. Fayaz Khan" },
+                                                    {
+                                                      id: "4", name: "Tahira Khatoon", gender: "female", note: "m. Abid",
+                                                      children: [
+                                                        { id: "3", name: "Almeera Abid", gender: "female" },
+                                                        { id: "2", name: "Haiqa Abid", gender: "female" },
+                                                        { id: "1", name: "Atika Abid", gender: "female" }
+                                                      ]
+                                                    },
+                                                    { key: "urooj", id: "3", name: "Urooj Fatima", gender: "female", spouseLabel: "43.4 Asif Ali Jafri", spouseKey: "43.4" },
+                                                    {
+                                                      id: "2", name: "Syed Athar Ali", gender: "male",
+                                                      children: [
+                                                        { id: "3", name: "Mahrosh Khatoon", gender: "female" },
+                                                        { id: "2", name: "Syed Taha Ali", gender: "male" },
+                                                        { id: "1", name: "Syed Muneem Ali", gender: "male" }
+                                                      ]
+                                                    },
+                                                    {
+                                                      id: "1", name: "Aneela Khatoon", gender: "female", note: "m. Arif",
+                                                      children: [
+                                                        { id: "3", name: "Hammad", gender: "male" },
+                                                        { id: "2", name: "Huzaima", gender: "male" },
+                                                        { id: "1", name: "Hizza Arif", gender: "female" }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            },
+
+                                            // 41.6.A4 Azhar Ali Jafri
+                                            {
+                                              key: "41.6.A4", id: "41.6.A4", name: "Azhar Ali Jafri", ur: "اظہر علی جعفری", gender: "male",
+                                              children: [
+                                                {
+                                                  key: "42.6", id: "42.6(41.6.A4)", name: "Syed Akhtar Ali", ur: "سید اختر علی", gender: "male", note: "m. Aziz Fatima D/O Haneef Siddiqui",
+                                                  children: [
+                                                    { id: "43.20(42.6)(41.6.A4)", name: "Najmus Sahar", ur: "نجم السحر", gender: "female" },
+                                                    {
+                                                      id: "43.21(42.6)(41.6.A4)", name: "Syed Amir Ali", ur: "سید عامر علی", gender: "male", note: "m. Naila Aamir",
+                                                      children: [
+                                                        { id: "44.19(43.21)(42.6)(41.6.A4)", name: "Syed Absaar Ali", ur: "سید ابصار علی", gender: "male" },
+                                                        { id: "44.20(43.21)(42.6)(41.6.A4)", name: "Syed Aashir Ali", ur: "سید عاشر علی", gender: "male" }
+                                                      ]
+                                                    },
+                                                    {
+                                                      key: "43.22", id: "43.22(42.6)(41.6.A4)", name: "Syed Anwar Ali", ur: "سید انور علی", gender: "male",
+                                                      spouseLabel: "43.38 Maria Kulsoom", spouseKey: "43.38",
+                                                      children: [
+                                                        { id: "44.21(43.22)(42.6)(41.6.A4)", name: "Syed Asfar Ali", ur: "سید اصفر علی", gender: "male" },
+                                                        { id: "44.22(43.22)(42.6)(41.6.A4)", name: "Faiza Fatima", ur: "فائزہ فاطمہ", gender: "female" }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  key: "42.7", id: "42.7(41.6.A4)", name: "Syed Ashraf Ali", ur: "سید اشرف علی", gender: "male", note: "m. Shagufta Yasmeen",
+                                                  children: [
+                                                    { id: "43.23(42.7)(41.6.A4)", name: "Shamail", ur: "شمال", gender: "female" },
+                                                    {
+                                                      id: "43.24(42.7)(41.6.A4)", name: "Robeena Sheereen", ur: "روبینہ شیرین", gender: "female", note: "m. Dr. Mujeeb Akhtar S/O Dr. Rezauddin Siddiqui",
+                                                      children: [
+                                                        { id: "1", name: "Hamda Siddiqui", ur: "حمدہ صدیقی", gender: "female" },
+                                                        { id: "2", name: "Imaad Siddiqui", ur: "عماد صدیقی", gender: "male" },
+                                                        { id: "3", name: "Ayaad Siddiqui", ur: "ایاد صدیقی", gender: "male" }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            },
+
+                                            // 41.7.A4 Rehan Ali Jafri
+                                            {
+                                              key: "41.7.A4", id: "41.7.A4", name: "Rehan Ali Jafri", ur: "ریحان علی جعفری", gender: "male",
+                                              spouseLabel: "41.15.B1 Noor Jahan Khatoon", spouseKey: "41.15.B1",
+                                              children: [
+                                                {
+                                                  key: "42.8", id: "42.8(41.7.A4)", name: "Afsar Ali Jafri", ur: "افسر علی جعفری", gender: "male", note: "m. Perveen Jamal Farooqui D/O Ahmad Jamil Farooqui (Umri)",
+                                                  children: [
+                                                    {
+                                                      id: "43.25(42.8)(41.7.A4)", name: "Uzma Jamal", ur: "عظمی جمال", gender: "female", note: "m. Zaheeruddin",
+                                                      children: [
+                                                        { name: "Ashaz Zaheer", gender: "male" },
+                                                        { name: "Zaya Zaheer", gender: "female" }
+                                                      ]
+                                                    },
+                                                    {
+                                                      id: "43.26(42.8)(41.7.A4)", name: "Afzal Ali Jafri", ur: "افضل علی جعفری", gender: "male", note: "m. Sadaf Ambar (Aligarh)",
+                                                      children: [
+                                                        { id: "44.23(43.26)(42.8)(41.7.A4)", name: "Aayat Jafri", ur: "آیت", gender: "female" }
+                                                      ]
+                                                    },
+                                                    {
+                                                      key: "43.27", id: "43.27(42.8)(41.7.A4)", name: "Sara / Sana Jamal", ur: "ثنا جمال", gender: "female",
+                                                      spouseLabel: "43.34 Mohd Akif Jafri", spouseKey: "43.34"
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            },
+
+                                            // 41.8.A4 Mufeeza Khatoon
+                                            {
+                                              key: "41.8.A4", id: "41.8.A4", name: "Mufeeza Khatoon", ur: "مفیزہ خاتون", gender: "female",
+                                              spouseLabel: "41.1.A1 Syed Zareef Hussain", spouseKey: "41.1.A1"
+                                            },
+
+                                            // 41.9.A4 Rehana Khatoon
+                                            {
+                                              key: "41.9.A4", id: "41.9.A4", name: "Rehana Khatoon", ur: "ریحانہ خاتون", gender: "female", note: "m. Haqim Nazeer Ahmad S/O Niyaz Ahmad",
+                                              children: [
+                                                {
+                                                  key: "husn_ara", name: "Husn Ara", gender: "female", note: "m. Mohd. Mustafa Qureshi",
+                                                  children: [
+                                                    {
+                                                      name: "Naaz", gender: "female", note: "m. Shakir Husain Siddiqui",
+                                                      children: [
+                                                        { name: "Saba", gender: "female" }, { name: "Huma", gender: "female" },
+                                                        { name: "Shahid", gender: "male" }, { name: "Aamir", gender: "male" }, { name: "Mubashshir", gender: "male" }
+                                                      ]
+                                                    },
+                                                    {
+                                                      key: "shahnaz", name: "Shahnaz", gender: "female", spouseLabel: "42.22 Mujtaba Shaiq Jafri", spouseKey: "42.22"
+                                                    },
+                                                    {
+                                                      name: "Anjum", gender: "female", note: "m. Syed Shahnawaz Ahmad",
+                                                      children: [
+                                                        { name: "Tabish", gender: "male" },
+                                                        { name: "Faraaz", gender: "male", note: "m. Farhat", children: [{ name: "Aalif", gender: "male" }] },
+                                                        { name: "Saif", gender: "male", note: "m. Nausheen", children: [{ name: "Injeela", gender: "female" }] }
+                                                      ]
+                                                    },
+                                                    {
+                                                      name: "Parvez", gender: "male", note: "m. Shehla Khatoon",
+                                                      children: [{ name: "Zubiya", gender: "female" }, { name: "Zain", gender: "male" }, { name: "Zoya", gender: "female" }]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  key: "shamima", name: "Shamima", gender: "female", note: "m. Moizuddin Qureshi S/O Hakim Sheikh Siraj Ahmed",
+                                                  children: [
+                                                    {
+                                                      key: "farrukh", name: "Misbahuddin (Farrukh)", gender: "male", spouseLabel: "Atiya (d/o Shakeel Ahmad)", spouseKey: "atiya_shakeel",
+                                                      children: [{ name: "Mohd Hamza", gender: "male" }, { name: "Maryam Qureshi", gender: "female" }, { name: "Aamena Qureshi", gender: "female" }]
+                                                    },
+                                                    {
+                                                      key: "aizaz", name: "Mohd Aizaz (Khurram)", gender: "male", spouseLabel: "Fatima (d/o Shakeel Ahmad)", spouseKey: "fatima_shakeel",
+                                                      children: [{ name: "Abdul Hadi", gender: "male" }, { name: "Nada Fatima", gender: "female" }]
+                                                    },
+                                                    {
+                                                      name: "Mohd Aariz", gender: "male", note: "m. Sheiba Saadat",
+                                                      children: [{ name: "Hasan Ahmed", gender: "male" }, { name: "Nabeeha Aariz", gender: "female" }]
+                                                    },
+                                                    {
+                                                      name: "Nusrat Shamim", gender: "female", note: "m. Shaan Ahmad Siddiqui",
+                                                      children: [{ name: "Muniba Shaan", gender: "female" }, { name: "Sumaira Shan", gender: "female" }, { name: "Abdullah Shan", gender: "male" }]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  key: "shamim_ahmad", name: "Shamim Ahmad", gender: "male", note: "m. Surayya Jamal Farooqui D/O Ahmed Jamil Farooqui (Umri)",
+                                                  children: [
+                                                    {
+                                                      name: "Simin", gender: "female", note: "m. Shiraz Askari",
+                                                      children: [
+                                                        { name: "Saamir", gender: "male", note: "m. Meera" },
+                                                        { name: "Saaniya", gender: "female", note: "m. Fareed" }
+                                                      ]
+                                                    },
+                                                    {
+                                                      name: "Sabiha", gender: "female", note: "m. Asad Khan",
+                                                      children: [
+                                                        { name: "Kainat", gender: "female", note: "m. Ayun" },
+                                                        { name: "Fiza", gender: "female" }, { name: "Arsh", gender: "male" }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  key: "shakeel_ahmad", name: "Shakeel Ahmad", gender: "male", note: "m. Nuzhat Parveen D/O Aquiluddin",
+                                                  children: [
+                                                    { key: "fatima_shakeel", name: "Fatima", gender: "female", spouseLabel: "Mohd Aizaz (Khurram)", spouseKey: "aizaz" },
+                                                    { key: "atiya_shakeel", name: "Atiya", gender: "female", spouseLabel: "Misbahuddin (Farrukh)", spouseKey: "farrukh" },
+                                                    {
+                                                      name: "Iram", gender: "female", note: "m. M. Haris Farooqui",
+                                                      children: [{ name: "Ali Ibraheem Farooqui", gender: "male" }, { name: "Ali Abdullah Farooqui", gender: "male" }, { name: "Ali Ameen Farooqui", gender: "male" }]
+                                                    },
+                                                    {
+                                                      name: "Aiman", gender: "female", note: "m. Ahmed Faiz Abdul Majeed",
+                                                      children: [
+                                                        { name: "Aisha Ahmed Faiz", gender: "female" }, { name: "Abdullah Ahmed Faiz", gender: "male" },
+                                                        { name: "Yusuf Ahmed Faiz", gender: "male" }, { name: "Safiyya Ahmed Faiz", gender: "female" },
+                                                        { name: "Sarah Ahmed Faiz", gender: "female" }, { name: "Ameena Ahmed Faiz", gender: "female" },
+                                                        { name: "Mohammad Ahmed Faiz", gender: "male" }
+                                                      ]
+                                                    },
+                                                    {
+                                                      name: "Talha", gender: "male", note: "m. Ayesha Haya D/O Rauful Hasan Qureshi",
+                                                      children: [{ name: "Kulsoom Fatimah", gender: "female" }, { name: "Mohammad Qasim", gender: "male" }]
+                                                    },
+                                                    {
+                                                      name: "Sumaiya", gender: "female", note: "m. Adeel Mahmood",
+                                                      children: [{ name: "Huda Fatima Mahmood", gender: "female" }, { name: "Raabia Fatima Mahmood", gender: "female" }]
+                                                    },
+                                                    {
+                                                      name: "Umar", gender: "male", note: "m. Urooba D/O Tamsil",
+                                                      children: [{ name: "Yahya Umar Ahmed", gender: "male" }]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  key: "kafeel_ahmad", name: "Kafeel Ahmad", gender: "male", note: "m. Safia Khatoon",
+                                                  children: [
+                                                    {
+                                                      name: "Adnan", gender: "male", note: "m. Saba Naaz Siddiqui",
+                                                      children: [{ name: "Falak", gender: "female" }, { name: "Zahraan", gender: "male" }]
+                                                    },
+                                                    {
+                                                      name: "Danish", gender: "male", note: "m. Aisha Shamim",
+                                                      children: [{ name: "Anaiba", gender: "female" }, { name: "Ali", gender: "male" }]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  key: "shakeela", name: "Shakeela", gender: "female", note: "m. Shafiuddin Qureshi",
+                                                  children: [
+                                                    { name: "Shariq", gender: "male", children: [{ name: "Faiza", gender: "female" }, { name: "Saim", gender: "male" }] },
+                                                    { name: "Nasir", gender: "male", children: [{ name: "Aleeza", gender: "female" }, { name: "Areeb", gender: "male" }] },
+                                                    { name: "Adeel", gender: "male", children: [{ name: "Fatima", gender: "female" }, { name: "Moosa", gender: "male" }] },
+                                                    { name: "Bushra", gender: "female", children: [{ name: "Haris", gender: "male" }, { name: "Nabeel", gender: "male" }] },
+                                                    { name: "Sadaf", gender: "female", children: [{ name: "Arhan", gender: "male" }, { name: "Hajra", gender: "female" }] }
+                                                  ]
+                                                },
+                                                {
+                                                  key: "naseem_ahmad", name: "Naseem Ahmad", gender: "male", note: "m. Yasmeen Jamal Farooqui D/O Ahmed Jamil Farooqui (Umri)",
+                                                  children: [
+                                                    { name: "Areeb", gender: "male", note: "m. Nida", children: [{ name: "Inaya", gender: "female" }] },
+                                                    { name: "Sameer", gender: "male", note: "m. Sumbul", children: [{ name: "Feha", gender: "female" }] },
+                                                    { name: "Saad", gender: "male", note: "m. Anam", children: [{ name: "Haniya", gender: "female" }, { name: "Miran", gender: "male" }] }
+                                                  ]
+                                                },
+                                                {
+                                                  key: "vaseem_ahmad", name: "Vaseem Ahmad", gender: "male", note: "m. Shahista",
+                                                  children: [
+                                                    { key: "khadija", name: "Khadija", gender: "female", spouseLabel: "43.41 Mohd Mujtaba Jafri", spouseKey: "43.41" },
+                                                    { name: "Usama", gender: "male", note: "m. Aisha", children: [{ name: "Eisa Ahmad", gender: "male" }] },
+                                                    { name: "Hiba", gender: "female", note: "m. Syed Amaan Ismail", children: [{ name: "Haider", gender: "male" }] }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+
+                                    // ==================== BRANCH B: 39.2 SYED ASAD ALI ====================
+                                    {
+                                      key: "39.2", id: "39.2 · B", name: "Syed Asad Ali", ur: "سید اسد علی", gender: "branch-b",
+                                      children: [
+                                        {
+                                          key: "40.5.B", id: "40.5.B · B1", name: "Syed Ashiq Ali", ur: "سید عاشق علی", gender: "male", note: "W1 Kulsoom · W2 Mobeen Fatima",
+                                          children: [
+                                            // 41.10.B1 Rafiq Ali Jafri
+                                            {
+                                              key: "41.10.B1", id: "41.10.B1", name: "Rafiq Ali Jafri", ur: "رفیق علی جعفری", gender: "male", note: "1st Wife Kulsoom · m. Sadiqa Begum",
+                                              children: [
+                                                {
+                                                  key: "42.11", id: "42.11(41.10.B1)", name: "Raushan Akhtar", ur: "روشن اختر", gender: "female", note: "10.10.1905–18.12.13 · w/o Qazi Sajjad Ali",
+                                                  children: [
+                                                    {
+                                                      id: "1", name: "Shagufta Izhar (22/09/50)", gender: "female", note: "w/o Izharul Haque",
+                                                      children: [
+                                                        { name: "Najeeb Izhar (29/11/74)", gender: "male", note: "w. Hina Siddiqui", children: [{ name: "Shayan", gender: "male" }, { name: "Amal", gender: "female" }, { name: "Amani", gender: "female" }] },
+                                                        { name: "Samiha Izhar (3/1/79)", gender: "female", note: "w/o Mohd Aasif", children: [{ name: "Farhaan", gender: "male" }, { name: "Zaina", gender: "female" }] }
+                                                      ]
+                                                    },
+                                                    { id: "2", name: "Kahkashan Perveen", gender: "female", note: "w/o Rafat Saeed · Died 30.12.2008" },
+                                                    {
+                                                      id: "3", name: "Shehla Perveen", gender: "female", note: "w/o Junaid",
+                                                      children: [{ name: "3. Zain 2", gender: "male" }, { name: "2. Maheen (Fazila)", gender: "female" }, { name: "1. Zain 1", gender: "male" }]
+                                                    },
+                                                    {
+                                                      id: "4", name: "Qauzi Arshad Ali (Shannu)", gender: "male", note: "w. Yasmeen",
+                                                      children: [
+                                                        { name: "1. Ayaan", gender: "male", note: "m. Alisha", children: [{ name: "Anaabiya", gender: "female" }] },
+                                                        { name: "2. Umair", gender: "male" }, { name: "3. Urooj", gender: "female" }
+                                                      ]
+                                                    },
+                                                    {
+                                                      id: "5", name: "Qauzi Shahid Ali (20/10/61)", gender: "male", note: "w. Asmat Fatima",
+                                                      children: [{ name: "1. Nabiha", gender: "female" }, { name: "2. Areeb", gender: "male" }, { name: "3. Madeeha", gender: "female" }]
+                                                    },
+                                                    { id: "6", name: "Qauzi Ashhad Ali", gender: "male", note: "w. Tehseen" },
+                                                    {
+                                                      id: "7", name: "Naghma Perveen", gender: "female", note: "w/o Asif Khan",
+                                                      children: [{ name: "1. Rimsha", gender: "female" }, { name: "2. Heeba", gender: "female" }]
+                                                    },
+                                                    {
+                                                      id: "8", name: "Qauzi Rashid Ali (2.1.67)", gender: "male", note: "W1 Aaisha · W2 Nisha Khan",
+                                                      children: [{ name: "Mahira", gender: "female" }, { name: "Aaira", gender: "female" }]
+                                                    },
+                                                    {
+                                                      id: "9", name: "Zeba Perveen (Died)", gender: "female", note: "w/o Javed",
+                                                      children: [{ name: "1. Meeral", gender: "female" }, { name: "2. Daaem", gender: "male" }]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  key: "42.12", id: "42.12(41.10.B1)", name: "Shafqat Ali Jafri", ur: "شفقت علی جعفری", gender: "male", note: "m. Mehmooda Khatoon",
+                                                  children: [
+                                                    {
+                                                      id: "43.28(42.12)(41.10.B1)", name: "Rafat Ali Jafri", ur: "رفعت علی جعفری", gender: "male",
+                                                      children: [
+                                                        { id: "44.25(43.28)(42.12)(41.10.B1)", name: "Saarim Jafri", ur: "صارم جعفری", gender: "male" },
+                                                        { id: "44.26(43.28)(42.12)(41.10.B1)", name: "Baasim Jafri", ur: "باسم جعفری", gender: "male" }
+                                                      ]
+                                                    },
+                                                    {
+                                                      id: "43.29(42.12)(41.10.B1)", name: "Amir Jafri", ur: "عامر جعفری", gender: "male",
+                                                      children: [
+                                                        { id: "44.27(43.29)(42.12)(41.10.B1)", name: "Dania", ur: "دانیا", gender: "female" },
+                                                        { id: "44.28(43.29)(42.12)(41.10.B1)", name: "Sidra", ur: "سدرا", gender: "female" }
+                                                      ]
+                                                    },
+                                                    {
+                                                      id: "43.30(42.12)(41.10.B1)", name: "Farah", ur: "فرح", gender: "female", note: "w/o Zafar Siddiqui",
+                                                      children: [{ name: "Nabeeha", gender: "female" }, { name: "Zoya", gender: "female" }, { name: "Zohaib", gender: "male" }]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  key: "42.13", id: "42.13(41.10.B1)", name: "Qamar Jahan", ur: "قمر جہاں", gender: "female",
+                                                  spouseLabel: "42.1 Syed Murtaza Ali Jafri", spouseKey: "42.1"
+                                                },
+                                                {
+                                                  key: "42.14", id: "42.14(41.10.B1)", name: "Zareena Khatoon", ur: "زرینہ خاتون", gender: "female", note: "m. Shafaat Ahmad Siddiqui",
+                                                  children: [
+                                                    { name: "1. Asmat Fatima (22/2/71)", gender: "female", note: "w/o Quazi Shahid Ali (Imran)", children: [{ name: "Nabiha", gender: "female" }, { name: "Areeb", gender: "male" }, { name: "Madiha", gender: "female" }] },
+                                                    { name: "2. Wajahat Ahmad (31/12/69)", gender: "male", note: "w. Sumbul", children: [{ name: "Fayeza", gender: "female" }, { name: "Saaniya", gender: "female" }, { name: "Abdullah", gender: "male" }] },
+                                                    { name: "3. Iffat Fatima (26-1-74)", gender: "female", note: "w/o Dilshad Ahmad", children: [{ name: "Delisha", gender: "female" }, { name: "Taha", gender: "male" }] },
+                                                    { name: "4. Mohammad Aatif (13.12.79)", gender: "male", note: "w. Azli Mirza", children: [{ name: "Sara", gender: "female" }, { name: "Yousuf", gender: "male" }] }
+                                                  ]
+                                                },
+                                                {
+                                                  key: "42.15", id: "42.15(41.10.B1)", name: "Shamsul Islam Jafri", ur: "شمس الاسلام جعفری", gender: "male",
+                                                  spouseLabel: "42.25 Talat Jamal", spouseKey: "42.25",
+                                                  children: [
+                                                    {
+                                                      id: "43.31(42.15)(41.10.B1)", name: "Najmul Islam Jafri", ur: "نجم الاسلام جعفری", gender: "male", note: "m. Romana",
+                                                      children: [
+                                                        { id: "44.42(43.31)(42.15)(41.10.B1)", name: "Mishail", ur: "مشائل", gender: "female" },
+                                                        { id: "44.29(43.31)(42.15)(41.10.B1)", name: "Sumayya", ur: "سمیہ", gender: "female" }
+                                                      ]
+                                                    },
+                                                    {
+                                                      id: "43.32(42.15)(41.10.B1)", name: "Fabiha", ur: "فبیہا", gender: "female", note: "w/o Amir",
+                                                      children: [{ name: "Inaya", gender: "female" }, { name: "Aahil", gender: "male" }]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  key: "42.16", id: "42.16(41.10.B1)", name: "Sultana Akhtar", ur: "سلطانہ اختر", gender: "female", note: "w/o Noorul Haque Khan",
+                                                  children: [
+                                                    { name: "Shabina Khan", gender: "female", note: "w. Rizwan Khan", children: [{ name: "Mariam", gender: "female" }, { name: "Ibrahim", gender: "male" }] },
+                                                    { name: "Hina Khan", gender: "female", note: "w/o Faisal Hashim", children: [{ name: "1. Juveria (17th Feb)", gender: "female" }, { name: "2. Mohammad (24th Feb)", gender: "male" }, { name: "3. Moosa (7th Sept)", gender: "male" }] },
+                                                    { name: "Faisal Khan", gender: "male", note: "w. Naseeha Shakeel", children: [{ name: "1. Rehma", gender: "female" }, { name: "2. Maahi", gender: "female" }] }
+                                                  ]
+                                                },
+                                                {
+                                                  key: "42.17", id: "42.17(41.10.B1)", name: "Atique Ali Jafri", ur: "عاطق علی جعفری", gender: "male", note: "m. Yasmeen Jamal",
+                                                  children: [
+                                                    {
+                                                      id: "43.33(42.17)(41.10.B1)", name: "Saima", ur: "صائمہ", gender: "female", note: "w/o Kaashif Siddiqui",
+                                                      children: [{ name: "Iqra Siddiqui (4-Dec '07)", gender: "female" }, { name: "Numra Siddiqui (4 Dec '07)", gender: "female" }, { name: "Abaan Siddiqui (1 Jan 2013)", gender: "male" }]
+                                                    },
+                                                    {
+                                                      key: "43.34", id: "43.34(42.17)(41.10.B1)", name: "Mohammad Akif Jafri", ur: "محمد عاکف جعفری", gender: "male",
+                                                      spouseLabel: "43.27 Sara/Sana Jamal", spouseKey: "43.27",
+                                                      children: [
+                                                        { id: "44.30(43.34)(42.17)(41.10.B1)", name: "Haaziq Jafri", gender: "male" },
+                                                        { id: "44.31(43.34)(42.17)(41.10.B1)", name: "Aaira Jafri", gender: "female" },
+                                                        { id: "44.32(43.34)(42.17)(41.10.B1)", name: "Izyaan Jafri", gender: "male" }
+                                                      ]
+                                                    },
+                                                    {
+                                                      id: "43.35(42.17)(41.10.B1)", name: "Subia", ur: "ثبیہ", gender: "female", note: "w/o Najmus Saqib",
+                                                      children: [{ name: "1. Ahad Muhammad Saqib (10.11.2014)", gender: "male" }, { name: "Mohd Hamdan Saqib (10 Aug 2017)", gender: "male" }]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  key: "42.18", id: "42.18(41.10.B1)", name: "Noorul Islam Jafri", ur: "نور الاسلام جعفری", gender: "male", note: "m. Shehnaz Jahan",
+                                                  children: [
+                                                    { name: "Mohammad Daanyal", gender: "male", note: "m. Reshma D/O Sheikh Jalaludeen & Rizwana", children: [{ name: "Maira Jafri", gender: "female" }] }
+                                                  ]
+                                                }
+                                              ]
+                                            },
+
+                                            // 41.11.B1 Shaiq Ali Jafri
+                                            {
+                                              key: "41.11.B1", id: "41.11.B1", name: "Shaiq Ali Jafri", ur: "شائگ علی جعفری", gender: "male", note: "1st Wife Kulsoom",
+                                              children: [
+                                                { id: "42.19(41.11.B1)", name: "Husan Ara", ur: "حسن آرہ", gender: "female" },
+                                                {
+                                                  key: "42.20", id: "42.20(41.11.B1)", name: "Faiq Ali Jafri", ur: "فائق علی جعفری", gender: "male", note: "m. Fazeela Parveen",
+                                                  children: [
+                                                    { id: "43.36(42.20)(41.11.B1)", name: "Norul Ain", ur: "نور العین", gender: "female", note: "w/o Mohd Haris Siddiqui", children: [{ name: "Shiza Siddiqui", gender: "female" }] },
+                                                    {
+                                                      id: "43.37(42.20)(41.11.B1)", name: "Ahmad Ghizali Jafri", ur: "احمد الغزالی", gender: "male", note: "m. Ashifa Siddiqui",
+                                                      children: [
+                                                        { id: "44.33(43.37)(42.20)(41.11.B1)", name: "Ismail Ali Jafri", gender: "male" },
+                                                        { id: "44.34(43.37)(42.20)(41.11.B1)", name: "Irha Fatima Jafri", gender: "female" }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                { id: "42.21(41.11.B1)", name: "Khursheed Akhtar", ur: "خورشید اختر", gender: "female" },
+                                                {
+                                                  key: "42.22", id: "42.22(41.11.B1)", name: "Mujtaba Shaiq Jafri", ur: "مجتبی شائگ جعفری", gender: "male",
+                                                  spouseLabel: "Shahnaz (Husn Ara branch)", spouseKey: "shahnaz",
+                                                  children: [
+                                                    { key: "43.38", id: "43.38(42.22)(41.11.B1)", name: "Maria Kulsoom", ur: "ماریا کلثوم", gender: "female", spouseLabel: "43.22 Syed Anwar Ali", spouseKey: "43.22" },
+                                                    { id: "43.39(42.22)(41.11.B1)", name: "Sadia", ur: "سعدیہ", gender: "female", note: "m. Faiz Mobin", children: [{ name: "Shayan Mobin", gender: "male" }, { name: "Fatima Mobin", gender: "female" }] },
+                                                    { id: "43.40(42.22)(41.11.B1)", name: "Alia", ur: "عالیہ", gender: "female", note: "m. Mohammad Kashif", children: [{ name: "Isra Fatima", gender: "female" }] },
+                                                    {
+                                                      key: "43.41", id: "43.41(42.22)(41.11.B1)", name: "Mohd Mujtaba Jafri", ur: "محمد مجتبی جعفری", gender: "male",
+                                                      spouseLabel: "Khadija (d/o Vaseem Ahmad)", spouseKey: "khadija",
+                                                      children: [
+                                                        { id: "44.35(43.41)(42.22)(41.11.B1)", name: "Abaan Jafri", ur: "ابان جعفری", gender: "male" },
+                                                        { id: "44.36(43.41)(42.22)(41.11.B1)", name: "Abu Musa", ur: "ابو موسیٰ", gender: "male" }
+                                                      ]
+                                                    },
+                                                    { id: "43.42(42.22)(41.11.B1)", name: "Ahmad Mujtaba Jafri", ur: "احمد مجتبی جعفری", gender: "male" }
+                                                  ]
+                                                },
+                                                { id: "42.23(41.11.B1)", name: "Aisha Feroz", ur: "عائشہ فیروز", gender: "female" }
+                                              ]
+                                            },
+
+                                            // 41.12.B1 Laiq Ali Jafri
+                                            {
+                                              key: "41.12.B1", id: "41.12.B1", name: "Laiq Ali Jafri", ur: "لائق علی جعفری", gender: "male", note: "1st Wife Kulsoom",
+                                              children: [
+                                                { key: "42.24", id: "42.24(41.12.B1)", name: "Shamail Akhtar", ur: "شمال اختر", gender: "female" },
+                                                { key: "42.25", id: "42.25(41.12.B1)", name: "Talat Jamal", ur: "طلعت جمال", gender: "female", spouseLabel: "42.15 Shamsul Islam Jafri", spouseKey: "42.15" }
+                                              ]
+                                            },
+
+                                            // 41.13.B1 Shamim Ara Khatoon
+                                            {
+                                              key: "41.13.B1", id: "41.13.B1", name: "Shamim Ara Khatoon", ur: "شمیم خاتون", gender: "female", note: "2nd Wife Mobeen Fatima",
+                                              children: [
+                                                { name: "Akhtar Sayed", gender: "male", children: [{ name: "Faseeha", gender: "female" }, { name: "Faraz", gender: "male" }, { name: "Easha", gender: "female" }, { name: "Mohd Ahmad", gender: "male" }] },
+                                                { name: "Sualiha", gender: "female", note: "m. Jaleel Ahmad Siddiqui", children: [{ name: "Khalid Siddiqui", gender: "male" }, { name: "Atiya Jaleel", gender: "female" }, { name: "Shariq", gender: "male" }] },
+                                                { key: "najma", name: "Najma", gender: "female", spouseLabel: "42.2 Irtaza Ali Jafri", spouseKey: "42.2" },
+                                                {
+                                                  name: "Nasra", gender: "female", note: "m. Haseen Ahmad S/O Yaseen Ahmad",
+                                                  children: [
+                                                    { name: "Shahina Khatoon", gender: "female", note: "m. Shariq Siddiqui" },
+                                                    { name: "Salma", gender: "female" }, { name: "Nadia", gender: "female" }, { name: "Syed Ahmad", gender: "male" },
+                                                    { name: "Sufiya", gender: "female" }, { name: "Azra", gender: "female" }, { name: "Waqas", gender: "male" }
+                                                  ]
+                                                }
+                                              ]
+                                            },
+
+                                            { id: "41.14.B1", name: "Qasim Ara Khatoon", ur: "قاسم علی خاتون", gender: "female", note: "2nd Wife Mobeen Fatima" },
+                                            { key: "41.15.B1", id: "41.15.B1", name: "Noor Jahan Khatoon", ur: "نور جہاں خاتون", gender: "female", note: "2nd Wife Mobeen Fatima", spouseLabel: "41.7.A4 Rehan Ali Jafri", spouseKey: "41.7.A4" },
+
+                                            // 41.16.B1 Shafiq Ali Jafri
+                                            {
+                                              key: "41.16.B1", id: "41.16.B1", name: "Shafiq Ali Jafri", ur: "شفیق علی جعفری", gender: "male", note: "2nd Wife Mobeen Fatima · m. Naseem Begum",
+                                              children: [
+                                                { id: "42.26(41.16.B1)", name: "Mohammad Azim Jafri", ur: "محمد عظیم جعفری", gender: "male" },
+                                                {
+                                                  id: "42.27(41.16.B1)", name: "Muzaffar Ali Jafri", ur: "مظفر علی جعفری", gender: "male", note: "m. Farheen Aziz",
+                                                  children: [{ id: "43.43(42.27)(41.16.B1)", name: "Aleeza", ur: "علیزہ", gender: "female" }, { id: "43.44(42.27)(41.16.B1)", name: "Umnaiza", ur: "عنائزہ", gender: "female" }]
+                                                },
+                                                { id: "42.28(41.16.B1)", name: "Irtiza Ali Jafri", ur: "ارتضی علی جعفری", gender: "male", children: [{ id: "43.56(42.28)(41.16.B1)", name: "Mariyam", gender: "female" }] },
+                                                { id: "42.29(41.16.B1)", name: "Najmussahar", ur: "نجم السحر", gender: "female", note: "m. Pervez" },
+                                                { id: "42.30(41.16.B1)", name: "Badrussahar", ur: "بدر السحر", gender: "female" }
+                                              ]
+                                            },
+
+                                            // 41.17.B1 Anwar Jahan
+                                            {
+                                              key: "41.17.B1", id: "41.17.B1", name: "Anwar Jahan", ur: "انور جہاں", gender: "female", note: "2nd Wife Mobeen Fatima · m. Syed Ali Mohsin",
+                                              children: [
+                                                { name: "Syed Moin-uz-Zafar", gender: "male", note: "m. Shehwar", children: [{ name: "Hamza", gender: "male" }, { name: "Hammad", gender: "male" }] },
+                                                { name: "Iffat Zafar", gender: "female", note: "m. Syed Mohd Arif", children: [{ name: "Areeba Arif", gender: "female", note: "m. Al Hussain Ahmad", children: [{ name: "Aliyana", gender: "female" }] }] },
+                                                { name: "Syed Mohd Zaki", gender: "male", note: "m. Nayyar", children: [{ name: "Hiba", gender: "female" }, { name: "Shahzeb", gender: "male" }] },
+                                                { name: "Syed Ali Raza", gender: "male", note: "m. Shaheen" },
+                                                { name: "Syed Mohd Wasi", gender: "male" }
+                                              ]
+                                            },
+
+                                            { id: "41.18.B1", name: "Iqbal Fatima", ur: "اقبال فاطمہ", gender: "female", note: "2nd Wife Mobeen Fatima" },
+
+                                            // 41.19.B1 Mohammad Ali Jafri
+                                            {
+                                              key: "41.19.B1", id: "41.19.B1", name: "Mohammad Ali Jafri", ur: "محمد علی جعفری", gender: "male", note: "m. Qaiser Jahan D/O Hakeem Zubair Ahmad",
+                                              children: [
+                                                { id: "42.31(41.19.B1)", name: "Lubna", ur: "لبنی", gender: "female", note: "m. Akhlaq", children: [{ name: "Hamnah Zahra", gender: "female" }] },
+                                                { id: "42.32(41.19.B1)", name: "Ahmar Jafri", ur: "احمر جعفری", gender: "male", note: "m. Aisha D/O Syed Ayaz Ahmad", children: [{ id: "43.45(42.32)(41.19.B1)", name: "Mohammad Arhan Jafri", gender: "male" }] }
+                                              ]
+                                            },
+
+                                            // 41.20.B1 Taufiq Ali Jafri
+                                            {
+                                              key: "41.20.B1", id: "41.20.B1", name: "Taufiq Ali Jafri", ur: "توفیق علی جعفری", gender: "male", note: "m. Dildar Akhtar",
+                                              children: [
+                                                { id: "42.33(41.20.B1)", name: "Shuaiba", ur: "شعیب", gender: "female", note: "m. Mughees Jilani", children: [{ name: "Auqsa Jilani", gender: "female" }, { name: "Haris Jilani", gender: "male" }] },
+                                                { id: "42.34(41.20.B1)", name: "Shehla", ur: "شہلا", gender: "female", note: "m. Mazhar Masood Rizvi", children: [{ name: "Hassan Masood", gender: "male" }, { name: "Bilal Masood", gender: "male" }] },
+                                                { id: "42.35(41.20.B1)", name: "Arshad Ali Jafri", ur: "ارشد علی جعفری", gender: "male", note: "m. Hafsa Khalid", children: [{ id: "43.46(42.35)(41.20.B1)", name: "Hussain Ali Jafri", ur: "حسین علی جعفری", gender: "male" }, { id: "43.47(42.35)(41.20.B1)", name: "Hasan Ali Jafri", ur: "حسن علی جعفری", gender: "male" }] },
+                                                { id: "42.36(41.20.B1)", name: "Faisal Ali Jafri", ur: "فیصل علی جعفری", gender: "male", note: "m. Ghazala Khalid", children: [{ id: "43.48(42.36)(41.20.B1)", name: "Zara Batool", gender: "female" }] },
+                                                { id: "42.37(41.20.B1)", name: "Mohammad Anas Jafri", ur: "محمد انس جعفری", gender: "male", note: "m. Iqura Rais", children: [{ id: "43.49(42.37)(41.20.B1)", name: "Fatima", ur: "فاطمہ", gender: "female" }, { id: "43.50(42.37)(41.20.B1)", name: "Asad Ali Jafri", ur: "اسد علی جعفری", gender: "male" }] }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        { id: "40.6.B · B2", name: "Hajra Khatoon", ur: "حافظہ خاتون", gender: "female" },
+                                        { id: "40.7.B · B3", name: "Zahida Khatoon", ur: "زاہدہ خاتون", gender: "female" },
+                                        {
+                                          id: "40.8.B · B4", name: "Syed Mazhar Ali", ur: "سید مظہر علی", gender: "male",
+                                          children: [
+                                            {
+                                              id: "41.21.B4", name: "Syed Raunaq Ali", ur: "سید رونق علی", gender: "male",
+                                              children: [
+                                                { id: "42.9(41.21.B4)", name: "Shamima Khatoon", ur: "شمیمہ خاتون", gender: "female" },
+                                                { id: "42.10(41.21.B4)", name: "Ubaida Khatoon", ur: "عبیدہ خاتون", gender: "female" }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+
+                                    // ==================== BRANCH C: 39.3 ALEEMUN-NISA ====================
+                                    { key: "39.3", id: "39.3 · C", name: "Aleemun-nisa", ur: "علم النساء", gender: "female" }
+                                  ]
+                                }
+                              ]
+                            },
+                            { id: "37.2(36.1)", name: "Syed Ameer Ali", ur: "سید امیر علی", gender: "male" }
+                          ]
+                        },
+                        { id: "36.2", name: "Syed Peer Ali", ur: "سید پیر علی", gender: "male" }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            { id: "33.2", name: "Qazi Syed Sadruddin", ur: "قاضی سید صدر الدین", gender: "male", note: "Qazi of Azampur" }
+          ]
+        }
+      ]
+    };
+
+    // 41 Indexed Members (Slides 2-4) mapped to their node keys in the unified tree
+    const INDEX_LIST = [
+      { sno: 1, name: "Maulvi Syed Zahoor Ali", lineage: "S/O Syed Sarfaz Ali", key: "40.1.1" },
+      { sno: 2, name: "Haji Syed Aftab Ali", lineage: "S/O Syed Sarfaz Ali", key: "40.4.1" },
+      { sno: 3, name: "Zia Ali Jafri", lineage: "S/O Haji Syed Aftab Ali", key: "41.5.A4" },
+      { sno: 4, name: "Syed Murtaza Ali Jafri", lineage: "S/O Zia Ali Jafri", key: "42.1" },
+      { sno: 5, name: "Irtaza Ali Jafri", lineage: "S/O Zia Ali Jafri", key: "42.2" },
+      { sno: 6, name: "Istifa Ali Jafri", lineage: "S/O Zia Ali Jafri", key: "42.3" },
+      { sno: 7, name: "Iqbal Ahmad Siddiqui", lineage: "S/O Zia Ali Jafri", key: "42.4" },
+      { sno: 8, name: "Azhar Ali Jafri", lineage: "S/O Haji Syed Aftab Ali", key: "41.6.A4" },
+      { sno: 9, name: "Syed Akhtar Ali", lineage: "S/O Azhar Ali Jafri", key: "42.6" },
+      { sno: 10, name: "Syed Ashraf Ali", lineage: "S/O Azhar Ali Jafri", key: "42.7" },
+      { sno: 11, name: "Rehan Ali Jafri", lineage: "S/O Haji Syed Aftab Ali", key: "41.7.A4" },
+      { sno: 12, name: "Afsar Ali Jafri", lineage: "S/O Rehan Ali Jafri", key: "42.8" },
+      { sno: 13, name: "Syed Asad Ali", lineage: "S/O Qazi Syed Shair Ali", key: "39.2" },
+      { sno: 14, name: "Syed Ashiq Ali", lineage: "S/O Syed Asad Ali", key: "40.5.B" },
+      { sno: 15, name: "Rafiq Ali Jafri", lineage: "S/O Syed Ashiq Ali", key: "41.10.B1" },
+      { sno: 16, name: "Raushan Akhtar", lineage: "D/O Rafiq Ali Jafri", key: "42.11" },
+      { sno: 17, name: "Shafqat Ali Jafri", lineage: "S/O Rafiq Ali Jafri", key: "42.12" },
+      { sno: 18, name: "Qamar Jahan", lineage: "D/O Rafiq Ali Jafri", key: "42.13" },
+      { sno: 19, name: "Zareena Khatoon", lineage: "D/O Rafiq Ali Jafri", key: "42.14" },
+      { sno: 20, name: "Shamsul Islam Jafri", lineage: "S/O Rafiq Ali Jafri", key: "42.15" },
+      { sno: 21, name: "Sultana Akhtar", lineage: "D/O Rafiq Ali Jafri", key: "42.16" },
+      { sno: 22, name: "Atique Ali Jafri", lineage: "S/O Rafiq Ali Jafri", key: "42.17" },
+      { sno: 23, name: "Noorul Islam Jafri", lineage: "S/O Rafiq Ali Jafri", key: "42.18" },
+      { sno: 24, name: "Shaiq Ali Jafri", lineage: "S/O Syed Ashiq Ali", key: "41.11.B1" },
+      { sno: 25, name: "Faiq Ali Jafri", lineage: "S/O Shaiq Ali Jafri", key: "42.20" },
+      { sno: 26, name: "Mujtaba Ali Jafri", lineage: "S/O Shaiq Ali Jafri", key: "42.22" },
+      { sno: 27, name: "Laiq Ali Jafri", lineage: "S/O Syed Ashiq Ali", key: "41.12.B1" },
+      { sno: 28, name: "Shafiq Ali Jafri", lineage: "S/O Syed Ashiq Ali", key: "41.16.B1" },
+      { sno: 29, name: "Mohammad Ali Jafri", lineage: "S/O Syed Ashiq Ali", key: "41.19.B1" },
+      { sno: 30, name: "Taufiq Ali Jafri", lineage: "S/O Syed Ashiq Ali", key: "41.20.B1" },
+      { sno: 31, name: "Rehana Khatoon", lineage: "D/O Haji Syed Aftab Ali", key: "41.9.A4" },
+      { sno: 32, name: "Husn Ara", lineage: "D/O Rehana Khatoon", key: "husn_ara" },
+      { sno: 33, name: "Shamima", lineage: "D/O Rehana Khatoon", key: "shamima" },
+      { sno: 34, name: "Shamim Ahmad", lineage: "S/O Rehana Khatoon", key: "shamim_ahmad" },
+      { sno: 35, name: "Shakeel Ahmad", lineage: "S/O Rehana Khatoon", key: "shakeel_ahmad" },
+      { sno: 36, name: "Kafeel Ahmad", lineage: "S/O Rehana Khatoon", key: "kafeel_ahmad" },
+      { sno: 37, name: "Shakeela", lineage: "D/O Rehana Khatoon", key: "shakeela" },
+      { sno: 38, name: "Naseem Ahmad", lineage: "S/O Rehana Khatoon", key: "naseem_ahmad" },
+      { sno: 39, name: "Vaseem Ahmad", lineage: "S/O Rehana Khatoon", key: "vaseem_ahmad" },
+      { sno: 40, name: "Shamim Ara Khatoon", lineage: "D/O Syed Ashiq Ali", key: "41.13.B1" },
+      { sno: 41, name: "Anwar Jahan", lineage: "D/O Syed Ashiq Ali", key: "41.17.B1" }
+    ];
+
+    // =========================================================================
+    // 2. RENDERER, PAN/ZOOM, SEARCH & SPOUSE JUMP ENGINE
+    // =========================================================================
+    const SEARCH_INDEX = [];
+    const KEY_TO_DOM = {};
+    const NODE_META = {};
+    let nodeSeq = 0;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function esc(s) {
+      return s ? String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;") : "";
+    }
+
+    function extractDates(text) {
+      if (!text) return "";
+      const matches = text.match(/\b(?:\d{1,2}[./-]\d{1,2}[./-]\d{2,4}|\d{4}\s*AD|\d{1,2}(?:st|nd|rd|th)?\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*(?:\s+\d{2,4})?|\d{1,2}\s*-\s*Dec\s*'?\d{2})\b/gi);
+      return matches ? [...new Set(matches)].join(" · ") : "";
+    }
+
+    function countDescendants(node) {
+      if (!node.children || !node.children.length) return 0;
+      let total = node.children.length;
+      for (const ch of node.children) total += countDescendants(ch);
+      return total;
+    }
+
+    function inferBranch(node, parentBranch) {
+      if (node.key === "39.1") return "Branch A · Syed Sarfaraz Ali";
+      if (node.key === "39.2") return "Branch B · Syed Asad Ali";
+      if (node.key === "39.3") return "Branch C · Aleemun-nisa";
+      return parentBranch || "Trunk (Gen 31–38)";
+    }
+
+    function createCardHtml(node, hasChildren, gen, parentDomId, branchName) {
+      const domId = `n-${++nodeSeq}`;
+      if (node.key) KEY_TO_DOM[node.key] = domId;
+      const dates = extractDates(`${node.name || ""} ${node.note || ""}`);
+      const descCount = countDescendants(node);
+
+      NODE_META[domId] = {
+        domId,
+        node,
+        gen,
+        parentDomId,
+        childDomIds: [],
+        branch: branchName,
+        dates,
+        descCount
+      };
+      if (parentDomId && NODE_META[parentDomId]) {
+        NODE_META[parentDomId].childDomIds.push(domId);
+      }
+
+      SEARCH_INDEX.push({
+        domId,
+        name: node.name || "",
+        ur: node.ur || "",
+        id: node.id || "",
+        branch: branchName,
+        note: (node.note || "") + (node.spouseLabel ? " " + node.spouseLabel : "")
+      });
+
+      const spouseHtml = node.spouseKey
+        ? `<button class="spouse-jump" data-jump-key="${esc(node.spouseKey)}" title="Jump to spouse in tree">💍 ${esc(node.spouseLabel)}</button>`
+        : "";
+
+      const toggleHtml = hasChildren
+        ? `<button class="toggle-btn" title="Expand / Collapse upward branch">−</button>`
+        : "";
+
+      return `
+        <div id="${domId}" class="node-card ${node.gender || "male"}" data-gen="${gen}" ${node.key ? `data-key="${esc(node.key)}"` : ""} style="left:${node._x}px;top:${node._y}px;">
+          ${toggleHtml}
+          <div class="node-id">${node.id ? `${esc(node.id)} · ` : ""}Gen ${gen}</div>
+          <div class="node-name">${esc(node.name)}</div>
+          ${node.ur ? `<div class="node-urdu urdu">${esc(node.ur)}</div>` : ""}
+          ${node.note ? `<div class="node-note">${esc(node.note)}</div>` : ""}
+          ${spouseHtml}
+        </div>
+      `;
+    }
+
+    const CARD_W = 154;
+    const CARD_H = 110;
+    const H_GAP = 14;
+    const V_GAP = 28;
+    const TRUNK_V_GAP = 22;
+    const MAX_COLS = 3;
+
+    function measureBase(node, gen) {
+      if (gen >= 40 || !node.children || !node.children.length) {
+        return { w: CARD_W, h: CARD_H };
+      }
+      const childBoxes = node.children.map(ch => measureBase(ch, gen + 1));
+      const totalW = childBoxes.reduce((a, b, i) => a + b.w + (i > 0 ? H_GAP : 0), 0);
+      const maxH = Math.max(...childBoxes.map(b => b.h));
+      const gap = gen < 38 ? TRUNK_V_GAP : V_GAP;
+      return { w: Math.max(CARD_W, totalW), h: CARD_H + gap + maxH };
+    }
+
+    function placeBase(node, gen, leftX, bottomY) {
+      const box = measureBase(node, gen);
+      node._x = Math.round(leftX + box.w / 2 - CARD_W / 2);
+      node._y = Math.round(bottomY - CARD_H);
+      node._gen = gen;
+      if (gen >= 40 || !node.children || !node.children.length) return;
+      const childBoxes = node.children.map(ch => ({ ch, box: measureBase(ch, gen + 1) }));
+      const totalW = childBoxes.reduce((a, b, i) => a + b.box.w + (i > 0 ? H_GAP : 0), 0);
+      let cx = leftX + (box.w - totalW) / 2;
+      const gap = gen < 38 ? TRUNK_V_GAP : V_GAP;
+      const childBottom = node._y - gap;
+      for (const item of childBoxes) {
+        placeBase(item.ch, gen + 1, cx, childBottom);
+        cx += item.box.w + H_GAP;
+      }
+    }
+
+    function measureUpper(node, gen) {
+      if (!node.children || !node.children.length) return { w: CARD_W, h: CARD_H };
+      const childBoxes = node.children.map(ch => measureUpper(ch, gen + 1));
+      const rows = [];
+      for (let i = 0; i < childBoxes.length; i += MAX_COLS) rows.push(childBoxes.slice(i, i + MAX_COLS));
+      let maxRowW = CARD_W, totalH = 0;
+      for (const row of rows) {
+        const rw = row.reduce((a, b, i) => a + b.w + (i > 0 ? H_GAP : 0), 0);
+        const rh = Math.max(...row.map(b => b.h));
+        if (rw > maxRowW) maxRowW = rw;
+        totalH += rh + V_GAP;
+      }
+      return { w: maxRowW, h: CARD_H + V_GAP + totalH };
+    }
+
+    function placeUpperChildren(parentNode, gen, leftX, bottomY, availW) {
+      const childBoxes = parentNode.children.map(ch => ({ ch, box: measureUpper(ch, gen + 1) }));
+      const rows = [];
+      for (let i = 0; i < childBoxes.length; i += MAX_COLS) rows.push(childBoxes.slice(i, i + MAX_COLS));
+      let curBottom = bottomY;
+      for (const row of rows) {
+        const rw = row.reduce((a, b, i) => a + b.box.w + (i > 0 ? H_GAP : 0), 0);
+        const rh = Math.max(...row.map(b => b.box.h));
+        let cx = leftX + (availW - rw) / 2;
+        for (const item of row) {
+          const ch = item.ch;
+          const b = item.box;
+          ch._x = Math.round(cx + b.w / 2 - CARD_W / 2);
+          ch._y = Math.round(curBottom - CARD_H);
+          ch._gen = gen + 1;
+          if (ch.children && ch.children.length) {
+            placeUpperChildren(ch, gen + 1, cx, ch._y - V_GAP, b.w);
+          }
+          cx += b.w + H_GAP;
+        }
+        curBottom -= (rh + V_GAP);
+      }
+    }
+
+    function computeFixedLayout(root, startGen = 31) {
+      const baseBox = measureBase(root, startGen);
+      const gen40Parents = [];
+      (function findGen40(n, g) {
+        if (g === 40 && n.children && n.children.length) gen40Parents.push(n);
+        else if (g < 40 && n.children) n.children.forEach(c => findGen40(c, g + 1));
+      })(root, startGen);
+
+      const upperBoxes = gen40Parents.map(p => {
+        const childBoxes = p.children.map(ch => measureUpper(ch, 41));
+        const rows = [];
+        for (let i = 0; i < childBoxes.length; i += MAX_COLS) rows.push(childBoxes.slice(i, i + MAX_COLS));
+        let maxW = CARD_W, totalH = 0;
+        for (const row of rows) {
+          const rw = row.reduce((a, b, i) => a + b.w + (i > 0 ? H_GAP : 0), 0);
+          const rh = Math.max(...row.map(b => b.h));
+          if (rw > maxW) maxW = rw;
+          totalH += rh + V_GAP;
+        }
+        return { p, w: maxW, h: totalH };
+      });
+
+      const totalUpperW = upperBoxes.reduce((a, b, i) => a + b.w + (i > 0 ? 40 : 0), 0);
+      const maxUpperH = Math.max(...upperBoxes.map(b => b.h));
+      const WORLD_CENTER_X = Math.max(baseBox.w, totalUpperW) / 2 + 60;
+      const BASE_BOTTOM_Y = maxUpperH + baseBox.h + 220;
+
+      placeBase(root, startGen, WORLD_CENTER_X - baseBox.w / 2, BASE_BOTTOM_Y);
+
+      // Find top of Gen 40 to leave space for ribbon + upper canopy
+      let gen40MinY = Infinity;
+      for (const p of gen40Parents) if (p._y < gen40MinY) gen40MinY = p._y;
+
+      let ux = WORLD_CENTER_X - totalUpperW / 2;
+      for (const ub of upperBoxes) {
+        placeUpperChildren(ub.p, 40, ux, gen40MinY - 170, ub.w);
+        ux += ub.w + 40;
+      }
+
+      return {
+        width: Math.round(Math.max(baseBox.w, totalUpperW) + 120),
+        height: Math.round(BASE_BOTTOM_Y + 60),
+        rootCx: root._x + CARD_W / 2,
+        baseBottomY: BASE_BOTTOM_Y,
+        gen40MinY
+      };
+    }
+
+    function collectFixedCards(node, gen = 31, parentDomId = null, parentBranch = "Trunk (Gen 31–38)", out = []) {
+      const branchName = inferBranch(node, parentBranch);
+      const hasChildren = !!(node.children && node.children.length > 0);
+      out.push(createCardHtml(node, hasChildren, gen, parentDomId, branchName));
+      const myDomId = `n-${nodeSeq}`;
+      NODE_META[myDomId].x = node._x;
+      NODE_META[myDomId].y = node._y;
+      NODE_META[myDomId].collapsed = false;
+      if (hasChildren) {
+        for (const ch of node.children) {
+          collectFixedCards(ch, gen + 1, myDomId, branchName, out);
+        }
+      }
+      return out;
+    }
+
+    function buildUnifiedTree() {
+      const dims = computeFixedLayout(UNIFIED_TREE, 31);
+      const cardsHtml = collectFixedCards(UNIFIED_TREE, 31, null, "Trunk (Gen 31–38)").join("");
+      const treeEl = document.getElementById("unifiedTree");
+      treeEl.style.width = `${dims.width}px`;
+      treeEl.style.height = `${dims.height}px`;
+      treeEl.innerHTML = `<svg id="treeLines" width="${dims.width}" height="${dims.height}"></svg>${cardsHtml}`;
+
+      // Position ornate title ribbon right above Gen 40 canopy
+      const ribbon = document.querySelector(".canvas-ribbon");
+      if (ribbon) {
+        ribbon.style.left = `${Math.round(dims.rootCx + 140)}px`;
+        ribbon.style.top = `${Math.round(dims.gen40MinY - 120)}px`;
+        ribbon.style.transform = "translateX(-50%)";
+      }
+
+      drawConnectors();
+      updateGenRuler();
+      renderMinimap();
+    }
+
+    let activeLineageSet = new Set();
+
+    function drawConnectors() {
+      const svg = document.getElementById("treeLines");
+      if (!svg) return;
+      const paths = [];
+
+      Object.values(NODE_META).forEach(pm => {
+        const pCard = document.getElementById(pm.domId);
+        if (!pCard || pCard.classList.contains("branch-hidden") || pm.collapsed) return;
+        const x1 = pm.x + CARD_W / 2;
+        const y1 = pm.y;
+
+        for (const cid of pm.childDomIds) {
+          const cm = NODE_META[cid];
+          const chCard = document.getElementById(cid);
+          if (!cm || !chCard || chCard.classList.contains("branch-hidden")) continue;
+          const x2 = cm.x + CARD_W / 2;
+          const y2 = cm.y + chCard.offsetHeight;
+          const midY = (y1 + y2) / 2;
+          const d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${x1.toFixed(1)} ${midY.toFixed(1)}, ${x2.toFixed(1)} ${midY.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+          const isLineage = activeLineageSet.has(pm.domId) && activeLineageSet.has(cid);
+          paths.push(`<path d="${d}" class="branch-path${isLineage ? " lineage-active" : ""}" />`);
+        }
+      });
+
+      svg.innerHTML = paths.join("");
+    }
+
+    function setSubtreeHidden(domId, hidden) {
+      const m = NODE_META[domId];
+      if (!m) return;
+      for (const cid of m.childDomIds) {
+        const chEl = document.getElementById(cid);
+        if (chEl) chEl.classList.toggle("branch-hidden", hidden);
+        const cm = NODE_META[cid];
+        if (cm) {
+          // If expanding parent, only reveal children if child itself is not collapsed
+          if (hidden || !cm.collapsed) {
+            setSubtreeHidden(cid, hidden);
+          }
+        }
+      }
+    }
+
+    function toggleBranchAt(domId, forceCollapse = null) {
+      const m = NODE_META[domId];
+      if (!m || !m.childDomIds.length) return;
+      const nextCollapsed = forceCollapse !== null ? forceCollapse : !m.collapsed;
+      m.collapsed = nextCollapsed;
+      const btn = document.getElementById(domId)?.querySelector(".toggle-btn");
+      if (btn) btn.textContent = nextCollapsed ? "+" : "−";
+      setSubtreeHidden(domId, nextCollapsed);
+    }
+
+    function highlightBloodline(cardEl) {
+      activeLineageSet.clear();
+      document.querySelectorAll(".lineage-node").forEach(n => n.classList.remove("lineage-node"));
+      const treeEl = document.getElementById("unifiedTree");
+
+      if (!cardEl) {
+        treeEl.classList.remove("tree-dimmed");
+        document.getElementById("inspectorCard").style.display = "none";
+        drawConnectors();
+        return;
+      }
+
+      const chainMeta = [];
+      let curId = cardEl.id;
+      while (curId && NODE_META[curId]) {
+        activeLineageSet.add(curId);
+        const cEl = document.getElementById(curId);
+        if (cEl) cEl.classList.add("lineage-node");
+        chainMeta.unshift(NODE_META[curId]);
+        curId = NODE_META[curId].parentDomId;
+      }
+
+      treeEl.classList.add("tree-dimmed");
+      drawConnectors();
+
+      const meta = NODE_META[cardEl.id];
+      if (!meta) return;
+      const n = meta.node;
+
+      document.getElementById("insId").textContent = `${n.id ? n.id + " · " : ""}Gen ${meta.gen}`;
+      document.getElementById("insName").textContent = n.name || "";
+      document.getElementById("insUrdu").textContent = n.ur || "";
+      document.getElementById("insBranch").textContent = `${meta.branch} · ${meta.descCount} descendants`;
+
+      const metaLines = [];
+      const verStatus = n.verificationStatus || (["31", "32", "33.1", "33.2"].includes(n.key) ? "Documented" : "Family-reported");
+      const verIcon = verStatus === "Documented" ? "📜" : (verStatus === "Unverified" ? "❔" : "👪");
+      metaLines.push(`${verIcon} <strong>Verification:</strong> ${esc(verStatus)}`);
+      if (meta.dates) metaLines.push(`📅 <strong>Dates:</strong> ${esc(meta.dates)}`);
+      if (n.note) metaLines.push(`📝 <strong>Notes:</strong> ${esc(n.note)}`);
+      if (n.spouseLabel) metaLines.push(`💍 <strong>Spouse:</strong> ${esc(n.spouseLabel)}`);
+      if (n.sources && n.sources.length) {
+        metaLines.push(`📚 <strong>Sources:</strong> ${esc(n.sources.map(s => s.title || s).join("; "))}`);
+      } else if (n.key && SLIDE_MAP_ARCHIVE[n.key]) {
+        metaLines.push(`📚 <strong>Sources:</strong> Jafri Shijrah PDF (Slide(s) ${SLIDE_MAP_ARCHIVE[n.key].join(", ")})`);
+      } else {
+        metaLines.push(`📚 <strong>Sources:</strong> Jafri Shijrah PDF`);
+      }
+      if (n.stories && n.stories.length) {
+        metaLines.push(`📖 <strong>Family Story:</strong> ${esc(n.stories.join(" · "))}`);
+      }
+      document.getElementById("insMeta").innerHTML = metaLines.join("<br>");
+
+      const relParts = [];
+      if (meta.parentDomId && NODE_META[meta.parentDomId]) {
+        const p = NODE_META[meta.parentDomId];
+        relParts.push(`<div><strong>Parent:</strong> <span class="ins-chip" data-jump-dom="${p.domId}">${esc(p.node.name)}</span></div>`);
+      }
+      if (meta.childDomIds.length) {
+        const chips = meta.childDomIds.map(cid => {
+          const cm = NODE_META[cid];
+          return cm ? `<span class="ins-chip" data-jump-dom="${cm.domId}">${esc(cm.node.name)}</span>` : "";
+        }).join("");
+        relParts.push(`<div><strong>Children (${meta.childDomIds.length}):</strong> ${chips}</div>`);
+      }
+      if (chainMeta.length > 1) {
+        const trail = chainMeta.slice(-5).map(m => `<span class="ins-chip" data-jump-dom="${m.domId}">${esc(m.node.name)}</span>`).join(" → ");
+        relParts.push(`<div style="margin-top:4px;"><strong>Ancestors:</strong> ${trail}</div>`);
+      }
+      document.getElementById("insRelations").innerHTML = relParts.join("");
+
+      const actions = [];
+      if (meta.childDomIds.length) {
+        actions.push(`<button class="ins-btn primary" data-ins-action="branch" data-dom="${meta.domId}">🌿 View Branch</button>`);
+      }
+      if (meta.parentDomId) {
+        actions.push(`<button class="ins-btn" data-ins-action="jump" data-dom="${meta.parentDomId}">⬇ Parent</button>`);
+      }
+      if (n.spouseKey && KEY_TO_DOM[n.spouseKey]) {
+        actions.push(`<button class="ins-btn" data-ins-action="jump" data-dom="${KEY_TO_DOM[n.spouseKey]}">💍 Spouse</button>`);
+      }
+      if (meta.childDomIds.length) {
+        actions.push(`<button class="ins-btn" data-ins-action="jump" data-dom="${meta.childDomIds[0]}">⬆ Children</button>`);
+      }
+      actions.push(`<button class="ins-btn" data-ins-action="clear">Clear</button>`);
+      document.getElementById("insActions").innerHTML = actions.join("");
+
+      document.getElementById("inspectorCard").style.display = "block";
+    }
+
+    // Left-Side Generation Ruler
+    function updateGenRuler() {
+      const ruler = document.getElementById("genRuler");
+      if (!ruler) return;
+      const vpRect = viewport.getBoundingClientRect();
+      const genY = {};
+
+      document.querySelectorAll(".node-card[data-gen]").forEach(card => {
+        if (card.offsetParent === null) return;
+        const g = Number(card.getAttribute("data-gen"));
+        if (genY[g] !== undefined) return;
+        const r = card.getBoundingClientRect();
+        genY[g] = r.top + r.height / 2 - vpRect.top;
+      });
+
+      const ticks = [];
+      const usedY = [];
+      Object.keys(genY).map(Number).sort((a, b) => a - b).forEach(g => {
+        const y = genY[g];
+        if (y < 14 || y > vpRect.height - 20) return;
+        if (usedY.some(py => Math.abs(py - y) < 24)) return;
+        usedY.push(y);
+        ticks.push(`<button class="gen-tick" data-gen-jump="${g}" style="top:${y.toFixed(0)}px;">Gen ${g}</button>`);
+      });
+      ruler.innerHTML = ticks.join("");
+    }
+
+    // Lightweight Interactive Minimap
+    let minimapBounds = { minX: 0, minY: 0, maxX: 1, maxY: 1, mScale: 1, ox: 0, oy: 0 };
+    function renderMinimap() {
+      const mm = document.getElementById("minimapCanvas");
+      if (!mm || mm.style.display === "none") return;
+      const ctx = mm.getContext("2d");
+      const mw = mm.width, mh = mm.height;
+      ctx.clearRect(0, 0, mw, mh);
+
+      const cRect = canvas.getBoundingClientRect();
+      const nodes = [];
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+
+      document.querySelectorAll(".node-card[data-gen]").forEach(card => {
+        if (card.offsetParent === null) return;
+        const r = card.getBoundingClientRect();
+        const x = (r.left - cRect.left) / scale;
+        const y = (r.top - cRect.top) / scale;
+        const w = r.width / scale;
+        const h = r.height / scale;
+        if (x < minX) minX = x;
+        if (y < minY) minY = y;
+        if (x + w > maxX) maxX = x + w;
+        if (y + h > maxY) maxY = y + h;
+        const branch = NODE_META[card.id]?.branch || "";
+        let color = "#5c1118";
+        if (branch.includes("Branch A")) color = "#c2410c";
+        else if (branch.includes("Branch B")) color = "#15803d";
+        else if (branch.includes("Branch C")) color = "#ca8a04";
+        nodes.push({ x, y, w, h, color });
+      });
+
+      if (!nodes.length) return;
+      const pad = 40;
+      minX -= pad; minY -= pad; maxX += pad; maxY += pad;
+      const tw = maxX - minX, th = maxY - minY;
+      const mScale = Math.min((mw - 8) / tw, (mh - 8) / th);
+      const ox = (mw - tw * mScale) / 2;
+      const oy = (mh - th * mScale) / 2;
+      minimapBounds = { minX, minY, maxX, maxY, mScale, ox, oy };
+
+      for (const n of nodes) {
+        ctx.fillStyle = n.color;
+        ctx.fillRect(ox + (n.x - minX) * mScale, oy + (n.y - minY) * mScale, Math.max(2, n.w * mScale), Math.max(2, n.h * mScale));
+      }
+
+      // Draw viewport rectangle
+      const vx = -panX / scale;
+      const vy = -panY / scale;
+      const vw = viewport.clientWidth / scale;
+      const vh = viewport.clientHeight / scale;
+      ctx.strokeStyle = "#dc2626";
+      ctx.lineWidth = 1.6;
+      ctx.fillStyle = "rgba(220, 38, 38, 0.1)";
+      const rx = ox + (vx - minX) * mScale;
+      const ry = oy + (vy - minY) * mScale;
+      const rw = vw * mScale;
+      const rh = vh * mScale;
+      ctx.fillRect(rx, ry, rw, rh);
+      ctx.strokeRect(rx, ry, rw, rh);
+    }
+
+    // Pan & Zoom State
+    const viewport = document.getElementById("viewport");
+    const canvas = document.getElementById("canvas");
+    const zoomReadout = document.getElementById("zoomReadout");
+    let scale = 0.72;
+    let panX = 0;
+    let panY = 20;
+    let isDragging = false;
+    let startX = 0, startY = 0;
+    let camAnimId = null;
+
+    function applyTransform() {
+      canvas.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+      zoomReadout.textContent = `${Math.round(scale * 100)}%`;
+      updateGenRuler();
+      renderMinimap();
+    }
+
+    function animateCameraTo(targetScale, targetX, targetY, duration = 480) {
+      if (prefersReducedMotion) {
+        scale = targetScale; panX = targetX; panY = targetY;
+        applyTransform();
+        return;
+      }
+      if (camAnimId) cancelAnimationFrame(camAnimId);
+      const s0 = scale, x0 = panX, y0 = panY;
+      const t0 = performance.now();
+      function step(now) {
+        const t = Math.min(1, (now - t0) / duration);
+        const ease = 1 - Math.pow(1 - t, 3);
+        scale = s0 + (targetScale - s0) * ease;
+        panX = x0 + (targetX - x0) * ease;
+        panY = y0 + (targetY - y0) * ease;
+        applyTransform();
+        if (t < 1) {
+          camAnimId = requestAnimationFrame(step);
+        } else {
+          camAnimId = null;
+        }
+      }
+      camAnimId = requestAnimationFrame(step);
+    }
+
+    function focusDomNode(domId, targetScale = 0.85, alignBottom = false, instant = true, selectNode = true) {
+      const el = document.getElementById(domId);
+      const m = NODE_META[domId];
+      if (!el || !m) return;
+
+      // Expand minimum required ancestors without moving unrelated nodes
+      let pid = m.parentDomId;
+      let expandedAny = false;
+      while (pid && NODE_META[pid]) {
+        if (NODE_META[pid].collapsed) {
+          toggleBranchAt(pid, false);
+          expandedAny = true;
+        }
+        pid = NODE_META[pid].parentDomId;
+      }
+      if (expandedAny) drawConnectors();
+
+      if (selectNode) {
+        document.querySelectorAll(".search-hit").forEach(n => n.classList.remove("search-hit"));
+        el.classList.add("search-hit");
+        highlightBloodline(el);
+      }
+
+      scale = targetScale;
+      applyTransform();
+      const r = el.getBoundingClientRect();
+      const vp = viewport.getBoundingClientRect();
+      const isMobileIns = window.innerWidth <= 768 && selectNode;
+      panX += (vp.left + vp.width / 2) - (r.left + r.width / 2);
+      panY += alignBottom
+        ? (vp.bottom - (isMobileIns ? vp.height * 0.44 + 24 : 90)) - r.bottom
+        : (vp.top + vp.height * (isMobileIns ? 0.30 : 0.5)) - (r.top + r.height / 2);
+      applyTransform();
+    }
+
+    // Mouse Pan & Wheel Zoom
+    viewport.addEventListener("mousedown", (e) => {
+      if (e.target.closest("button")) return;
+      isDragging = true;
+      viewport.classList.add("grabbing");
+      startX = e.clientX - panX;
+      startY = e.clientY - panY;
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      if (!isDragging) return;
+      panX = e.clientX - startX;
+      panY = e.clientY - startY;
+      applyTransform();
+    });
+
+    window.addEventListener("mouseup", () => {
+      isDragging = false;
+      viewport.classList.remove("grabbing");
+    });
+
+    viewport.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.12 : 0.89;
+      const nextScale = Math.min(2.2, Math.max(0.18, scale * factor));
+      const rect = viewport.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      panX = mx - (mx - panX) * (nextScale / scale);
+      panY = my - (my - panY) * (nextScale / scale);
+      scale = nextScale;
+      applyTransform();
+    }, { passive: false });
+
+    // Minimap Click & Drag-to-Pan
+    const minimapCanvas = document.getElementById("minimapCanvas");
+    let mmDragging = false;
+    function jumpFromMinimap(e) {
+      const r = minimapCanvas.getBoundingClientRect();
+      const mx = e.clientX - r.left;
+      const my = e.clientY - r.top;
+      const { minX, minY, mScale, ox, oy } = minimapBounds;
+      const worldX = minX + (mx - ox) / mScale;
+      const worldY = minY + (my - oy) / mScale;
+      panX = viewport.clientWidth / 2 - worldX * scale;
+      panY = viewport.clientHeight / 2 - worldY * scale;
+      applyTransform();
+    }
+    minimapCanvas.addEventListener("mousedown", (e) => { mmDragging = true; jumpFromMinimap(e); });
+    window.addEventListener("mousemove", (e) => { if (mmDragging) jumpFromMinimap(e); });
+    window.addEventListener("mouseup", () => { mmDragging = false; });
+    document.getElementById("minimapToggle").addEventListener("click", (e) => {
+      const hidden = minimapCanvas.style.display === "none";
+      minimapCanvas.style.display = hidden ? "block" : "none";
+      e.target.textContent = hidden ? "Hide" : "Show";
+      if (hidden) renderMinimap();
+    });
+
+    // Generation Ruler Click-to-Jump
+    document.getElementById("genRuler").addEventListener("click", (e) => {
+      const btn = e.target.closest(".gen-tick");
+      if (!btn) return;
+      const g = btn.getAttribute("data-gen-jump");
+      const firstCard = Array.from(document.querySelectorAll(`.node-card[data-gen="${g}"]`)).find(c => c.offsetParent !== null);
+      if (firstCard) focusDomNode(firstCard.id, Math.max(0.55, scale));
+    });
+
+    // Delegate Tree Clicks (Fixed coordinates: expand/collapse and selection NEVER move camera or other branches)
+    document.getElementById("unifiedTree").addEventListener("click", (e) => {
+      const toggle = e.target.closest(".toggle-btn");
+      if (toggle) {
+        const card = toggle.closest(".node-card");
+        if (card) {
+          toggleBranchAt(card.id);
+          drawConnectors();
+          updateGenRuler();
+          renderMinimap();
+        }
+        return;
+      }
+      const spouseBtn = e.target.closest(".spouse-jump");
+      if (spouseBtn) {
+        const targetKey = spouseBtn.getAttribute("data-jump-key");
+        if (KEY_TO_DOM[targetKey]) focusDomNode(KEY_TO_DOM[targetKey], 0.9);
+        return;
+      }
+      const card = e.target.closest(".node-card");
+      if (card) highlightBloodline(card);
+    });
+
+    // Inspector Actions & Chips
+    document.getElementById("inspectorCard").addEventListener("click", (e) => {
+      const chip = e.target.closest("[data-jump-dom]");
+      if (chip) { focusDomNode(chip.getAttribute("data-jump-dom"), 0.88); return; }
+      const act = e.target.closest("[data-ins-action]");
+      if (!act) return;
+      const type = act.getAttribute("data-ins-action");
+      const domId = act.getAttribute("data-dom");
+      if (type === "clear") highlightBloodline(null);
+      else if (type === "jump" && domId) focusDomNode(domId, 0.88);
+      else if (type === "branch" && domId) {
+        if (NODE_META[domId]?.collapsed) {
+          toggleBranchAt(domId, false);
+          drawConnectors();
+          updateGenRuler();
+          renderMinimap();
+        }
+        focusDomNode(domId, 0.72);
+      }
+    });
+    document.getElementById("closeInspector").addEventListener("click", () => highlightBloodline(null));
+
+    // Toolbar & Branch-Focused Navigation
+    function zoomAtCenter(factor) {
+      const nextScale = Math.min(2.2, Math.max(0.18, scale * factor));
+      const cx = viewport.clientWidth / 2;
+      const cy = viewport.clientHeight / 2;
+      panX = cx - (cx - panX) * (nextScale / scale);
+      panY = cy - (cy - panY) * (nextScale / scale);
+      scale = nextScale;
+      applyTransform();
+    }
+    document.getElementById("zoomIn").addEventListener("click", () => zoomAtCenter(1.2));
+    document.getElementById("zoomOut").addEventListener("click", () => zoomAtCenter(0.82));
+    function getVisibleBounds() {
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      Object.values(NODE_META).forEach(m => {
+        const card = document.getElementById(m.domId);
+        if (!card || card.classList.contains("branch-hidden")) return;
+        const h = card.offsetHeight || 110;
+        if (m.x < minX) minX = m.x;
+        if (m.y < minY) minY = m.y;
+        if (m.x + CARD_W > maxX) maxX = m.x + CARD_W;
+        if (m.y + h > maxY) maxY = m.y + h;
+      });
+      // Account for #canvas padding (left: 140px, top: 50px) and ribbon above Gen 40
+      return { minX: minX + 140, minY: minY + 50 - 95, maxX: maxX + 140, maxY: maxY + 50 };
+    }
+
+    function frameTrunkAndCanopy() {
+      const b = getVisibleBounds();
+      if (!isFinite(b.minX)) return;
+      const vpW = viewport.clientWidth;
+      const vpH = viewport.clientHeight;
+      const bw = b.maxX - b.minX;
+      const bh = b.maxY - b.minY;
+      // Dynamically compute scale from rendered layout (targeting ~65% on desktop)
+      scale = Math.min(0.68, Math.max(0.24, Math.min((vpW - 100) / bw, (vpH - 40) / bh)));
+      const cx = (b.minX + b.maxX) / 2;
+      panX = vpW / 2 - cx * scale;
+      panY = vpH - 28 - b.maxY * scale;
+      applyTransform();
+    }
+
+    function fitVisibleTree() {
+      const b = getVisibleBounds();
+      if (!isFinite(b.minX)) return;
+      const vpW = viewport.clientWidth;
+      const vpH = viewport.clientHeight;
+      const bw = b.maxX - b.minX;
+      const bh = b.maxY - b.minY;
+      scale = Math.min(0.95, Math.max(0.08, Math.min((vpW - 100) / bw, (vpH - 40) / bh)));
+      panX = vpW / 2 - ((b.minX + b.maxX) / 2) * scale;
+      panY = vpH / 2 - ((b.minY + b.maxY) / 2) * scale;
+      applyTransform();
+    }
+
+    document.getElementById("fitTree").addEventListener("click", fitVisibleTree);
+    document.getElementById("focusTrunk").addEventListener("click", frameTrunkAndCanopy);
+    document.getElementById("focusBranchRoot").addEventListener("click", () => {
+      if (KEY_TO_DOM["38"]) focusDomNode(KEY_TO_DOM["38"], 0.72);
+    });
+    document.getElementById("focusBranchA").addEventListener("click", () => {
+      if (KEY_TO_DOM["39.1"]) focusDomNode(KEY_TO_DOM["39.1"], 0.76);
+    });
+    document.getElementById("focusBranchB").addEventListener("click", () => {
+      if (KEY_TO_DOM["39.2"]) focusDomNode(KEY_TO_DOM["39.2"], 0.76);
+    });
+    document.getElementById("focusBranchC").addEventListener("click", () => {
+      if (KEY_TO_DOM["39.3"]) focusDomNode(KEY_TO_DOM["39.3"], 0.85);
+    });
+    document.getElementById("expandAll").addEventListener("click", () => {
+      Object.values(NODE_META).forEach(m => {
+        if (m.collapsed) toggleBranchAt(m.domId, false);
+      });
+      drawConnectors();
+      updateGenRuler();
+      renderMinimap();
+    });
+    document.getElementById("collapseGen41").addEventListener("click", () => {
+      Object.values(NODE_META).forEach(m => {
+        if (m.childDomIds.length) {
+          toggleBranchAt(m.domId, m.gen >= 41);
+        }
+      });
+      drawConnectors();
+      updateGenRuler();
+      renderMinimap();
+    });
+
+    // Smart Search (English, Urdu, ID, Notes, Branch)
+    function setupSearch() {
+      const input = document.getElementById("globalSearch");
+      const clearBtn = document.getElementById("searchClear");
+      const box = document.getElementById("searchResults");
+
+      function run() {
+        const q = input.value.trim().toLowerCase();
+        clearBtn.style.display = q ? "block" : "none";
+        if (!q) { box.style.display = "none"; return; }
+        const hits = SEARCH_INDEX.filter(m =>
+          m.name.toLowerCase().includes(q) ||
+          m.ur.includes(q) ||
+          m.id.toLowerCase().includes(q) ||
+          m.note.toLowerCase().includes(q) ||
+          m.branch.toLowerCase().includes(q)
+        ).slice(0, 25);
+
+        box.innerHTML = hits.length
+          ? hits.map(m => `
+            <div class="search-item" data-dom="${esc(m.domId)}">
+              <div>
+                <div class="si-name">${esc(m.name)} ${m.ur ? `<span class="urdu" style="font-weight:400;margin-left:5px;">${esc(m.ur)}</span>` : ""}</div>
+                <div class="si-meta">${m.id ? `ID: ${esc(m.id)} · ` : ""}${esc(m.branch)}${m.note ? ` · ${esc(m.note)}` : ""}</div>
+              </div>
+              <span class="si-meta">Jump ➔</span>
+            </div>
+          `).join("")
+          : `<div class="search-item"><span class="si-meta">No match found.</span></div>`;
+        box.style.display = "block";
+      }
+
+      input.addEventListener("input", run);
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          const first = box.querySelector(".search-item[data-dom]");
+          if (first) {
+            box.style.display = "none";
+            focusDomNode(first.dataset.dom, 0.9);
+          }
+        }
+      });
+      clearBtn.addEventListener("click", () => { input.value = ""; run(); input.focus(); });
+      box.addEventListener("click", (e) => {
+        const item = e.target.closest(".search-item");
+        if (!item || !item.dataset.dom) return;
+        box.style.display = "none";
+        focusDomNode(item.dataset.dom, 0.9);
+      });
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".search-wrap")) box.style.display = "none";
+      });
+    }
+
+    // Drawer (Index, Origins 1-30, History, Lineage Guide)
+    function setupDrawer() {
+      const drawer = document.getElementById("drawer");
+      const backdrop = document.getElementById("drawerBackdrop");
+      const open = (tabId) => {
+        drawer.classList.add("open");
+        drawer.setAttribute("aria-hidden", "false");
+        backdrop.style.display = "block";
+        if (tabId) {
+          document.querySelectorAll(".drawer-tab").forEach(t => t.classList.toggle("active", t.dataset.tab === tabId));
+          document.querySelectorAll(".drawer-pane").forEach(p => p.style.display = p.id === tabId ? "block" : "none");
+        }
+      };
+      const close = () => {
+        drawer.classList.remove("open");
+        drawer.setAttribute("aria-hidden", "true");
+        backdrop.style.display = "none";
+      };
+
+      document.getElementById("openDrawer").addEventListener("click", () => open("tab-index"));
+      document.getElementById("openGen130").addEventListener("click", () => open("tab-gen130"));
+      document.getElementById("closeDrawer").addEventListener("click", close);
+      backdrop.addEventListener("click", close);
+
+      document.getElementById("drawerGen130List").innerHTML = SPINE_1_TO_30.map(a => `
+        <div style="background:var(--male-bg); color:var(--male-text); border:1px solid var(--male-border); border-radius:8px; padding:8px 12px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+          <div><strong>${esc(a.id)}. ${esc(a.name)}</strong></div>
+          <div class="urdu" style="font-size:0.95rem;">${esc(a.ur)}</div>
+        </div>
+      `).join("");
+
+      document.querySelectorAll(".drawer-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".drawer-tab").forEach(t => t.classList.remove("active"));
+          document.querySelectorAll(".drawer-pane").forEach(p => p.style.display = "none");
+          tab.classList.add("active");
+          document.getElementById(tab.dataset.tab).style.display = "block";
+        });
+      });
+
+      document.getElementById("drawerIndexList").innerHTML = INDEX_LIST.map(r => `
+        <div class="idx-row" data-key="${esc(r.key)}">
+          <div><strong>${r.sno}. ${esc(r.name)}</strong><div style="font-size:0.75rem;color:var(--text-muted);">${esc(r.lineage)}</div></div>
+          <span style="font-size:0.76rem;color:var(--primary);font-weight:600;">Locate ➔</span>
+        </div>
+      `).join("");
+
+      document.getElementById("drawerIndexList").addEventListener("click", (e) => {
+        const row = e.target.closest(".idx-row");
+        if (!row) return;
+        const domId = KEY_TO_DOM[row.dataset.key];
+        if (domId) {
+          close();
+          focusDomNode(domId, 0.9);
+        }
+      });
+    }
+
+    function syncTopbarOffset() {
+      const tb = document.querySelector(".topbar");
+      if (!tb) return;
+      const h = tb.offsetHeight;
+      viewport.style.top = `${h}px`;
+      const ruler = document.getElementById("genRuler");
+      if (ruler) ruler.style.top = `${h + 6}px`;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      syncTopbarOffset();
+      window.addEventListener("resize", () => {
+        syncTopbarOffset();
+        updateGenRuler();
+        renderMinimap();
+      });
+      buildUnifiedTree();
+      setupSearch();
+      setupDrawer();
+      // Start in Compact View (Gen 41+ collapsed) showing Trunk (31-38) + Branches A, B, C & Gen 40 balanced on parchment
+      Object.values(NODE_META).forEach(m => {
+        if (m.childDomIds.length && m.gen >= 41) toggleBranchAt(m.domId, true);
+      });
+      frameTrunkAndCanopy();
+      drawConnectors();
+      updateGenRuler();
+      renderMinimap();
+      initArchiveEngine();
+    });
+
+    // =========================================================================
+    // 3. DIGITAL ARCHIVE: CANONICAL JSON, AUDIT, GEDCOM 7.0 & BACKUP/RESTORE
+    // =========================================================================
+    const SLIDE_MAP_ARCHIVE = {
+      "31": [5, 6], "32": [6], "33.1": [6], "33.2": [6], "34": [6], "35": [6, 7],
+      "36.1": [6, 7], "36.2": [6, 7], "37.1": [6, 7], "37.2": [6, 7], "38": [6, 7, 8],
+      "39.1": [6, 7, 8, 9], "39.2": [6, 7, 8, 25], "39.3": [6, 7, 8],
+      "40.1.1": [7, 8, 9], "40.4.1": [7, 8, 10, 11], "40.5.B": [7, 8, 25, 26],
+      "41.1.A1": [9], "41.5.A4": [10, 11, 12], "41.6.A4": [10, 11, 19],
+      "41.7.A4": [10, 11, 18], "41.8.A4": [10, 11, 23], "41.9.A4": [10, 11, 24, 47],
+      "42.1": [10, 12, 13], "42.2": [10, 12, 14], "42.3": [10, 12, 15],
+      "42.4": [10, 12, 16], "42.5": [10, 12, 17], "42.6": [10, 19, 20],
+      "42.7": [10, 19, 21], "42.8": [10, 18, 22],
+      "husn_ara": [24, 47, 48], "shamima": [24, 47, 49], "shamim_ahmad": [24, 47, 50],
+      "shakeel_ahmad": [24, 47, 51], "kafeel_ahmad": [24, 47, 52], "shakeela": [24, 47, 53],
+      "naseem_ahmad": [24, 47, 54], "vaseem_ahmad": [24, 47, 55],
+      "41.10.B1": [25, 26, 27], "42.11": [27, 28], "42.12": [27, 29],
+      "42.13": [27, 30], "42.14": [27, 31], "42.15": [27, 32], "42.16": [27, 33],
+      "42.17": [27, 34, 35], "42.18": [27, 36],
+      "41.11.B1": [25, 26, 37], "42.20": [37, 38], "42.22": [37, 39],
+      "41.12.B1": [25, 26, 40], "42.24": [40, 58], "41.13.B1": [25, 26, 56],
+      "41.16.B1": [25, 26, 41, 42], "41.17.B1": [25, 26, 57],
+      "41.19.B1": [25, 26, 43, 44], "41.20.B1": [25, 26, 45, 46]
+    };
+
+    const SOURCE_REGISTRY = [
+      {
+        sourceId: "SRC-PDF-MAIN",
+        title: "Jafri Family Tree (Shijrah) 58-Slide PDF",
+        type: "Original family genealogy PDF",
+        originalReference: "58-slide Jafri Family Tree PDF (Slides 1–58)",
+        slideNumbers: Array.from({ length: 58 }, (_, i) => i + 1),
+        description: "Primary family-compiled genealogical presentation tracing 45+ generations.",
+        sourceDate: null,
+        verificationStatus: "Family-reported"
+      },
+      {
+        sourceId: "SRC-MUGHAL-DECREE-1607",
+        title: "Royal Decree of Emperor Jahangir (1014 Hijra / 1607 AD)",
+        type: "Official records",
+        originalReference: "Quoted in Shijrah Slides 5 & 6 (Azampur & Amroha Qazi appointments)",
+        slideNumbers: [5, 6],
+        description: "Appointment of Syed Inayatullah as Qazi of Azampur (1607 AD) and his sons Syed Sadruddin & Syed Ghulam Mohiuddin.",
+        sourceDate: "1607 AD (1014 Hijra)",
+        verificationStatus: "Documented"
+      },
+      {
+        sourceId: "SRC-HIST-HUMAYUN",
+        title: "Migration from Iraq to Delhi (Reign of Humayun, 1530–1556)",
+        type: "Published historical references",
+        originalReference: "Quoted in Shijrah Slide 5",
+        slideNumbers: [5],
+        description: "Qazi Syed Ibraheem migrated from Iraq to Delhi during Humayun's reign.",
+        sourceDate: "1530–1556 AD",
+        verificationStatus: "Documented"
+      },
+      {
+        sourceId: "SRC-PHOTO-SLIDE9-27",
+        title: "Historical Family Photographs (Syed Rafiq Ali & Syed Zahoor Ali)",
+        type: "Photographs",
+        originalReference: "Embedded portraits on Slides 9 & 27",
+        slideNumbers: [9, 27],
+        description: "Archival portraits captioned Syed Rafiq Ali and Syed Zahoor Ali.",
+        sourceDate: null,
+        verificationStatus: "Family-reported"
+      }
+    ];
+
+    const URDU_APPROVALS = {};
+    const VERSION_HISTORY = [
+      { version: "1.0.0", date: "2026-12-04", note: "Phase 2 canonical extraction (466 records, 465 parent-child links, 14 spouse pairs)" },
+      { version: "2.0.0", date: "2026-12-04", note: "Phase 3 historical profiles, Source Registry, Urdu Verification Queue, Timeline & SHA-256 Manifest" }
+    ];
+
+    function buildCanonicalArchive() {
+      const records = [];
+      const keyToUid = {};
+      let seq = 0;
+
+      SPINE_1_TO_30.forEach((p, idx) => {
+        const uid = `G${p.id}`;
+        const approved = URDU_APPROVALS[uid];
+        records.push({
+          uid,
+          lineageId: p.id,
+          key: p.id,
+          name: p.name,
+          ur: approved ? approved.verifiedUrdu : (p.ur || ""),
+          originalUrduName: p.ur || null,
+          alternativeSpellings: [],
+          biography: null,
+          birthplace: null,
+          deathPlace: null,
+          historicalOccupation: null,
+          historicalSignificance: null,
+          gender: p.gender || "male",
+          generation: Number(p.id),
+          branch: "Origins (Gen 1–30)",
+          parentUid: idx > 0 ? `G${SPINE_1_TO_30[idx - 1].id}` : null,
+          childrenUids: idx < SPINE_1_TO_30.length - 1 ? [`G${SPINE_1_TO_30[idx + 1].id}`] : ["K_31"],
+          spouseUids: [],
+          spouseNotes: [],
+          dates: [],
+          notes: "",
+          sourceSlides: [5],
+          sourceReferences: ["SRC-PDF-MAIN"],
+          verificationStatus: "Family-reported",
+          sources: [{ title: "Jafri Shijrah PDF (Slide 5)", type: "Original family genealogy PDF" }],
+          photographs: [],
+          documents: [],
+          familyStories: []
+        });
+      });
+
+      function walkArchive(node, gen, parentUid, parentBranch, inheritedSlides) {
+        const uid = node.key ? `K_${node.key}` : `N_${++seq}`;
+        if (node.key) keyToUid[node.key] = uid;
+        const branch = inferBranch(node, parentBranch);
+        const slides = (node.key && SLIDE_MAP_ARCHIVE[node.key]) ? SLIDE_MAP_ARCHIVE[node.key] : inheritedSlides;
+        const datesStr = extractDates(`${node.name || ""} ${node.note || ""}`);
+        const dates = datesStr ? datesStr.split(" · ") : [];
+        const verStatus = node.verificationStatus || (["31", "32", "33.1", "33.2"].includes(node.key) ? "Documented" : "Family-reported");
+        const approved = URDU_APPROVALS[uid];
+        const srcRefs = ["SRC-PDF-MAIN"];
+        if (["31", "32", "33.1", "33.2"].includes(node.key)) srcRefs.push("SRC-MUGHAL-DECREE-1607");
+        if (node.key === "31") srcRefs.push("SRC-HIST-HUMAYUN");
+        if (["40.1.1", "41.10.B1"].includes(node.key)) srcRefs.push("SRC-PHOTO-SLIDE9-27");
+
+        const rec = {
+          uid,
+          lineageId: node.id || "",
+          key: node.key || null,
+          name: node.name || "",
+          ur: approved ? approved.verifiedUrdu : (node.ur || ""),
+          originalUrduName: node.ur || null,
+          alternativeSpellings: node.alternativeSpellings || [],
+          biography: node.biography || null,
+          birthplace: node.birthplace || null,
+          deathPlace: node.deathPlace || null,
+          historicalOccupation: (["32", "33.1", "33.2"].includes(node.key)) ? "Qazi (Judge)" : (node.historicalOccupation || null),
+          historicalSignificance: node.key === "31" ? "Migrated from Iraq to Delhi during Humayun's reign." : (node.historicalSignificance || null),
+          gender: node.gender || "male",
+          generation: gen,
+          branch,
+          parentUid,
+          childrenUids: [],
+          spouseUids: [],
+          spouseKey: node.spouseKey || null,
+          spouseNotes: node.spouseLabel ? [node.spouseLabel] : [],
+          dates,
+          notes: node.note || "",
+          sourceSlides: slides,
+          sourceReferences: srcRefs,
+          verificationStatus: verStatus,
+          sources: node.sources || slides.map(s => ({ title: `Jafri Shijrah PDF (Slide ${s})`, type: "Original family genealogy PDF" })),
+          photographs: node.photos || [],
+          documents: node.documents || [],
+          familyStories: node.stories || []
+        };
+        records.push(rec);
+        if (node.children && node.children.length) {
+          for (const ch of node.children) {
+            rec.childrenUids.push(walkArchive(ch, gen + 1, uid, branch, slides));
+          }
+        }
+        return uid;
+      }
+
+      walkArchive(UNIFIED_TREE, 31, "G30", "Trunk (Gen 31–38)", [5, 6]);
+      for (const r of records) {
+        if (r.spouseKey && keyToUid[r.spouseKey]) r.spouseUids.push(keyToUid[r.spouseKey]);
+      }
+
+      const urduVerificationQueue = records
+        .filter(r => !r.originalUrduName)
+        .map(r => {
+          const ap = URDU_APPROVALS[r.uid];
+          return {
+            uid: r.uid,
+            lineageId: r.lineageId,
+            englishName: r.name,
+            generation: r.generation,
+            originalUrdu: "",
+            suggestedUrdu: ap ? ap.suggestedUrdu : "",
+            verifiedUrdu: ap ? ap.verifiedUrdu : "",
+            contributorNotes: ap ? ap.contributorNotes : "",
+            verificationDate: ap ? ap.verificationDate : null,
+            sourceReference: ap ? ap.sourceReference : `Slide(s) ${(r.sourceSlides || []).join(", ")}`,
+            status: ap ? "Approved" : "Pending"
+          };
+        });
+
+      const historicalTimeline = [
+        { yearSort: 1530, dateLabel: "1530–1556 AD", title: "Qazi Syed Ibraheem arrives in Delhi", uid: "K_31", certainty: "Documented", sourceId: "SRC-HIST-HUMAYUN" },
+        { yearSort: 1607, dateLabel: "1607 AD (1014 Hijra)", title: "Syed Inayatullah appointed Qazi of Azampur by Emperor Jahangir", uid: "K_32", certainty: "Documented", sourceId: "SRC-MUGHAL-DECREE-1607" }
+      ];
+      for (const r of records) {
+        for (const d of (r.dates || [])) {
+          if (d === "1607 AD") continue;
+          const m = d.match(/(\d{4})|'(\d{2})|(\d{2})$/);
+          let y = 2000;
+          if (m) {
+            if (m[1]) y = Number(m[1]);
+            else { const two = Number(m[2] || m[3]); y = two >= 30 ? 1900 + two : 2000 + two; }
+          }
+          historicalTimeline.push({
+            yearSort: y,
+            dateLabel: d,
+            title: `${r.name}${r.notes ? " — " + r.notes : ""}`,
+            uid: r.uid,
+            certainty: "Family-reported",
+            sourceId: "SRC-PDF-MAIN"
+          });
+        }
+      }
+      historicalTimeline.sort((a, b) => a.yearSort - b.yearSort);
+
+      return {
+        schemaVersion: "2.0.0",
+        title: "Jafri Family Tree (Shijrah) Historical Archive",
+        domain: "jafri.one",
+        exportedAt: new Date().toISOString(),
+        sourceSlideCount: 58,
+        versionHistory: VERSION_HISTORY,
+        sourceRegistry: SOURCE_REGISTRY,
+        urduVerificationQueue,
+        historicalTimeline,
+        records
+      };
+    }
+
+    function runArchiveAudit(archive) {
+      const records = archive.records;
+      const byUid = new Map(records.map(r => [r.uid, r]));
+      const missingParents = [];
+      const orphaned = [];
+      const circular = [];
+      const missingUrdu = [];
+      const spousePairs = new Set();
+
+      for (const r of records) {
+        if (r.generation > 1 && (!r.parentUid || !byUid.has(r.parentUid))) missingParents.push(r.uid);
+        for (const c of r.childrenUids) {
+          if (!byUid.has(c) || byUid.get(c).parentUid !== r.uid) orphaned.push(c);
+        }
+        const seen = new Set([r.uid]);
+        let cur = r.parentUid;
+        while (cur) {
+          if (seen.has(cur)) { circular.push(r.uid); break; }
+          seen.add(cur);
+          cur = byUid.get(cur)?.parentUid || null;
+        }
+        if (!r.ur || !r.ur.trim()) missingUrdu.push(r.uid);
+        for (const s of r.spouseUids) spousePairs.add([r.uid, s].sort().join("<->"));
+      }
+
+      return {
+        generatedAt: new Date().toISOString(),
+        totalIndividualRecords: records.length,
+        totalFamilyRelationships: records.reduce((a, r) => a + r.childrenUids.length, 0),
+        totalSpouseRelationships: spousePairs.size,
+        missingParentReferences: missingParents.length,
+        orphanedChildren: orphaned.length,
+        circularAncestry: circular.length,
+        missingUrduNamesCount: missingUrdu.length
+      };
+    }
+
+    function exportGedcom7(archive) {
+      const records = archive.records;
+      const byUid = new Map(records.map(r => [r.uid, r]));
+      const indiIdMap = new Map();
+      records.forEach((r, i) => indiIdMap.set(r.uid, `@I${i + 1}@`));
+
+      const lines = [
+        "0 HEAD",
+        "1 GEDC",
+        "2 VERS 7.0",
+        "1 SOUR JAFRI_SHIJRAH_ARCHIVE",
+        "2 NAME Jafri Family Tree (jafri.one)",
+        "1 NOTE Exported in UTF-8 GEDCOM 7.0 without inventing missing details"
+      ];
+
+      // Build FAM records for parent->children & spouse pairs
+      const families = [];
+      const famByPair = new Map();
+      const famcMap = new Map();
+      const famsMap = new Map();
+      const addFams = (uid, fid) => {
+        if (!famsMap.has(uid)) famsMap.set(uid, []);
+        if (!famsMap.get(uid).includes(fid)) famsMap.get(uid).push(fid);
+      };
+
+      // 1. Spouse families
+      for (const r of records) {
+        for (const suid of r.spouseUids) {
+          const key = [r.uid, suid].sort().join("<->");
+          if (famByPair.has(key)) continue;
+          const sp = byUid.get(suid);
+          if (!sp) continue;
+          const fid = `@F${families.length + 1}@`;
+          const husb = r.gender === "female" ? suid : r.uid;
+          const wife = r.gender === "female" ? r.uid : suid;
+          const children = [...new Set([...(byUid.get(husb)?.childrenUids || []), ...(byUid.get(wife)?.childrenUids || [])])];
+          families.push({ fid, husb, wife, children, slides: r.sourceSlides });
+          famByPair.set(key, fid);
+          addFams(husb, fid);
+          addFams(wife, fid);
+          children.forEach(c => famcMap.set(c, fid));
+        }
+      }
+
+      // 2. Remaining parent->children families without cross-linked spouse record
+      for (const r of records) {
+        const unlinkedChildren = r.childrenUids.filter(cid => !famcMap.has(cid));
+        if (!unlinkedChildren.length) continue;
+        const fid = `@F${families.length + 1}@`;
+        const husb = r.gender === "female" ? null : r.uid;
+        const wife = r.gender === "female" ? r.uid : null;
+        families.push({ fid, husb, wife, children: unlinkedChildren, slides: r.sourceSlides });
+        addFams(r.uid, fid);
+        unlinkedChildren.forEach(c => famcMap.set(c, fid));
+      }
+
+      // Emit INDI records
+      for (const r of records) {
+        const iid = indiIdMap.get(r.uid);
+        lines.push(`0 ${iid} INDI`);
+        lines.push(`1 NAME ${r.name}`);
+        if (r.ur) lines.push(`1 NAME ${r.ur}`);
+        lines.push(`1 SEX ${r.gender === "female" ? "F" : "M"}`);
+        if (r.lineageId) lines.push(`1 REFN ${r.lineageId}`);
+        if (r.dates.length) {
+          lines.push("1 BIRT");
+          lines.push(`2 DATE ${r.dates[0]}`);
+          if (r.dates.length > 1) {
+            lines.push("1 DEAT");
+            lines.push(`2 DATE ${r.dates[1]}`);
+          }
+        }
+        const famc = famcMap.get(r.uid);
+        if (famc) lines.push(`1 FAMC ${famc}`);
+        for (const fams of (famsMap.get(r.uid) || [])) lines.push(`1 FAMS ${fams}`);
+        if (r.notes || r.branch || r.verificationStatus) {
+          lines.push(`1 NOTE Branch: ${r.branch} | Gen ${r.generation} | Verification: ${r.verificationStatus}${r.notes ? " | " + r.notes : ""}`);
+        }
+        if (r.sourceSlides && r.sourceSlides.length) {
+          lines.push(`1 SOUR @S1@`);
+          lines.push(`2 PAGE Slides ${r.sourceSlides.join(", ")}`);
+        }
+      }
+
+      // Emit FAM records
+      for (const f of families) {
+        lines.push(`0 ${f.fid} FAM`);
+        if (f.husb && indiIdMap.has(f.husb)) lines.push(`1 HUSB ${indiIdMap.get(f.husb)}`);
+        if (f.wife && indiIdMap.has(f.wife)) lines.push(`1 WIFE ${indiIdMap.get(f.wife)}`);
+        for (const cid of f.children) {
+          if (indiIdMap.has(cid)) lines.push(`1 CHIL ${indiIdMap.get(cid)}`);
+        }
+      }
+
+      lines.push("0 @S1@ SOUR");
+      lines.push("1 TITL Jafri Family Tree (Shijrah) 58-Slide PDF");
+      lines.push("0 TRLR");
+      return lines.join("\n");
+    }
+
+    function validateGedcom7(gedText) {
+      const lines = gedText.split(/\r?\n/).filter(Boolean);
+      const hasHead = lines[0] === "0 HEAD";
+      const hasVers7 = lines.some(l => l.trim() === "2 VERS 7.0");
+      const hasTrlr = lines[lines.length - 1] === "0 TRLR";
+      const definedIds = new Set();
+      const referencedIds = new Set();
+
+      for (const l of lines) {
+        const def = l.match(/^0 (@[^@]+@) /);
+        if (def) definedIds.add(def[1]);
+        const ref = l.match(/^\d+ (?:FAMC|FAMS|HUSB|WIFE|CHIL|SOUR) (@[^@]+@)/);
+        if (ref) referencedIds.add(ref[1]);
+      }
+      const brokenRefs = [...referencedIds].filter(id => !definedIds.has(id));
+      const indiCount = lines.filter(l => /^0 @I\d+@ INDI$/.test(l)).length;
+      const famCount = lines.filter(l => /^0 @F\d+@ FAM$/.test(l)).length;
+      return {
+        valid: hasHead && hasVers7 && hasTrlr && brokenRefs.length === 0,
+        hasHead, hasVers7, hasTrlr, brokenRefs, indiCount, famCount
+      };
+    }
+
+    function downloadTextFile(filename, text, mime = "text/plain;charset=utf-8") {
+      const blob = new Blob([text], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function validateJsonBackup(parsed) {
+      if (!parsed || typeof parsed !== "object" || !Array.isArray(parsed.records)) {
+        return { ok: false, error: "Invalid archive format: missing records array." };
+      }
+      const seen = new Set();
+      for (const r of parsed.records) {
+        if (!r.uid || typeof r.name !== "string" || typeof r.generation !== "number") {
+          return { ok: false, error: `Invalid record structure near ${r.uid || "unknown"}.` };
+        }
+        if (seen.has(r.uid)) return { ok: false, error: `Duplicate uid detected: ${r.uid}` };
+        seen.add(r.uid);
+      }
+      for (const r of parsed.records) {
+        if (r.parentUid && !seen.has(r.parentUid)) {
+          return { ok: false, error: `Broken parent reference: ${r.uid} -> ${r.parentUid}` };
+        }
+      }
+      return { ok: true };
+    }
+
+    async function computeSha256Hex(text) {
+      const data = new TextEncoder().encode(text);
+      const buf = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function initArchiveEngine() {
+      const currentArchive = buildCanonicalArchive();
+      const audit = runArchiveAudit(currentArchive);
+      const auditBox = document.getElementById("archiveAuditBox");
+      if (auditBox) {
+        auditBox.innerHTML = `
+          <strong>Live Integrity Summary:</strong><br>
+          • Individual Records: <strong>${audit.totalIndividualRecords}</strong><br>
+          • Parent-Child Links: <strong>${audit.totalFamilyRelationships}</strong> · Spouse Pairs: <strong>${audit.totalSpouseRelationships}</strong><br>
+          • Orphaned / Circular / Missing Parent: <strong>${audit.orphanedChildren + audit.circularAncestry + audit.missingParentReferences}</strong><br>
+          • Records Missing Urdu Script: <strong>${audit.missingUrduNamesCount}</strong> (preserved as in source slides)
+        `;
+      }
+
+      // Render Source Registry
+      const srcEl = document.getElementById("sourceRegistryList");
+      if (srcEl) {
+        srcEl.innerHTML = currentArchive.sourceRegistry.map(s => `
+          <div style="background:#fffdf7;border:1px solid #d4a345;border-radius:8px;padding:7px 9px;">
+            <strong>${esc(s.sourceId)} · ${esc(s.title)}</strong><br>
+            <span>${esc(s.type)} · <em>${esc(s.verificationStatus)}</em>${s.sourceDate ? ` · ${esc(s.sourceDate)}` : ""}</span>
+          </div>
+        `).join("");
+      }
+
+      // Render Historical Timeline
+      const tlEl = document.getElementById("timelineList");
+      if (tlEl) {
+        tlEl.innerHTML = currentArchive.historicalTimeline.map(ev => `
+          <div style="background:#fffdf7;border:1px solid #d4a345;border-radius:8px;padding:8px 10px;font-size:0.78rem;">
+            <div style="display:flex;justify-content:space-between;gap:6px;">
+              <strong>${esc(ev.dateLabel)}</strong>
+              <span style="font-size:0.7rem;padding:1px 6px;border-radius:999px;background:${ev.certainty === "Documented" ? "#dcfce7" : "#fef9c3"};border:1px solid #ca8a04;">${esc(ev.certainty)}</span>
+            </div>
+            <div style="margin-top:3px;">${esc(ev.title)}</div>
+          </div>
+        `).join("");
+      }
+
+      // Render Version History
+      const vhEl = document.getElementById("versionHistoryList");
+      if (vhEl) {
+        vhEl.innerHTML = currentArchive.versionHistory.map(v => `<div>• <strong>v${esc(v.version)}</strong> (${esc(v.date)}): ${esc(v.note)}</div>`).join("");
+      }
+
+      // Render Read-Only Urdu Name Verification Records (264 queue)
+      function renderUrduQueue(filterText = "") {
+        const listEl = document.getElementById("urduQueueList");
+        if (!listEl) return;
+        const arch = buildCanonicalArchive();
+        const q = filterText.trim().toLowerCase();
+        const items = arch.urduVerificationQueue.filter(u => !q || u.englishName.toLowerCase().includes(q) || (u.lineageId || "").toLowerCase().includes(q)).slice(0, 60);
+        listEl.innerHTML = items.map(u => `
+          <div style="border-bottom:1px solid #f1e3c4;padding:6px 4px;font-size:0.75rem;">
+            <div style="display:flex;justify-content:space-between;gap:6px;">
+              <strong>${esc(u.englishName)}</strong>
+              <span>Gen ${u.generation} · <em>${esc(u.status)}</em></span>
+            </div>
+            <div style="font-size:0.7rem;color:var(--text-muted);margin-top:2px;">
+              ${u.lineageId ? `ID: ${esc(u.lineageId)} · ` : ""}Source: ${esc(u.sourceReference)}${u.verifiedUrdu ? ` · Verified: <span class="urdu">${esc(u.verifiedUrdu)}</span>` : ""}
+            </div>
+          </div>
+        `).join("") || `<div style="font-size:0.76rem;color:var(--text-muted);">No matching records.</div>`;
+      }
+      renderUrduQueue();
+
+      document.getElementById("urduQueueFilter")?.addEventListener("input", (e) => renderUrduQueue(e.target.value));
+
+      document.getElementById("btnExportGedcom")?.addEventListener("click", () => {
+        const archive = buildCanonicalArchive();
+        const ged = exportGedcom7(archive);
+        const v = validateGedcom7(ged);
+        document.getElementById("gedcomStatus").textContent = v.valid
+          ? `✔ Valid GEDCOM 7.0 (${v.indiCount} INDI, ${v.famCount} FAM, 0 broken refs, UTF-8)`
+          : `✖ Validation failed: ${v.brokenRefs.join(", ")}`;
+        if (v.valid) downloadTextFile("jafri-family-tree.ged", ged, "text/plain;charset=utf-8");
+      });
+
+      document.getElementById("btnExportJson")?.addEventListener("click", () => {
+        const archive = buildCanonicalArchive();
+        downloadTextFile("jafri-genealogy.json", JSON.stringify(archive, null, 2), "application/json;charset=utf-8");
+      });
+
+      document.getElementById("btnExportManifest")?.addEventListener("click", async () => {
+        const archive = buildCanonicalArchive();
+        const jsonText = JSON.stringify(archive, null, 2);
+        const gedText = exportGedcom7(archive);
+        const hashJson = await computeSha256Hex(jsonText);
+        const hashGed = await computeSha256Hex(gedText);
+        const manifest = {
+          manifestVersion: "1.0.0",
+          generatedAt: new Date().toISOString(),
+          algorithm: "SHA-256",
+          recordCount: archive.records.length,
+          files: {
+            "jafri-genealogy.json": { sha256: hashJson, bytes: new Blob([jsonText]).size },
+            "jafri-family-tree.ged": { sha256: hashGed, bytes: new Blob([gedText]).size }
+          }
+        };
+        document.getElementById("gedcomStatus").textContent = `✔ SHA-256 Manifest generated (${hashJson.slice(0, 16)}...)`;
+        downloadTextFile("archive-manifest.json", JSON.stringify(manifest, null, 2), "application/json;charset=utf-8");
+      });
+
+      document.getElementById("btnDownloadAudit")?.addEventListener("click", () => {
+        const archive = buildCanonicalArchive();
+        downloadTextFile("audit-report.json", JSON.stringify(runArchiveAudit(archive), null, 2), "application/json;charset=utf-8");
+      });
+    }
+  </script>
+</body>
+</html>

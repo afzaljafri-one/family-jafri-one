@@ -1,0 +1,4861 @@
+0 HEAD
+1 GEDC
+2 VERS 7.0
+1 SOUR JAFRI_SHIJRAH_ARCHIVE
+2 NAME Jafri Family Tree (jafri.one)
+1 NOTE Exported in UTF-8 GEDCOM 7.0 without inventing missing details
+0 @I1@ INDI
+1 NAME Ameerul Momineen Hazrat Ali (RA)
+1 NAME امیرالمؤمنین حضرت علی
+1 SEX M
+1 REFN 1
+1 FAMS @F15@
+1 NOTE Branch: Origins (Gen 1–30) | Gen 1 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 5
+0 @I2@ INDI
+1 NAME Hazrat Imam Hussain (RA)
+1 NAME حضرت امام حسین
+1 SEX M
+1 REFN 2
+1 FAMC @F15@
+1 FAMS @F16@
+1 NOTE Branch: Origins (Gen 1–30) | Gen 2 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 5
+0 @I3@ INDI
+1 NAME Imam Zainul Abidin (RA)
+1 NAME امام زین العابدین
+1 SEX M
+1 REFN 3
+1 FAMC @F16@
+1 FAMS @F17@
+1 NOTE Branch: Origins (Gen 1–30) | Gen 3 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 5
+0 @I4@ INDI
+1 NAME Imam Mohammad Baqir (RA)
+1 NAME امام محمد باقر
+1 SEX M
+1 REFN 4
+1 FAMC @F17@
+1 FAMS @F18@
+1 NOTE Branch: Origins (Gen 1–30) | Gen 4 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 5
+0 @I5@ INDI
+1 NAME Imam Jafar Sadiq (RA)
+1 NAME امام جعفر صادق
+1 SEX M
+1 REFN 5
+1 FAMC @F18@
+1 FAMS @F19@
+1 NOTE Branch: Origins (Gen 1–30) | Gen 5 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 5
+0 @I6@ INDI
+1 NAME Imam Moosa Kaazim (RA)
+1 NAME امام موسیٰ کاظم
+1 SEX M
+1 REFN 6
+1 FAMC @F19@
+1 FAMS @F20@
+1 NOTE Branch: Origins (Gen 1–30) | Gen 6 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 5
+0 @I7@ INDI
+1 NAME Syed Abdullah (RA)
+1 NAME سید عبد اللہ
+1 SEX M
+1 REFN 7
+1 FAMC @F20@
+1 FAMS @F21@
+1 NOTE Branch: Origins (Gen 1–30) | Gen 7 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 5
+0 @I8@ INDI
+1 NAME Syed Hamam (RA)
+1 NAME سید حمام
+1 SEX M
+1 REFN 8
+1 FAMC @F21@
+1 FAMS @F22@
+1 NOTE Branch: Origins (Gen 1–30) | Gen 8 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 5
+0 @I9@ INDI
+1 NAME Syed Abdul Muqtadir (RA)
+1 NAME سید عبد المقتدر
+1 SEX M
+1 REFN 9
+1 FAMC @F22@
+1 FAMS @F23@
+1 NOTE Branch: Origins (Gen 1–30) | Gen 9 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 5
+0 @I10@ INDI
+1 NAME Syed Hashim Abdul Qadir (RA)
+1 NAME سید ہاشم عبدالقادِر
+1 SEX M
+1 REFN 10
+1 FAMC @F23@
+1 FAMS @F24@
+1 NOTE Branch: Origins (Gen 1–30) | Gen 10 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 5
+0 @I11@ INDI
+1 NAME Qazi Abul Fatah
+1 NAME قاضی ابو الفتح
+1 SEX M
+1 REFN 11
+1 FAMC @F24@
+1 FAMS @F25@
+1 NOTE Branch: Origins (Gen 1–30) | Gen 11 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 5
+0 @I12@ INDI
+1 NAME Syed Yusuf Aula
+1 NAME سید یوسف اول
+1 SEX M
+1 REFN 12
+1 FAMC @F25@
+1 FAMS @F26@
+1 NOTE Branch: Origins (Gen 1–30) | Gen 12 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 5
+0 @I13@ INDI
+1 NAME Syed Mohammad Buzurg
+1 NAME سید محمد بزرگ
+1 SEX M
+1 REFN 13
+1 FAMC @F26@
+1 FAMS @F27@
+1 NOTE Branch: Origins (Gen 1–30) | Gen 13 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 5
+0 @I14@ INDI
+1 NAME Syed Abul Qasim
+1 NAME سید ابو القاسم
+1 SEX M
+1 REFN 14
+1 FAMC @F27@
+1 FAMS @F28@
+1 NOTE Branch: Origins (Gen 1–30) | Gen 14 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 5
+0 @I15@ INDI
+1 NAME Syed Abul Khair
+1 NAME سید ابو الخیر
+1 SEX M
+1 REFN 15
+1 FAMC @F28@
+1 FAMS @F29@
+1 NOTE Branch: Origins (Gen 1–30) | Gen 15 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 5
+0 @I16@ INDI
+1 NAME Syed Abu-Saeed
+1 NAME سید ابو سعید
+1 SEX M
+1 REFN 16
+1 FAMC @F29@
+1 FAMS @F30@
+1 NOTE Branch: Origins (Gen 1–30) | Gen 16 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 5
+0 @I17@ INDI
+1 NAME Syed Mohammad
+1 NAME سید محمد
+1 SEX M
+1 REFN 17
+1 FAMC @F30@
+1 FAMS @F31@
+1 NOTE Branch: Origins (Gen 1–30) | Gen 17 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 5
+0 @I18@ INDI
+1 NAME Syed Ahmad
+1 NAME سید احمد
+1 SEX M
+1 REFN 18
+1 FAMC @F31@
+1 FAMS @F32@
+1 NOTE Branch: Origins (Gen 1–30) | Gen 18 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 5
+0 @I19@ INDI
+1 NAME Syed Mohammad Yusuf
+1 NAME سید محمد یوسف
+1 SEX M
+1 REFN 19
+1 FAMC @F32@
+1 FAMS @F33@
+1 NOTE Branch: Origins (Gen 1–30) | Gen 19 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 5
+0 @I20@ INDI
+1 NAME Syed Sadruddin
+1 NAME سید صدر الدین
+1 SEX M
+1 REFN 20
+1 FAMC @F33@
+1 FAMS @F34@
+1 NOTE Branch: Origins (Gen 1–30) | Gen 20 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 5
+0 @I21@ INDI
+1 NAME Syed Ishaaq
+1 NAME سید اسحاق
+1 SEX M
+1 REFN 21
+1 FAMC @F34@
+1 FAMS @F35@
+1 NOTE Branch: Origins (Gen 1–30) | Gen 21 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 5
+0 @I22@ INDI
+1 NAME Syed Naboo Abisha
+1 NAME سید نابو ابیشہ
+1 SEX M
+1 REFN 22
+1 FAMC @F35@
+1 FAMS @F36@
+1 NOTE Branch: Origins (Gen 1–30) | Gen 22 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 5
+0 @I23@ INDI
+1 NAME Syed Alam
+1 NAME سید عالم
+1 SEX M
+1 REFN 23
+1 FAMC @F36@
+1 FAMS @F37@
+1 NOTE Branch: Origins (Gen 1–30) | Gen 23 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 5
+0 @I24@ INDI
+1 NAME Syed Abdul Kareem Aula
+1 NAME سید عبد الکریم اول
+1 SEX M
+1 REFN 24
+1 FAMC @F37@
+1 FAMS @F38@
+1 NOTE Branch: Origins (Gen 1–30) | Gen 24 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 5
+0 @I25@ INDI
+1 NAME Syed Moinuddin
+1 NAME سید معین الدین
+1 SEX M
+1 REFN 25
+1 FAMC @F38@
+1 FAMS @F39@
+1 NOTE Branch: Origins (Gen 1–30) | Gen 25 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 5
+0 @I26@ INDI
+1 NAME Syed Saadullah
+1 NAME سید سعد اللہ
+1 SEX M
+1 REFN 26
+1 FAMC @F39@
+1 FAMS @F40@
+1 NOTE Branch: Origins (Gen 1–30) | Gen 26 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 5
+0 @I27@ INDI
+1 NAME Syed Abdul Kareem Saani
+1 NAME سید عبد الکریم ثانی
+1 SEX M
+1 REFN 27
+1 FAMC @F40@
+1 FAMS @F41@
+1 NOTE Branch: Origins (Gen 1–30) | Gen 27 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 5
+0 @I28@ INDI
+1 NAME Syed Suleman
+1 NAME سید سلیمان
+1 SEX M
+1 REFN 28
+1 FAMC @F41@
+1 FAMS @F42@
+1 NOTE Branch: Origins (Gen 1–30) | Gen 28 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 5
+0 @I29@ INDI
+1 NAME Syed Alam alias Kamalullah
+1 NAME سید عالم عرف کمال اللہ
+1 SEX M
+1 REFN 29
+1 FAMC @F42@
+1 FAMS @F43@
+1 NOTE Branch: Origins (Gen 1–30) | Gen 29 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 5
+0 @I30@ INDI
+1 NAME Syed Naimatullah
+1 NAME سید نعمت اللہ
+1 SEX M
+1 REFN 30
+1 FAMC @F43@
+1 FAMS @F44@
+1 NOTE Branch: Origins (Gen 1–30) | Gen 30 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 5
+0 @I31@ INDI
+1 NAME Qazi Syed Ibraheem
+1 NAME قاضی سید ابراہیم
+1 SEX M
+1 REFN 31
+1 FAMC @F44@
+1 FAMS @F45@
+1 NOTE Branch: Trunk (Gen 31–38) | Gen 31 | Verification: Documented | Came from Iraq to Delhi (Humayun's reign)
+1 SOUR @S1@
+2 PAGE Slides 5, 6
+0 @I32@ INDI
+1 NAME Qazi Syed Inayatullah
+1 NAME قاضی سید عنایت اللہ
+1 SEX M
+1 REFN 32
+1 BIRT
+2 DATE 1607 AD
+1 FAMC @F45@
+1 FAMS @F46@
+1 NOTE Branch: Trunk (Gen 31–38) | Gen 32 | Verification: Documented | Appointed Qazi of Azampur (1607 AD)
+1 SOUR @S1@
+2 PAGE Slides 6
+0 @I33@ INDI
+1 NAME Qazi Syed Ghulam Mohiuddin
+1 NAME قاضی سید غلام محی الدین
+1 SEX M
+1 REFN 33.1
+1 FAMC @F46@
+1 FAMS @F47@
+1 NOTE Branch: Trunk (Gen 31–38) | Gen 33 | Verification: Documented | Qazi of Amroha
+1 SOUR @S1@
+2 PAGE Slides 6
+0 @I34@ INDI
+1 NAME Qazi Syed Ghulam Ali
+1 NAME قاضی سید غلام علی
+1 SEX M
+1 REFN 34.(33.1)
+1 FAMC @F47@
+1 FAMS @F48@
+1 NOTE Branch: Trunk (Gen 31–38) | Gen 34 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 6
+0 @I35@ INDI
+1 NAME Qazi Syed Hafeez Ali
+1 NAME قاضی سید حفیظ علی
+1 SEX M
+1 REFN 35.(34)(33.1)
+1 FAMC @F48@
+1 FAMS @F49@
+1 NOTE Branch: Trunk (Gen 31–38) | Gen 35 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 6, 7
+0 @I36@ INDI
+1 NAME Qazi Syed Fazl Ali
+1 NAME قاضی سید فضل علی
+1 SEX M
+1 REFN 36.1
+1 FAMC @F49@
+1 FAMS @F50@
+1 NOTE Branch: Trunk (Gen 31–38) | Gen 36 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 6, 7
+0 @I37@ INDI
+1 NAME Qazi Syed Muneer Ali
+1 NAME قاضی سید منیر علی
+1 SEX M
+1 REFN 37.1(36.1)
+1 FAMC @F50@
+1 FAMS @F51@
+1 NOTE Branch: Trunk (Gen 31–38) | Gen 37 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 6, 7
+0 @I38@ INDI
+1 NAME Qazi Syed Shair Ali
+1 NAME قاضی سید شیر علی
+1 SEX M
+1 REFN 38.(37.1)
+1 FAMC @F51@
+1 FAMS @F52@
+1 NOTE Branch: Trunk (Gen 31–38) | Gen 38 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 6, 7, 8
+0 @I39@ INDI
+1 NAME Syed Sarfaraz Ali
+1 NAME سید سرفراز علی
+1 SEX M
+1 REFN 39.1 · A
+1 FAMC @F52@
+1 FAMS @F53@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 39 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 6, 7, 8, 9
+0 @I40@ INDI
+1 NAME Maulvi Syed Zahoor Ali
+1 NAME مولوی سید ظہور علی
+1 SEX M
+1 REFN 40.1.1 · A1
+1 FAMC @F53@
+1 FAMS @F54@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 40 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 7, 8, 9
+0 @I41@ INDI
+1 NAME Syed Zareef Hussain
+1 NAME سید ظریف حسین
+1 SEX M
+1 REFN 41.1.A1
+1 FAMC @F54@
+1 FAMS @F1@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 41 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 9
+0 @I42@ INDI
+1 NAME Mohammad Hasan Jafri
+1 NAME محمد حسن جعفری
+1 SEX M
+1 REFN 42.38(41.1.A1)
+1 FAMC @F1@
+1 FAMS @F55@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 42 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 9
+0 @I43@ INDI
+1 NAME Tajbee Jafri
+1 NAME تجبی جعفری
+1 SEX F
+1 REFN 43.57(42.38)(41.1.A1)
+1 FAMC @F55@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 9
+0 @I44@ INDI
+1 NAME Ahmadia Jafri
+1 NAME احمدیہ جعفری
+1 SEX F
+1 REFN 43.58(42.38)(41.1.A1)
+1 FAMC @F55@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 9
+0 @I45@ INDI
+1 NAME Mohammad Ahsan Jafri
+1 NAME محمد احسن جعفری
+1 SEX M
+1 REFN 43.59(42.38)(41.1.A1)
+1 FAMC @F55@
+1 FAMS @F56@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 9
+0 @I46@ INDI
+1 NAME Mohammad Jawwad Jafri
+1 NAME محمد جواد جعفری
+1 SEX M
+1 REFN 44.43(43.59)(42.38)(41.1.A1)
+1 FAMC @F56@
+1 FAMS @F57@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 9
+0 @I47@ INDI
+1 NAME Syed Yusuf Jafri
+1 NAME سید یوسف جعفری
+1 SEX M
+1 REFN 45.1(44.43)(43.59)(42.38)(41.1.A1)
+1 FAMC @F57@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 45 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 9
+0 @I48@ INDI
+1 NAME Syed Musa Jafri
+1 NAME سید موسیٰ جعفری
+1 SEX M
+1 REFN 45.2(44.43)(43.59)(42.38)(41.1.A1)
+1 FAMC @F57@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 45 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 9
+0 @I49@ INDI
+1 NAME M. Mustehsan Jafri
+1 NAME محمد مستحسن جعفری
+1 SEX M
+1 REFN 44.44(43.59)(42.38)(41.1.A1)
+1 FAMC @F56@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 9
+0 @I50@ INDI
+1 NAME Mehnaz Jafri
+1 NAME مھناز جعفری
+1 SEX F
+1 REFN 44.45(43.59)(42.38)(41.1.A1)
+1 FAMC @F56@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 9
+0 @I51@ INDI
+1 NAME M. Hammad Jafri
+1 NAME محمد حماد جعفری
+1 SEX M
+1 REFN 44.46(43.59)(42.38)(41.1.A1)
+1 FAMC @F56@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 9
+0 @I52@ INDI
+1 NAME Zakira Khatoon
+1 NAME ذاکرہ خاتون
+1 SEX F
+1 REFN 41.2.A1
+1 FAMC @F54@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 41 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 7, 8, 9
+0 @I53@ INDI
+1 NAME Mustafeeza Khatoon
+1 NAME مصطفیرہ خاتون
+1 SEX F
+1 REFN 41.3.A1
+1 FAMC @F54@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 41 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 7, 8, 9
+0 @I54@ INDI
+1 NAME Tayyeba Khatoon
+1 NAME طیبہ خاتون
+1 SEX F
+1 REFN 41.4.A1
+1 FAMC @F54@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 41 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 7, 8, 9
+0 @I55@ INDI
+1 NAME Waheeda Khatoon
+1 NAME وحیدہ خاتون
+1 SEX F
+1 REFN 40.2.1 · A2
+1 FAMC @F53@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 40 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 6, 7, 8, 9
+0 @I56@ INDI
+1 NAME Rasheeda Khatoon
+1 NAME رشیدہ خاتون
+1 SEX F
+1 REFN 40.3.1 · A3
+1 FAMC @F53@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 40 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 6, 7, 8, 9
+0 @I57@ INDI
+1 NAME Haji Syed Aftab Ali
+1 NAME حاجی سید آفتاب علی
+1 SEX M
+1 REFN 40.4.1(39.1) · A4
+1 FAMC @F53@
+1 FAMS @F58@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 40 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 7, 8, 10, 11
+0 @I58@ INDI
+1 NAME Zia Ali Jafri
+1 NAME ضیا علی جعفری
+1 SEX M
+1 REFN 41.5.A4
+1 FAMC @F58@
+1 FAMS @F59@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 41 | Verification: Family-reported | W1 Adeeba Khatoon · W2 Ribiya Khatoon
+1 SOUR @S1@
+2 PAGE Slides 10, 11, 12
+0 @I59@ INDI
+1 NAME Syed Murtaza Ali Jafri
+1 NAME سید مرتضی علی جعفری
+1 SEX M
+1 REFN 42.1(41.5.A4)
+1 FAMC @F59@
+1 FAMS @F2@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 42 | Verification: Family-reported | From Adeeba Khatoon
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 13
+0 @I60@ INDI
+1 NAME Mustafa Ali Jafri (Pappu)
+1 NAME مصطفی علی جعفری
+1 SEX M
+1 REFN 43.1(42.1)(41.5.A4)
+1 FAMC @F2@
+1 FAMS @F60@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. Ghazala Amreen d/o Maqbool Aalam
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 13
+0 @I61@ INDI
+1 NAME Sarem Ali Jafri (14.01.2009)
+1 NAME سارم علی جعفری
+1 SEX M
+1 REFN 44.1(43.1)(42.1)(41.5.A4)
+1 BIRT
+2 DATE 14.01.2009
+1 FAMC @F60@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 13
+0 @I62@ INDI
+1 NAME Basit Ali Jafri (06.12.2002)
+1 NAME باسط علی جعفری
+1 SEX M
+1 REFN 44.2(43.1)(42.1)(41.5.A4)
+1 BIRT
+2 DATE 06.12.2002
+1 FAMC @F60@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 13
+0 @I63@ INDI
+1 NAME Aaisha Mustafa (18.11.2000)
+1 NAME عائشہ
+1 SEX F
+1 REFN 44.3(43.1)(42.1)(41.5.A4)
+1 BIRT
+2 DATE 18.11.2000
+1 FAMC @F60@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 13
+0 @I64@ INDI
+1 NAME Areesha / Aaesha Bareen (1.3.95)
+1 NAME عریشہ
+1 SEX F
+1 REFN 44.5(43.1)(42.1)(41.5.A4)
+1 BIRT
+2 DATE 1.3.95
+1 FAMC @F60@
+1 FAMS @F61@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported | Married to Ali
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 13
+0 @I65@ INDI
+1 NAME Mohammad
+1 SEX M
+1 REFN 1
+1 FAMC @F61@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 45 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 13
+0 @I66@ INDI
+1 NAME Mujtaba Ali Jafri (Babu)
+1 NAME مجتبی علی جعفری
+1 SEX M
+1 REFN 43.2(42.1)(41.5.A4)
+1 FAMC @F2@
+1 FAMS @F3@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 13
+0 @I67@ INDI
+1 NAME Manahil Mujtaba (22.6.06)
+1 NAME منہل
+1 SEX F
+1 REFN 44.6(43.2)(42.1)(41.5.A4)
+1 BIRT
+2 DATE 22.6.06
+1 FAMC @F3@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 13
+0 @I68@ INDI
+1 NAME Tooba Mujtaba (15.7.02)
+1 NAME طوبٰی
+1 SEX F
+1 REFN 44.7(43.2)(42.1)(41.5.A4)
+1 BIRT
+2 DATE 15.7.02
+1 FAMC @F3@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 13
+0 @I69@ INDI
+1 NAME Aamna Mujtaba (5.4.01)
+1 NAME آمنہ
+1 SEX F
+1 REFN 44.8(43.2)(42.1)(41.5.A4)
+1 BIRT
+2 DATE 5.4.01
+1 FAMC @F3@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 13
+0 @I70@ INDI
+1 NAME Nasir Ali Jafri
+1 NAME نصی علی جعفری
+1 SEX M
+1 REFN 43.3(42.1)(41.5.A4)
+1 FAMC @F2@
+1 FAMS @F4@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 13
+0 @I71@ INDI
+1 NAME Aleeza Nasir (19.04.09)
+1 NAME الیزا ناصر
+1 SEX F
+1 REFN 44.9(43.3)(42.1)(41.5.A4)
+1 BIRT
+2 DATE 19.04.09
+1 FAMC @F4@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 13
+0 @I72@ INDI
+1 NAME Wahhaj Ali Jafri (29.6.01)
+1 NAME وحاج علی جعفری
+1 SEX M
+1 REFN 44.10(43.3)(42.1)(41.5.A4)
+1 BIRT
+2 DATE 29.6.01
+1 FAMC @F4@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 13
+0 @I73@ INDI
+1 NAME Sufyaan Ali Jafri (18.8.2000)
+1 NAME سفیان علی جعفری
+1 SEX M
+1 REFN 44.11(43.3)(42.1)(41.5.A4)
+1 BIRT
+2 DATE 18.8.2000
+1 FAMC @F4@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 13
+0 @I74@ INDI
+1 NAME Asif Ali Jafri
+1 NAME آصف علی جعفری
+1 SEX M
+1 REFN 43.4(42.1)(41.5.A4)
+1 FAMC @F2@
+1 FAMS @F5@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 13
+0 @I75@ INDI
+1 NAME Abdur Rafay Jafri (14.03.2012)
+1 NAME عبد الرافے جعفری
+1 SEX M
+1 REFN 44.12(43.4)(42.1)(41.5.A4)
+1 BIRT
+2 DATE 14.03.2012
+1 FAMC @F5@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 13
+0 @I76@ INDI
+1 NAME Mustabsira (12.1.2010)
+1 NAME مستبصرہ
+1 SEX F
+1 REFN 44.13(43.4)(42.1)(41.5.A4)
+1 BIRT
+2 DATE 12.1.2010
+1 FAMC @F5@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 13
+0 @I77@ INDI
+1 NAME Khizra (29.05.2008)
+1 NAME خضری
+1 SEX F
+1 REFN 44.14(43.4)(42.1)(41.5.A4)
+1 BIRT
+2 DATE 29.05.2008
+1 FAMC @F5@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 13
+0 @I78@ INDI
+1 NAME Waania (15.11.2006)
+1 NAME وانیہ
+1 SEX F
+1 REFN 44.15(43.4)(42.1)(41.5.A4)
+1 BIRT
+2 DATE 15.11.2006
+1 FAMC @F5@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 13
+0 @I79@ INDI
+1 NAME Sajid Ali Jafri
+1 NAME ساجد علی جعفری
+1 SEX M
+1 REFN 43.5(42.1)(41.5.A4)
+1 FAMC @F2@
+1 FAMS @F62@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. Samra d/o Mohd Daood
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 13
+0 @I80@ INDI
+1 NAME Shaheer Ali Jafri
+1 NAME شہیر علی جعفری
+1 SEX M
+1 REFN 44.16(43.5)(42.1)(41.5.A4)
+1 FAMC @F62@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 13
+0 @I81@ INDI
+1 NAME Haashir Ali Jafri (29.9.12)
+1 NAME حاشر علی جعفری
+1 SEX M
+1 REFN 44.17(43.5)(42.1)(41.5.A4)
+1 BIRT
+2 DATE 29.9.12
+1 FAMC @F62@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 13
+0 @I82@ INDI
+1 NAME Taha Ali Jafri (4.3.10)
+1 NAME طہٰ علی جعفری
+1 SEX M
+1 REFN 44.18(43.5)(42.1)(41.5.A4)
+1 BIRT
+2 DATE 4.3.10
+1 FAMC @F62@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 13
+0 @I83@ INDI
+1 NAME Irtaza Ali Jafri (Pyare Bhai)
+1 NAME انتظا علی جعفری
+1 SEX M
+1 REFN 42.2(41.5.A4)
+1 FAMC @F59@
+1 FAMS @F6@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 42 | Verification: Family-reported | From Adeeba Khatoon
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 14
+0 @I84@ INDI
+1 NAME Shafia Khatoon
+1 NAME شافیع خاتون
+1 SEX F
+1 REFN 43.6(42.2)(41.5.A4)
+1 FAMC @F6@
+1 FAMS @F63@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. Zaheer Naseer
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 14
+0 @I85@ INDI
+1 NAME Muhammad Haris Zaheer
+1 SEX M
+1 REFN 3
+1 FAMC @F63@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 14
+0 @I86@ INDI
+1 NAME Sania Zaheer
+1 SEX F
+1 REFN 2
+1 FAMC @F63@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 14
+0 @I87@ INDI
+1 NAME Muhammad Qasim Zaheer
+1 SEX M
+1 REFN 1
+1 FAMC @F63@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 14
+0 @I88@ INDI
+1 NAME Samina Khatoon
+1 NAME سمینہ خاتون
+1 SEX F
+1 REFN 43.7(42.2)(41.5.A4)
+1 FAMC @F6@
+1 FAMS @F3@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 14
+0 @I89@ INDI
+1 NAME Asma Khatoon
+1 NAME اسماء خاتون
+1 SEX F
+1 REFN 43.8(42.2)(41.5.A4)
+1 FAMC @F6@
+1 FAMS @F64@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. Muhammad Mudassir Ahmed
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 14
+0 @I90@ INDI
+1 NAME Muhammad Bilal Ahmed
+1 SEX M
+1 REFN 4
+1 FAMC @F64@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 14
+0 @I91@ INDI
+1 NAME Nimra Mudassir
+1 SEX F
+1 REFN 3
+1 FAMC @F64@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 14
+0 @I92@ INDI
+1 NAME Ayesha Mudassir
+1 SEX F
+1 REFN 2
+1 FAMC @F64@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 14
+0 @I93@ INDI
+1 NAME Rumesha Mudassir
+1 SEX F
+1 REFN 1
+1 FAMC @F64@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 14
+0 @I94@ INDI
+1 NAME Mansoor Ali Jafri
+1 NAME منصور علی جعفری
+1 SEX M
+1 REFN 43.9(42.2)(41.5.A4)
+1 FAMC @F6@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. Shabana
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 14
+0 @I95@ INDI
+1 NAME Maqsood Ali Jafri
+1 NAME مجسود علی جعفری
+1 SEX M
+1 REFN 43.10(42.2)(41.5.A4)
+1 FAMC @F6@
+1 FAMS @F65@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. Aliya
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 14
+0 @I96@ INDI
+1 NAME 3. Zainub Maqsood
+1 SEX F
+1 REFN 44.38(43.10)(42.2)(41.5.A4)
+1 FAMC @F65@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 14
+0 @I97@ INDI
+1 NAME 2. Syed Muhammad Usman Ali Jafri
+1 SEX M
+1 REFN 44.37(43.10)(42.2)(41.5.A4)
+1 FAMC @F65@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 14
+0 @I98@ INDI
+1 NAME 1. Fatima Maqsood
+1 SEX F
+1 REFN 44.41(43.10)(42.2)(41.5.A4)
+1 FAMC @F65@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 14
+0 @I99@ INDI
+1 NAME Istifa Ali Jafri
+1 NAME استفا علی جعفری
+1 SEX M
+1 REFN 42.3(41.5.A4)
+1 FAMC @F59@
+1 FAMS @F66@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 42 | Verification: Family-reported | From Adeeba Khatoon · m. Ghosia Khatoon
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 15
+0 @I100@ INDI
+1 NAME Bilal Jafri
+1 NAME بلال جعفری
+1 SEX M
+1 REFN 43.11(42.3)(41.5.A4)
+1 FAMC @F66@
+1 FAMS @F67@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. Nazish
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 15
+0 @I101@ INDI
+1 NAME 2. Syed Azlan Ali Jafri
+1 SEX M
+1 REFN 44.40(43.11)(42.3)(41.5.A4)
+1 FAMC @F67@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 15
+0 @I102@ INDI
+1 NAME 1. Ayzal Jafri
+1 SEX F
+1 REFN 44.39(43.11)(42.3)(41.5.A4)
+1 FAMC @F67@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 15
+0 @I103@ INDI
+1 NAME Fatima
+1 NAME فاطمہ
+1 SEX F
+1 REFN 43.12(42.3)(41.5.A4)
+1 FAMC @F66@
+1 FAMS @F4@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 15
+0 @I104@ INDI
+1 NAME Memosa Khatoon
+1 NAME میموسا خاتون
+1 SEX F
+1 REFN 43.13(42.3)(41.5.A4)
+1 FAMC @F66@
+1 FAMS @F68@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. Khalid Malik
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 15
+0 @I105@ INDI
+1 NAME Aman Malik
+1 SEX M
+1 REFN 4
+1 FAMC @F68@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 15
+0 @I106@ INDI
+1 NAME Faiz Malik
+1 SEX M
+1 REFN 3
+1 FAMC @F68@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 15
+0 @I107@ INDI
+1 NAME Huzaifa Malik
+1 SEX M
+1 REFN 2
+1 FAMC @F68@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 15
+0 @I108@ INDI
+1 NAME Hamza Malik
+1 SEX M
+1 REFN 1
+1 FAMC @F68@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 15
+0 @I109@ INDI
+1 NAME Afshan Khatoon
+1 NAME افشاں خاتون
+1 SEX F
+1 REFN 43.14(42.3)(41.5.A4)
+1 FAMC @F66@
+1 FAMS @F69@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. Shamsul Islam
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 15
+0 @I110@ INDI
+1 NAME Aleeha
+1 SEX F
+1 REFN 2
+1 FAMC @F69@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 15
+0 @I111@ INDI
+1 NAME Faisal
+1 SEX M
+1 REFN 1
+1 FAMC @F69@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 15
+0 @I112@ INDI
+1 NAME Bushra Khatoon
+1 NAME بشری خاتون
+1 SEX F
+1 REFN 43.15(42.3)(41.5.A4)
+1 FAMC @F66@
+1 FAMS @F70@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. Imran
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 15
+0 @I113@ INDI
+1 NAME Fuzail
+1 SEX M
+1 REFN 3
+1 FAMC @F70@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 15
+0 @I114@ INDI
+1 NAME Warisha
+1 SEX F
+1 REFN 2
+1 FAMC @F70@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 15
+0 @I115@ INDI
+1 NAME Wahib
+1 SEX M
+1 REFN 1
+1 FAMC @F70@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 15
+0 @I116@ INDI
+1 NAME Zulfiqar Ali Jafri
+1 NAME ذوالفقار علی جعفری
+1 SEX M
+1 REFN 43.16(42.3)(41.5.A4)
+1 FAMC @F66@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. Nadia
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 15
+0 @I117@ INDI
+1 NAME Fauzia Khatoon
+1 NAME فوزیہ خاتون
+1 SEX F
+1 REFN 43.17(42.3)(41.5.A4)
+1 FAMC @F66@
+1 FAMS @F71@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. Syed Asad Jilani
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 15
+0 @I118@ INDI
+1 NAME Yusra Jilani
+1 SEX F
+1 REFN 2
+1 FAMC @F71@
+1 FAMS @F72@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported | m. Areeb Mirza
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 15
+0 @I119@ INDI
+1 NAME Ayaan
+1 SEX M
+1 FAMC @F72@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 45 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 15
+0 @I120@ INDI
+1 NAME Syed Zia Firoz Ali Jilani
+1 SEX M
+1 REFN 1
+1 FAMC @F71@
+1 FAMS @F73@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported | m. Haya
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 15
+0 @I121@ INDI
+1 NAME Syed Zawiyar Ali Jilani
+1 SEX M
+1 FAMC @F73@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 45 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 15
+0 @I122@ INDI
+1 NAME Ammbreen Khatoon
+1 SEX F
+1 REFN 43.54(42.3)(41.5.A4)
+1 FAMC @F66@
+1 FAMS @F74@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. Zeeshan
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 15
+0 @I123@ INDI
+1 NAME Faham
+1 SEX M
+1 REFN 4
+1 FAMC @F74@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 15
+0 @I124@ INDI
+1 NAME Mustafa
+1 SEX M
+1 REFN 3
+1 FAMC @F74@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 15
+0 @I125@ INDI
+1 NAME Pareesa
+1 SEX F
+1 REFN 2
+1 FAMC @F74@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 15
+0 @I126@ INDI
+1 NAME Anas
+1 SEX M
+1 REFN 1
+1 FAMC @F74@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 15
+0 @I127@ INDI
+1 NAME Iqbal Ahmad Siddiqui
+1 NAME اقبال احمد صدیقی
+1 SEX M
+1 REFN 42.4(41.5.A4)
+1 FAMC @F59@
+1 FAMS @F75@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 42 | Verification: Family-reported | From Adeeba Khatoon · m. Shireen Khatoon
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 16
+0 @I128@ INDI
+1 NAME Mahvish Khatoon
+1 NAME مہوش خاتون
+1 SEX F
+1 REFN 43.18(42.4)(41.5.A4)
+1 FAMC @F75@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 16
+0 @I129@ INDI
+1 NAME Sadia Khatoon
+1 NAME سادیہ خاتون
+1 SEX F
+1 REFN 43.19(42.4)(41.5.A4)
+1 FAMC @F75@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 16
+0 @I130@ INDI
+1 NAME Saad Mudassir
+1 NAME مندثر اقبال
+1 SEX M
+1 REFN 43.51(42.4)(41.5.A4)
+1 FAMC @F75@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 16
+0 @I131@ INDI
+1 NAME Madiha
+1 SEX F
+1 REFN 43.53(42.4)(41.5.A4)
+1 FAMC @F75@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 16
+0 @I132@ INDI
+1 NAME Maaz
+1 SEX M
+1 REFN 43.52(42.4)(41.5.A4)
+1 FAMC @F75@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 16
+0 @I133@ INDI
+1 NAME Kaneez Fatima
+1 NAME کنیز فاطمہ
+1 SEX F
+1 REFN 42.5(41.5.A4)
+1 FAMC @F59@
+1 FAMS @F76@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 42 | Verification: Family-reported | From Ribiya Khatoon · m. Syed Akhtar Ali
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 17
+0 @I134@ INDI
+1 NAME Zareen Khatoon
+1 SEX F
+1 REFN 5
+1 FAMC @F76@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. Fayaz Khan
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 17
+0 @I135@ INDI
+1 NAME Tahira Khatoon
+1 SEX F
+1 REFN 4
+1 FAMC @F76@
+1 FAMS @F77@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. Abid
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 17
+0 @I136@ INDI
+1 NAME Almeera Abid
+1 SEX F
+1 REFN 3
+1 FAMC @F77@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 17
+0 @I137@ INDI
+1 NAME Haiqa Abid
+1 SEX F
+1 REFN 2
+1 FAMC @F77@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 17
+0 @I138@ INDI
+1 NAME Atika Abid
+1 SEX F
+1 REFN 1
+1 FAMC @F77@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 17
+0 @I139@ INDI
+1 NAME Urooj Fatima
+1 SEX F
+1 REFN 3
+1 FAMC @F76@
+1 FAMS @F5@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 17
+0 @I140@ INDI
+1 NAME Syed Athar Ali
+1 SEX M
+1 REFN 2
+1 FAMC @F76@
+1 FAMS @F78@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 17
+0 @I141@ INDI
+1 NAME Mahrosh Khatoon
+1 SEX F
+1 REFN 3
+1 FAMC @F78@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 17
+0 @I142@ INDI
+1 NAME Syed Taha Ali
+1 SEX M
+1 REFN 2
+1 FAMC @F78@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 17
+0 @I143@ INDI
+1 NAME Syed Muneem Ali
+1 SEX M
+1 REFN 1
+1 FAMC @F78@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 17
+0 @I144@ INDI
+1 NAME Aneela Khatoon
+1 SEX F
+1 REFN 1
+1 FAMC @F76@
+1 FAMS @F79@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. Arif
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 17
+0 @I145@ INDI
+1 NAME Hammad
+1 SEX M
+1 REFN 3
+1 FAMC @F79@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 17
+0 @I146@ INDI
+1 NAME Huzaima
+1 SEX M
+1 REFN 2
+1 FAMC @F79@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 17
+0 @I147@ INDI
+1 NAME Hizza Arif
+1 SEX F
+1 REFN 1
+1 FAMC @F79@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 12, 17
+0 @I148@ INDI
+1 NAME Azhar Ali Jafri
+1 NAME اظہر علی جعفری
+1 SEX M
+1 REFN 41.6.A4
+1 FAMC @F58@
+1 FAMS @F80@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 41 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 11, 19
+0 @I149@ INDI
+1 NAME Syed Akhtar Ali
+1 NAME سید اختر علی
+1 SEX M
+1 REFN 42.6(41.6.A4)
+1 FAMC @F80@
+1 FAMS @F81@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 42 | Verification: Family-reported | m. Aziz Fatima D/O Haneef Siddiqui
+1 SOUR @S1@
+2 PAGE Slides 10, 19, 20
+0 @I150@ INDI
+1 NAME Najmus Sahar
+1 NAME نجم السحر
+1 SEX F
+1 REFN 43.20(42.6)(41.6.A4)
+1 FAMC @F81@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 19, 20
+0 @I151@ INDI
+1 NAME Syed Amir Ali
+1 NAME سید عامر علی
+1 SEX M
+1 REFN 43.21(42.6)(41.6.A4)
+1 FAMC @F81@
+1 FAMS @F82@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. Naila Aamir
+1 SOUR @S1@
+2 PAGE Slides 10, 19, 20
+0 @I152@ INDI
+1 NAME Syed Absaar Ali
+1 NAME سید ابصار علی
+1 SEX M
+1 REFN 44.19(43.21)(42.6)(41.6.A4)
+1 FAMC @F82@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 19, 20
+0 @I153@ INDI
+1 NAME Syed Aashir Ali
+1 NAME سید عاشر علی
+1 SEX M
+1 REFN 44.20(43.21)(42.6)(41.6.A4)
+1 FAMC @F82@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 19, 20
+0 @I154@ INDI
+1 NAME Syed Anwar Ali
+1 NAME سید انور علی
+1 SEX M
+1 REFN 43.22(42.6)(41.6.A4)
+1 FAMC @F81@
+1 FAMS @F7@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 19, 20
+0 @I155@ INDI
+1 NAME Syed Asfar Ali
+1 NAME سید اصفر علی
+1 SEX M
+1 REFN 44.21(43.22)(42.6)(41.6.A4)
+1 FAMC @F7@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 19, 20
+0 @I156@ INDI
+1 NAME Faiza Fatima
+1 NAME فائزہ فاطمہ
+1 SEX F
+1 REFN 44.22(43.22)(42.6)(41.6.A4)
+1 FAMC @F7@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 19, 20
+0 @I157@ INDI
+1 NAME Syed Ashraf Ali
+1 NAME سید اشرف علی
+1 SEX M
+1 REFN 42.7(41.6.A4)
+1 FAMC @F80@
+1 FAMS @F83@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 42 | Verification: Family-reported | m. Shagufta Yasmeen
+1 SOUR @S1@
+2 PAGE Slides 10, 19, 21
+0 @I158@ INDI
+1 NAME Shamail
+1 NAME شمال
+1 SEX F
+1 REFN 43.23(42.7)(41.6.A4)
+1 FAMC @F83@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 19, 21
+0 @I159@ INDI
+1 NAME Robeena Sheereen
+1 NAME روبینہ شیرین
+1 SEX F
+1 REFN 43.24(42.7)(41.6.A4)
+1 FAMC @F83@
+1 FAMS @F84@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. Dr. Mujeeb Akhtar S/O Dr. Rezauddin Siddiqui
+1 SOUR @S1@
+2 PAGE Slides 10, 19, 21
+0 @I160@ INDI
+1 NAME Hamda Siddiqui
+1 NAME حمدہ صدیقی
+1 SEX F
+1 REFN 1
+1 FAMC @F84@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 19, 21
+0 @I161@ INDI
+1 NAME Imaad Siddiqui
+1 NAME عماد صدیقی
+1 SEX M
+1 REFN 2
+1 FAMC @F84@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 19, 21
+0 @I162@ INDI
+1 NAME Ayaad Siddiqui
+1 NAME ایاد صدیقی
+1 SEX M
+1 REFN 3
+1 FAMC @F84@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 19, 21
+0 @I163@ INDI
+1 NAME Rehan Ali Jafri
+1 NAME ریحان علی جعفری
+1 SEX M
+1 REFN 41.7.A4
+1 FAMC @F58@
+1 FAMS @F8@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 41 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 11, 18
+0 @I164@ INDI
+1 NAME Afsar Ali Jafri
+1 NAME افسر علی جعفری
+1 SEX M
+1 REFN 42.8(41.7.A4)
+1 FAMC @F8@
+1 FAMS @F85@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 42 | Verification: Family-reported | m. Perveen Jamal Farooqui D/O Ahmad Jamil Farooqui (Umri)
+1 SOUR @S1@
+2 PAGE Slides 10, 18, 22
+0 @I165@ INDI
+1 NAME Uzma Jamal
+1 NAME عظمی جمال
+1 SEX F
+1 REFN 43.25(42.8)(41.7.A4)
+1 FAMC @F85@
+1 FAMS @F86@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. Zaheeruddin
+1 SOUR @S1@
+2 PAGE Slides 10, 18, 22
+0 @I166@ INDI
+1 NAME Ashaz Zaheer
+1 SEX M
+1 FAMC @F86@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 18, 22
+0 @I167@ INDI
+1 NAME Zaya Zaheer
+1 SEX F
+1 FAMC @F86@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 18, 22
+0 @I168@ INDI
+1 NAME Afzal Ali Jafri
+1 NAME افضل علی جعفری
+1 SEX M
+1 REFN 43.26(42.8)(41.7.A4)
+1 FAMC @F85@
+1 FAMS @F87@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. Sadaf Ambar (Aligarh)
+1 SOUR @S1@
+2 PAGE Slides 10, 18, 22
+0 @I169@ INDI
+1 NAME Aayat Jafri
+1 NAME آیت
+1 SEX F
+1 REFN 44.23(43.26)(42.8)(41.7.A4)
+1 FAMC @F87@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 18, 22
+0 @I170@ INDI
+1 NAME Sara / Sana Jamal
+1 NAME ثنا جمال
+1 SEX F
+1 REFN 43.27(42.8)(41.7.A4)
+1 FAMC @F85@
+1 FAMS @F9@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 18, 22
+0 @I171@ INDI
+1 NAME Mufeeza Khatoon
+1 NAME مفیزہ خاتون
+1 SEX F
+1 REFN 41.8.A4
+1 FAMC @F58@
+1 FAMS @F1@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 41 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 10, 11, 23
+0 @I172@ INDI
+1 NAME Rehana Khatoon
+1 NAME ریحانہ خاتون
+1 SEX F
+1 REFN 41.9.A4
+1 FAMC @F58@
+1 FAMS @F88@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 41 | Verification: Family-reported | m. Haqim Nazeer Ahmad S/O Niyaz Ahmad
+1 SOUR @S1@
+2 PAGE Slides 10, 11, 24, 47
+0 @I173@ INDI
+1 NAME Husn Ara
+1 SEX F
+1 FAMC @F88@
+1 FAMS @F89@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 42 | Verification: Family-reported | m. Mohd. Mustafa Qureshi
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 48
+0 @I174@ INDI
+1 NAME Naaz
+1 SEX F
+1 FAMC @F89@
+1 FAMS @F90@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. Shakir Husain Siddiqui
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 48
+0 @I175@ INDI
+1 NAME Saba
+1 SEX F
+1 FAMC @F90@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 48
+0 @I176@ INDI
+1 NAME Huma
+1 SEX F
+1 FAMC @F90@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 48
+0 @I177@ INDI
+1 NAME Shahid
+1 SEX M
+1 FAMC @F90@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 48
+0 @I178@ INDI
+1 NAME Aamir
+1 SEX M
+1 FAMC @F90@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 48
+0 @I179@ INDI
+1 NAME Mubashshir
+1 SEX M
+1 FAMC @F90@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 48
+0 @I180@ INDI
+1 NAME Shahnaz
+1 SEX F
+1 FAMC @F89@
+1 FAMS @F10@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 48
+0 @I181@ INDI
+1 NAME Anjum
+1 SEX F
+1 FAMC @F89@
+1 FAMS @F91@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. Syed Shahnawaz Ahmad
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 48
+0 @I182@ INDI
+1 NAME Tabish
+1 SEX M
+1 FAMC @F91@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 48
+0 @I183@ INDI
+1 NAME Faraaz
+1 SEX M
+1 FAMC @F91@
+1 FAMS @F92@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported | m. Farhat
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 48
+0 @I184@ INDI
+1 NAME Aalif
+1 SEX M
+1 FAMC @F92@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 45 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 48
+0 @I185@ INDI
+1 NAME Saif
+1 SEX M
+1 FAMC @F91@
+1 FAMS @F93@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported | m. Nausheen
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 48
+0 @I186@ INDI
+1 NAME Injeela
+1 SEX F
+1 FAMC @F93@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 45 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 48
+0 @I187@ INDI
+1 NAME Parvez
+1 SEX M
+1 FAMC @F89@
+1 FAMS @F94@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. Shehla Khatoon
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 48
+0 @I188@ INDI
+1 NAME Zubiya
+1 SEX F
+1 FAMC @F94@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 48
+0 @I189@ INDI
+1 NAME Zain
+1 SEX M
+1 FAMC @F94@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 48
+0 @I190@ INDI
+1 NAME Zoya
+1 SEX F
+1 FAMC @F94@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 48
+0 @I191@ INDI
+1 NAME Shamima
+1 SEX F
+1 FAMC @F88@
+1 FAMS @F95@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 42 | Verification: Family-reported | m. Moizuddin Qureshi S/O Hakim Sheikh Siraj Ahmed
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 49
+0 @I192@ INDI
+1 NAME Misbahuddin (Farrukh)
+1 SEX M
+1 FAMC @F95@
+1 FAMS @F11@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 49
+0 @I193@ INDI
+1 NAME Mohd Hamza
+1 SEX M
+1 FAMC @F11@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 49
+0 @I194@ INDI
+1 NAME Maryam Qureshi
+1 SEX F
+1 FAMC @F11@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 49
+0 @I195@ INDI
+1 NAME Aamena Qureshi
+1 SEX F
+1 FAMC @F11@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 49
+0 @I196@ INDI
+1 NAME Mohd Aizaz (Khurram)
+1 SEX M
+1 FAMC @F95@
+1 FAMS @F12@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 49
+0 @I197@ INDI
+1 NAME Abdul Hadi
+1 SEX M
+1 FAMC @F12@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 49
+0 @I198@ INDI
+1 NAME Nada Fatima
+1 SEX F
+1 FAMC @F12@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 49
+0 @I199@ INDI
+1 NAME Mohd Aariz
+1 SEX M
+1 FAMC @F95@
+1 FAMS @F96@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. Sheiba Saadat
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 49
+0 @I200@ INDI
+1 NAME Hasan Ahmed
+1 SEX M
+1 FAMC @F96@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 49
+0 @I201@ INDI
+1 NAME Nabeeha Aariz
+1 SEX F
+1 FAMC @F96@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 49
+0 @I202@ INDI
+1 NAME Nusrat Shamim
+1 SEX F
+1 FAMC @F95@
+1 FAMS @F97@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. Shaan Ahmad Siddiqui
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 49
+0 @I203@ INDI
+1 NAME Muniba Shaan
+1 SEX F
+1 FAMC @F97@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 49
+0 @I204@ INDI
+1 NAME Sumaira Shan
+1 SEX F
+1 FAMC @F97@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 49
+0 @I205@ INDI
+1 NAME Abdullah Shan
+1 SEX M
+1 FAMC @F97@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 49
+0 @I206@ INDI
+1 NAME Shamim Ahmad
+1 SEX M
+1 FAMC @F88@
+1 FAMS @F98@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 42 | Verification: Family-reported | m. Surayya Jamal Farooqui D/O Ahmed Jamil Farooqui (Umri)
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 50
+0 @I207@ INDI
+1 NAME Simin
+1 SEX F
+1 FAMC @F98@
+1 FAMS @F99@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. Shiraz Askari
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 50
+0 @I208@ INDI
+1 NAME Saamir
+1 SEX M
+1 FAMC @F99@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported | m. Meera
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 50
+0 @I209@ INDI
+1 NAME Saaniya
+1 SEX F
+1 FAMC @F99@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported | m. Fareed
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 50
+0 @I210@ INDI
+1 NAME Sabiha
+1 SEX F
+1 FAMC @F98@
+1 FAMS @F100@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. Asad Khan
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 50
+0 @I211@ INDI
+1 NAME Kainat
+1 SEX F
+1 FAMC @F100@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported | m. Ayun
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 50
+0 @I212@ INDI
+1 NAME Fiza
+1 SEX F
+1 FAMC @F100@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 50
+0 @I213@ INDI
+1 NAME Arsh
+1 SEX M
+1 FAMC @F100@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 50
+0 @I214@ INDI
+1 NAME Shakeel Ahmad
+1 SEX M
+1 FAMC @F88@
+1 FAMS @F101@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 42 | Verification: Family-reported | m. Nuzhat Parveen D/O Aquiluddin
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 51
+0 @I215@ INDI
+1 NAME Fatima
+1 SEX F
+1 FAMC @F101@
+1 FAMS @F12@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 51
+0 @I216@ INDI
+1 NAME Atiya
+1 SEX F
+1 FAMC @F101@
+1 FAMS @F11@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 51
+0 @I217@ INDI
+1 NAME Iram
+1 SEX F
+1 FAMC @F101@
+1 FAMS @F102@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. M. Haris Farooqui
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 51
+0 @I218@ INDI
+1 NAME Ali Ibraheem Farooqui
+1 SEX M
+1 FAMC @F102@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 51
+0 @I219@ INDI
+1 NAME Ali Abdullah Farooqui
+1 SEX M
+1 FAMC @F102@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 51
+0 @I220@ INDI
+1 NAME Ali Ameen Farooqui
+1 SEX M
+1 FAMC @F102@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 51
+0 @I221@ INDI
+1 NAME Aiman
+1 SEX F
+1 FAMC @F101@
+1 FAMS @F103@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. Ahmed Faiz Abdul Majeed
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 51
+0 @I222@ INDI
+1 NAME Aisha Ahmed Faiz
+1 SEX F
+1 FAMC @F103@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 51
+0 @I223@ INDI
+1 NAME Abdullah Ahmed Faiz
+1 SEX M
+1 FAMC @F103@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 51
+0 @I224@ INDI
+1 NAME Yusuf Ahmed Faiz
+1 SEX M
+1 FAMC @F103@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 51
+0 @I225@ INDI
+1 NAME Safiyya Ahmed Faiz
+1 SEX F
+1 FAMC @F103@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 51
+0 @I226@ INDI
+1 NAME Sarah Ahmed Faiz
+1 SEX F
+1 FAMC @F103@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 51
+0 @I227@ INDI
+1 NAME Ameena Ahmed Faiz
+1 SEX F
+1 FAMC @F103@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 51
+0 @I228@ INDI
+1 NAME Mohammad Ahmed Faiz
+1 SEX M
+1 FAMC @F103@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 51
+0 @I229@ INDI
+1 NAME Talha
+1 SEX M
+1 FAMC @F101@
+1 FAMS @F104@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. Ayesha Haya D/O Rauful Hasan Qureshi
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 51
+0 @I230@ INDI
+1 NAME Kulsoom Fatimah
+1 SEX F
+1 FAMC @F104@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 51
+0 @I231@ INDI
+1 NAME Mohammad Qasim
+1 SEX M
+1 FAMC @F104@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 51
+0 @I232@ INDI
+1 NAME Sumaiya
+1 SEX F
+1 FAMC @F101@
+1 FAMS @F105@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. Adeel Mahmood
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 51
+0 @I233@ INDI
+1 NAME Huda Fatima Mahmood
+1 SEX F
+1 FAMC @F105@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 51
+0 @I234@ INDI
+1 NAME Raabia Fatima Mahmood
+1 SEX F
+1 FAMC @F105@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 51
+0 @I235@ INDI
+1 NAME Umar
+1 SEX M
+1 FAMC @F101@
+1 FAMS @F106@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. Urooba D/O Tamsil
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 51
+0 @I236@ INDI
+1 NAME Yahya Umar Ahmed
+1 SEX M
+1 FAMC @F106@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 51
+0 @I237@ INDI
+1 NAME Kafeel Ahmad
+1 SEX M
+1 FAMC @F88@
+1 FAMS @F107@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 42 | Verification: Family-reported | m. Safia Khatoon
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 52
+0 @I238@ INDI
+1 NAME Adnan
+1 SEX M
+1 FAMC @F107@
+1 FAMS @F108@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. Saba Naaz Siddiqui
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 52
+0 @I239@ INDI
+1 NAME Falak
+1 SEX F
+1 FAMC @F108@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 52
+0 @I240@ INDI
+1 NAME Zahraan
+1 SEX M
+1 FAMC @F108@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 52
+0 @I241@ INDI
+1 NAME Danish
+1 SEX M
+1 FAMC @F107@
+1 FAMS @F109@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. Aisha Shamim
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 52
+0 @I242@ INDI
+1 NAME Anaiba
+1 SEX F
+1 FAMC @F109@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 52
+0 @I243@ INDI
+1 NAME Ali
+1 SEX M
+1 FAMC @F109@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 52
+0 @I244@ INDI
+1 NAME Shakeela
+1 SEX F
+1 FAMC @F88@
+1 FAMS @F110@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 42 | Verification: Family-reported | m. Shafiuddin Qureshi
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 53
+0 @I245@ INDI
+1 NAME Shariq
+1 SEX M
+1 FAMC @F110@
+1 FAMS @F111@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 53
+0 @I246@ INDI
+1 NAME Faiza
+1 SEX F
+1 FAMC @F111@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 53
+0 @I247@ INDI
+1 NAME Saim
+1 SEX M
+1 FAMC @F111@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 53
+0 @I248@ INDI
+1 NAME Nasir
+1 SEX M
+1 FAMC @F110@
+1 FAMS @F112@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 53
+0 @I249@ INDI
+1 NAME Aleeza
+1 SEX F
+1 FAMC @F112@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 53
+0 @I250@ INDI
+1 NAME Areeb
+1 SEX M
+1 FAMC @F112@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 53
+0 @I251@ INDI
+1 NAME Adeel
+1 SEX M
+1 FAMC @F110@
+1 FAMS @F113@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 53
+0 @I252@ INDI
+1 NAME Fatima
+1 SEX F
+1 FAMC @F113@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 53
+0 @I253@ INDI
+1 NAME Moosa
+1 SEX M
+1 FAMC @F113@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 53
+0 @I254@ INDI
+1 NAME Bushra
+1 SEX F
+1 FAMC @F110@
+1 FAMS @F114@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 53
+0 @I255@ INDI
+1 NAME Haris
+1 SEX M
+1 FAMC @F114@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 53
+0 @I256@ INDI
+1 NAME Nabeel
+1 SEX M
+1 FAMC @F114@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 53
+0 @I257@ INDI
+1 NAME Sadaf
+1 SEX F
+1 FAMC @F110@
+1 FAMS @F115@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 53
+0 @I258@ INDI
+1 NAME Arhan
+1 SEX M
+1 FAMC @F115@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 53
+0 @I259@ INDI
+1 NAME Hajra
+1 SEX F
+1 FAMC @F115@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 53
+0 @I260@ INDI
+1 NAME Naseem Ahmad
+1 SEX M
+1 FAMC @F88@
+1 FAMS @F116@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 42 | Verification: Family-reported | m. Yasmeen Jamal Farooqui D/O Ahmed Jamil Farooqui (Umri)
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 54
+0 @I261@ INDI
+1 NAME Areeb
+1 SEX M
+1 FAMC @F116@
+1 FAMS @F117@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. Nida
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 54
+0 @I262@ INDI
+1 NAME Inaya
+1 SEX F
+1 FAMC @F117@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 54
+0 @I263@ INDI
+1 NAME Sameer
+1 SEX M
+1 FAMC @F116@
+1 FAMS @F118@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. Sumbul
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 54
+0 @I264@ INDI
+1 NAME Feha
+1 SEX F
+1 FAMC @F118@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 54
+0 @I265@ INDI
+1 NAME Saad
+1 SEX M
+1 FAMC @F116@
+1 FAMS @F119@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. Anam
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 54
+0 @I266@ INDI
+1 NAME Haniya
+1 SEX F
+1 FAMC @F119@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 54
+0 @I267@ INDI
+1 NAME Miran
+1 SEX M
+1 FAMC @F119@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 54
+0 @I268@ INDI
+1 NAME Vaseem Ahmad
+1 SEX M
+1 FAMC @F88@
+1 FAMS @F120@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 42 | Verification: Family-reported | m. Shahista
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 55
+0 @I269@ INDI
+1 NAME Khadija
+1 SEX F
+1 FAMC @F120@
+1 FAMS @F13@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 55
+0 @I270@ INDI
+1 NAME Usama
+1 SEX M
+1 FAMC @F120@
+1 FAMS @F121@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. Aisha
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 55
+0 @I271@ INDI
+1 NAME Eisa Ahmad
+1 SEX M
+1 FAMC @F121@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 55
+0 @I272@ INDI
+1 NAME Hiba
+1 SEX F
+1 FAMC @F120@
+1 FAMS @F122@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 43 | Verification: Family-reported | m. Syed Amaan Ismail
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 55
+0 @I273@ INDI
+1 NAME Haider
+1 SEX M
+1 FAMC @F122@
+1 NOTE Branch: Branch A · Syed Sarfaraz Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 24, 47, 55
+0 @I274@ INDI
+1 NAME Syed Asad Ali
+1 NAME سید اسد علی
+1 SEX M
+1 REFN 39.2 · B
+1 FAMC @F52@
+1 FAMS @F123@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 39 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 6, 7, 8, 25
+0 @I275@ INDI
+1 NAME Syed Ashiq Ali
+1 NAME سید عاشق علی
+1 SEX M
+1 REFN 40.5.B · B1
+1 FAMC @F123@
+1 FAMS @F124@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 40 | Verification: Family-reported | W1 Kulsoom · W2 Mobeen Fatima
+1 SOUR @S1@
+2 PAGE Slides 7, 8, 25, 26
+0 @I276@ INDI
+1 NAME Rafiq Ali Jafri
+1 NAME رفیق علی جعفری
+1 SEX M
+1 REFN 41.10.B1
+1 FAMC @F124@
+1 FAMS @F125@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 41 | Verification: Family-reported | 1st Wife Kulsoom · m. Sadiqa Begum
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 27
+0 @I277@ INDI
+1 NAME Raushan Akhtar
+1 NAME روشن اختر
+1 SEX F
+1 REFN 42.11(41.10.B1)
+1 BIRT
+2 DATE 10.10.1905
+1 DEAT
+2 DATE 18.12.13
+1 FAMC @F125@
+1 FAMS @F126@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 42 | Verification: Family-reported | 10.10.1905–18.12.13 · w/o Qazi Sajjad Ali
+1 SOUR @S1@
+2 PAGE Slides 27, 28
+0 @I278@ INDI
+1 NAME Shagufta Izhar (22/09/50)
+1 SEX F
+1 REFN 1
+1 BIRT
+2 DATE 22/09/50
+1 FAMC @F126@
+1 FAMS @F127@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported | w/o Izharul Haque
+1 SOUR @S1@
+2 PAGE Slides 27, 28
+0 @I279@ INDI
+1 NAME Najeeb Izhar (29/11/74)
+1 SEX M
+1 BIRT
+2 DATE 29/11/74
+1 FAMC @F127@
+1 FAMS @F128@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported | w. Hina Siddiqui
+1 SOUR @S1@
+2 PAGE Slides 27, 28
+0 @I280@ INDI
+1 NAME Shayan
+1 SEX M
+1 FAMC @F128@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 45 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 28
+0 @I281@ INDI
+1 NAME Amal
+1 SEX F
+1 FAMC @F128@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 45 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 28
+0 @I282@ INDI
+1 NAME Amani
+1 SEX F
+1 FAMC @F128@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 45 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 28
+0 @I283@ INDI
+1 NAME Samiha Izhar (3/1/79)
+1 SEX F
+1 BIRT
+2 DATE 3/1/79
+1 FAMC @F127@
+1 FAMS @F129@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported | w/o Mohd Aasif
+1 SOUR @S1@
+2 PAGE Slides 27, 28
+0 @I284@ INDI
+1 NAME Farhaan
+1 SEX M
+1 FAMC @F129@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 45 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 28
+0 @I285@ INDI
+1 NAME Zaina
+1 SEX F
+1 FAMC @F129@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 45 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 28
+0 @I286@ INDI
+1 NAME Kahkashan Perveen
+1 SEX F
+1 REFN 2
+1 BIRT
+2 DATE 30.12.2008
+1 FAMC @F126@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported | w/o Rafat Saeed · Died 30.12.2008
+1 SOUR @S1@
+2 PAGE Slides 27, 28
+0 @I287@ INDI
+1 NAME Shehla Perveen
+1 SEX F
+1 REFN 3
+1 FAMC @F126@
+1 FAMS @F130@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported | w/o Junaid
+1 SOUR @S1@
+2 PAGE Slides 27, 28
+0 @I288@ INDI
+1 NAME 3. Zain 2
+1 SEX M
+1 FAMC @F130@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 28
+0 @I289@ INDI
+1 NAME 2. Maheen (Fazila)
+1 SEX F
+1 FAMC @F130@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 28
+0 @I290@ INDI
+1 NAME 1. Zain 1
+1 SEX M
+1 FAMC @F130@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 28
+0 @I291@ INDI
+1 NAME Qauzi Arshad Ali (Shannu)
+1 SEX M
+1 REFN 4
+1 FAMC @F126@
+1 FAMS @F131@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported | w. Yasmeen
+1 SOUR @S1@
+2 PAGE Slides 27, 28
+0 @I292@ INDI
+1 NAME 1. Ayaan
+1 SEX M
+1 FAMC @F131@
+1 FAMS @F132@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported | m. Alisha
+1 SOUR @S1@
+2 PAGE Slides 27, 28
+0 @I293@ INDI
+1 NAME Anaabiya
+1 SEX F
+1 FAMC @F132@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 45 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 28
+0 @I294@ INDI
+1 NAME 2. Umair
+1 SEX M
+1 FAMC @F131@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 28
+0 @I295@ INDI
+1 NAME 3. Urooj
+1 SEX F
+1 FAMC @F131@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 28
+0 @I296@ INDI
+1 NAME Qauzi Shahid Ali (20/10/61)
+1 SEX M
+1 REFN 5
+1 BIRT
+2 DATE 20/10/61
+1 FAMC @F126@
+1 FAMS @F133@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported | w. Asmat Fatima
+1 SOUR @S1@
+2 PAGE Slides 27, 28
+0 @I297@ INDI
+1 NAME 1. Nabiha
+1 SEX F
+1 FAMC @F133@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 28
+0 @I298@ INDI
+1 NAME 2. Areeb
+1 SEX M
+1 FAMC @F133@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 28
+0 @I299@ INDI
+1 NAME 3. Madeeha
+1 SEX F
+1 FAMC @F133@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 28
+0 @I300@ INDI
+1 NAME Qauzi Ashhad Ali
+1 SEX M
+1 REFN 6
+1 FAMC @F126@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported | w. Tehseen
+1 SOUR @S1@
+2 PAGE Slides 27, 28
+0 @I301@ INDI
+1 NAME Naghma Perveen
+1 SEX F
+1 REFN 7
+1 FAMC @F126@
+1 FAMS @F134@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported | w/o Asif Khan
+1 SOUR @S1@
+2 PAGE Slides 27, 28
+0 @I302@ INDI
+1 NAME 1. Rimsha
+1 SEX F
+1 FAMC @F134@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 28
+0 @I303@ INDI
+1 NAME 2. Heeba
+1 SEX F
+1 FAMC @F134@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 28
+0 @I304@ INDI
+1 NAME Qauzi Rashid Ali (2.1.67)
+1 SEX M
+1 REFN 8
+1 BIRT
+2 DATE 2.1.67
+1 FAMC @F126@
+1 FAMS @F135@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported | W1 Aaisha · W2 Nisha Khan
+1 SOUR @S1@
+2 PAGE Slides 27, 28
+0 @I305@ INDI
+1 NAME Mahira
+1 SEX F
+1 FAMC @F135@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 28
+0 @I306@ INDI
+1 NAME Aaira
+1 SEX F
+1 FAMC @F135@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 28
+0 @I307@ INDI
+1 NAME Zeba Perveen (Died)
+1 SEX F
+1 REFN 9
+1 FAMC @F126@
+1 FAMS @F136@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported | w/o Javed
+1 SOUR @S1@
+2 PAGE Slides 27, 28
+0 @I308@ INDI
+1 NAME 1. Meeral
+1 SEX F
+1 FAMC @F136@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 28
+0 @I309@ INDI
+1 NAME 2. Daaem
+1 SEX M
+1 FAMC @F136@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 28
+0 @I310@ INDI
+1 NAME Shafqat Ali Jafri
+1 NAME شفقت علی جعفری
+1 SEX M
+1 REFN 42.12(41.10.B1)
+1 FAMC @F125@
+1 FAMS @F137@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 42 | Verification: Family-reported | m. Mehmooda Khatoon
+1 SOUR @S1@
+2 PAGE Slides 27, 29
+0 @I311@ INDI
+1 NAME Rafat Ali Jafri
+1 NAME رفعت علی جعفری
+1 SEX M
+1 REFN 43.28(42.12)(41.10.B1)
+1 FAMC @F137@
+1 FAMS @F138@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 29
+0 @I312@ INDI
+1 NAME Saarim Jafri
+1 NAME صارم جعفری
+1 SEX M
+1 REFN 44.25(43.28)(42.12)(41.10.B1)
+1 FAMC @F138@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 29
+0 @I313@ INDI
+1 NAME Baasim Jafri
+1 NAME باسم جعفری
+1 SEX M
+1 REFN 44.26(43.28)(42.12)(41.10.B1)
+1 FAMC @F138@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 29
+0 @I314@ INDI
+1 NAME Amir Jafri
+1 NAME عامر جعفری
+1 SEX M
+1 REFN 43.29(42.12)(41.10.B1)
+1 FAMC @F137@
+1 FAMS @F139@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 29
+0 @I315@ INDI
+1 NAME Dania
+1 NAME دانیا
+1 SEX F
+1 REFN 44.27(43.29)(42.12)(41.10.B1)
+1 FAMC @F139@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 29
+0 @I316@ INDI
+1 NAME Sidra
+1 NAME سدرا
+1 SEX F
+1 REFN 44.28(43.29)(42.12)(41.10.B1)
+1 FAMC @F139@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 29
+0 @I317@ INDI
+1 NAME Farah
+1 NAME فرح
+1 SEX F
+1 REFN 43.30(42.12)(41.10.B1)
+1 FAMC @F137@
+1 FAMS @F140@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported | w/o Zafar Siddiqui
+1 SOUR @S1@
+2 PAGE Slides 27, 29
+0 @I318@ INDI
+1 NAME Nabeeha
+1 SEX F
+1 FAMC @F140@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 29
+0 @I319@ INDI
+1 NAME Zoya
+1 SEX F
+1 FAMC @F140@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 29
+0 @I320@ INDI
+1 NAME Zohaib
+1 SEX M
+1 FAMC @F140@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 29
+0 @I321@ INDI
+1 NAME Qamar Jahan
+1 NAME قمر جہاں
+1 SEX F
+1 REFN 42.13(41.10.B1)
+1 FAMC @F125@
+1 FAMS @F2@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 42 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 30
+0 @I322@ INDI
+1 NAME Zareena Khatoon
+1 NAME زرینہ خاتون
+1 SEX F
+1 REFN 42.14(41.10.B1)
+1 FAMC @F125@
+1 FAMS @F141@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 42 | Verification: Family-reported | m. Shafaat Ahmad Siddiqui
+1 SOUR @S1@
+2 PAGE Slides 27, 31
+0 @I323@ INDI
+1 NAME 1. Asmat Fatima (22/2/71)
+1 SEX F
+1 BIRT
+2 DATE 22/2/71
+1 FAMC @F141@
+1 FAMS @F142@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported | w/o Quazi Shahid Ali (Imran)
+1 SOUR @S1@
+2 PAGE Slides 27, 31
+0 @I324@ INDI
+1 NAME Nabiha
+1 SEX F
+1 FAMC @F142@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 31
+0 @I325@ INDI
+1 NAME Areeb
+1 SEX M
+1 FAMC @F142@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 31
+0 @I326@ INDI
+1 NAME Madiha
+1 SEX F
+1 FAMC @F142@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 31
+0 @I327@ INDI
+1 NAME 2. Wajahat Ahmad (31/12/69)
+1 SEX M
+1 BIRT
+2 DATE 31/12/69
+1 FAMC @F141@
+1 FAMS @F143@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported | w. Sumbul
+1 SOUR @S1@
+2 PAGE Slides 27, 31
+0 @I328@ INDI
+1 NAME Fayeza
+1 SEX F
+1 FAMC @F143@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 31
+0 @I329@ INDI
+1 NAME Saaniya
+1 SEX F
+1 FAMC @F143@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 31
+0 @I330@ INDI
+1 NAME Abdullah
+1 SEX M
+1 FAMC @F143@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 31
+0 @I331@ INDI
+1 NAME 3. Iffat Fatima (26-1-74)
+1 SEX F
+1 BIRT
+2 DATE 26-1-74
+1 FAMC @F141@
+1 FAMS @F144@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported | w/o Dilshad Ahmad
+1 SOUR @S1@
+2 PAGE Slides 27, 31
+0 @I332@ INDI
+1 NAME Delisha
+1 SEX F
+1 FAMC @F144@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 31
+0 @I333@ INDI
+1 NAME Taha
+1 SEX M
+1 FAMC @F144@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 31
+0 @I334@ INDI
+1 NAME 4. Mohammad Aatif (13.12.79)
+1 SEX M
+1 BIRT
+2 DATE 13.12.79
+1 FAMC @F141@
+1 FAMS @F145@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported | w. Azli Mirza
+1 SOUR @S1@
+2 PAGE Slides 27, 31
+0 @I335@ INDI
+1 NAME Sara
+1 SEX F
+1 FAMC @F145@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 31
+0 @I336@ INDI
+1 NAME Yousuf
+1 SEX M
+1 FAMC @F145@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 31
+0 @I337@ INDI
+1 NAME Shamsul Islam Jafri
+1 NAME شمس الاسلام جعفری
+1 SEX M
+1 REFN 42.15(41.10.B1)
+1 FAMC @F125@
+1 FAMS @F14@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 42 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 32
+0 @I338@ INDI
+1 NAME Najmul Islam Jafri
+1 NAME نجم الاسلام جعفری
+1 SEX M
+1 REFN 43.31(42.15)(41.10.B1)
+1 FAMC @F14@
+1 FAMS @F146@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported | m. Romana
+1 SOUR @S1@
+2 PAGE Slides 27, 32
+0 @I339@ INDI
+1 NAME Mishail
+1 NAME مشائل
+1 SEX F
+1 REFN 44.42(43.31)(42.15)(41.10.B1)
+1 FAMC @F146@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 32
+0 @I340@ INDI
+1 NAME Sumayya
+1 NAME سمیہ
+1 SEX F
+1 REFN 44.29(43.31)(42.15)(41.10.B1)
+1 FAMC @F146@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 32
+0 @I341@ INDI
+1 NAME Fabiha
+1 NAME فبیہا
+1 SEX F
+1 REFN 43.32(42.15)(41.10.B1)
+1 FAMC @F14@
+1 FAMS @F147@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported | w/o Amir
+1 SOUR @S1@
+2 PAGE Slides 27, 32
+0 @I342@ INDI
+1 NAME Inaya
+1 SEX F
+1 FAMC @F147@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 32
+0 @I343@ INDI
+1 NAME Aahil
+1 SEX M
+1 FAMC @F147@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 32
+0 @I344@ INDI
+1 NAME Sultana Akhtar
+1 NAME سلطانہ اختر
+1 SEX F
+1 REFN 42.16(41.10.B1)
+1 FAMC @F125@
+1 FAMS @F148@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 42 | Verification: Family-reported | w/o Noorul Haque Khan
+1 SOUR @S1@
+2 PAGE Slides 27, 33
+0 @I345@ INDI
+1 NAME Shabina Khan
+1 SEX F
+1 FAMC @F148@
+1 FAMS @F149@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported | w. Rizwan Khan
+1 SOUR @S1@
+2 PAGE Slides 27, 33
+0 @I346@ INDI
+1 NAME Mariam
+1 SEX F
+1 FAMC @F149@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 33
+0 @I347@ INDI
+1 NAME Ibrahim
+1 SEX M
+1 FAMC @F149@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 33
+0 @I348@ INDI
+1 NAME Hina Khan
+1 SEX F
+1 FAMC @F148@
+1 FAMS @F150@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported | w/o Faisal Hashim
+1 SOUR @S1@
+2 PAGE Slides 27, 33
+0 @I349@ INDI
+1 NAME 1. Juveria (17th Feb)
+1 SEX F
+1 BIRT
+2 DATE 17th Feb
+1 FAMC @F150@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 33
+0 @I350@ INDI
+1 NAME 2. Mohammad (24th Feb)
+1 SEX M
+1 BIRT
+2 DATE 24th Feb
+1 FAMC @F150@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 33
+0 @I351@ INDI
+1 NAME 3. Moosa (7th Sept)
+1 SEX M
+1 BIRT
+2 DATE 7th Sept
+1 FAMC @F150@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 33
+0 @I352@ INDI
+1 NAME Faisal Khan
+1 SEX M
+1 FAMC @F148@
+1 FAMS @F151@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported | w. Naseeha Shakeel
+1 SOUR @S1@
+2 PAGE Slides 27, 33
+0 @I353@ INDI
+1 NAME 1. Rehma
+1 SEX F
+1 FAMC @F151@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 33
+0 @I354@ INDI
+1 NAME 2. Maahi
+1 SEX F
+1 FAMC @F151@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 33
+0 @I355@ INDI
+1 NAME Atique Ali Jafri
+1 NAME عاطق علی جعفری
+1 SEX M
+1 REFN 42.17(41.10.B1)
+1 FAMC @F125@
+1 FAMS @F152@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 42 | Verification: Family-reported | m. Yasmeen Jamal
+1 SOUR @S1@
+2 PAGE Slides 27, 34, 35
+0 @I356@ INDI
+1 NAME Saima
+1 NAME صائمہ
+1 SEX F
+1 REFN 43.33(42.17)(41.10.B1)
+1 FAMC @F152@
+1 FAMS @F153@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported | w/o Kaashif Siddiqui
+1 SOUR @S1@
+2 PAGE Slides 27, 34, 35
+0 @I357@ INDI
+1 NAME Iqra Siddiqui (4-Dec '07)
+1 SEX F
+1 BIRT
+2 DATE 4-Dec '07
+1 FAMC @F153@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 34, 35
+0 @I358@ INDI
+1 NAME Numra Siddiqui (4 Dec '07)
+1 SEX F
+1 BIRT
+2 DATE 4 Dec
+1 FAMC @F153@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 34, 35
+0 @I359@ INDI
+1 NAME Abaan Siddiqui (1 Jan 2013)
+1 SEX M
+1 BIRT
+2 DATE 1 Jan 2013
+1 FAMC @F153@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 34, 35
+0 @I360@ INDI
+1 NAME Mohammad Akif Jafri
+1 NAME محمد عاکف جعفری
+1 SEX M
+1 REFN 43.34(42.17)(41.10.B1)
+1 FAMC @F152@
+1 FAMS @F9@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 34, 35
+0 @I361@ INDI
+1 NAME Haaziq Jafri
+1 SEX M
+1 REFN 44.30(43.34)(42.17)(41.10.B1)
+1 FAMC @F9@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 34, 35
+0 @I362@ INDI
+1 NAME Aaira Jafri
+1 SEX F
+1 REFN 44.31(43.34)(42.17)(41.10.B1)
+1 FAMC @F9@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 34, 35
+0 @I363@ INDI
+1 NAME Izyaan Jafri
+1 SEX M
+1 REFN 44.32(43.34)(42.17)(41.10.B1)
+1 FAMC @F9@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 34, 35
+0 @I364@ INDI
+1 NAME Subia
+1 NAME ثبیہ
+1 SEX F
+1 REFN 43.35(42.17)(41.10.B1)
+1 FAMC @F152@
+1 FAMS @F154@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported | w/o Najmus Saqib
+1 SOUR @S1@
+2 PAGE Slides 27, 34, 35
+0 @I365@ INDI
+1 NAME 1. Ahad Muhammad Saqib (10.11.2014)
+1 SEX M
+1 BIRT
+2 DATE 10.11.2014
+1 FAMC @F154@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 34, 35
+0 @I366@ INDI
+1 NAME Mohd Hamdan Saqib (10 Aug 2017)
+1 SEX M
+1 BIRT
+2 DATE 10 Aug 2017
+1 FAMC @F154@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 34, 35
+0 @I367@ INDI
+1 NAME Noorul Islam Jafri
+1 NAME نور الاسلام جعفری
+1 SEX M
+1 REFN 42.18(41.10.B1)
+1 FAMC @F125@
+1 FAMS @F155@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 42 | Verification: Family-reported | m. Shehnaz Jahan
+1 SOUR @S1@
+2 PAGE Slides 27, 36
+0 @I368@ INDI
+1 NAME Mohammad Daanyal
+1 SEX M
+1 FAMC @F155@
+1 FAMS @F156@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported | m. Reshma D/O Sheikh Jalaludeen & Rizwana
+1 SOUR @S1@
+2 PAGE Slides 27, 36
+0 @I369@ INDI
+1 NAME Maira Jafri
+1 SEX F
+1 FAMC @F156@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 27, 36
+0 @I370@ INDI
+1 NAME Shaiq Ali Jafri
+1 NAME شائگ علی جعفری
+1 SEX M
+1 REFN 41.11.B1
+1 FAMC @F124@
+1 FAMS @F157@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 41 | Verification: Family-reported | 1st Wife Kulsoom
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 37
+0 @I371@ INDI
+1 NAME Husan Ara
+1 NAME حسن آرہ
+1 SEX F
+1 REFN 42.19(41.11.B1)
+1 FAMC @F157@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 42 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 37
+0 @I372@ INDI
+1 NAME Faiq Ali Jafri
+1 NAME فائق علی جعفری
+1 SEX M
+1 REFN 42.20(41.11.B1)
+1 FAMC @F157@
+1 FAMS @F158@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 42 | Verification: Family-reported | m. Fazeela Parveen
+1 SOUR @S1@
+2 PAGE Slides 37, 38
+0 @I373@ INDI
+1 NAME Norul Ain
+1 NAME نور العین
+1 SEX F
+1 REFN 43.36(42.20)(41.11.B1)
+1 FAMC @F158@
+1 FAMS @F159@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported | w/o Mohd Haris Siddiqui
+1 SOUR @S1@
+2 PAGE Slides 37, 38
+0 @I374@ INDI
+1 NAME Shiza Siddiqui
+1 SEX F
+1 FAMC @F159@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 37, 38
+0 @I375@ INDI
+1 NAME Ahmad Ghizali Jafri
+1 NAME احمد الغزالی
+1 SEX M
+1 REFN 43.37(42.20)(41.11.B1)
+1 FAMC @F158@
+1 FAMS @F160@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported | m. Ashifa Siddiqui
+1 SOUR @S1@
+2 PAGE Slides 37, 38
+0 @I376@ INDI
+1 NAME Ismail Ali Jafri
+1 SEX M
+1 REFN 44.33(43.37)(42.20)(41.11.B1)
+1 FAMC @F160@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 37, 38
+0 @I377@ INDI
+1 NAME Irha Fatima Jafri
+1 SEX F
+1 REFN 44.34(43.37)(42.20)(41.11.B1)
+1 FAMC @F160@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 37, 38
+0 @I378@ INDI
+1 NAME Khursheed Akhtar
+1 NAME خورشید اختر
+1 SEX F
+1 REFN 42.21(41.11.B1)
+1 FAMC @F157@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 42 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 37
+0 @I379@ INDI
+1 NAME Mujtaba Shaiq Jafri
+1 NAME مجتبی شائگ جعفری
+1 SEX M
+1 REFN 42.22(41.11.B1)
+1 FAMC @F157@
+1 FAMS @F10@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 42 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 37, 39
+0 @I380@ INDI
+1 NAME Maria Kulsoom
+1 NAME ماریا کلثوم
+1 SEX F
+1 REFN 43.38(42.22)(41.11.B1)
+1 FAMC @F10@
+1 FAMS @F7@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 37, 39
+0 @I381@ INDI
+1 NAME Sadia
+1 NAME سعدیہ
+1 SEX F
+1 REFN 43.39(42.22)(41.11.B1)
+1 FAMC @F10@
+1 FAMS @F161@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported | m. Faiz Mobin
+1 SOUR @S1@
+2 PAGE Slides 37, 39
+0 @I382@ INDI
+1 NAME Shayan Mobin
+1 SEX M
+1 FAMC @F161@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 37, 39
+0 @I383@ INDI
+1 NAME Fatima Mobin
+1 SEX F
+1 FAMC @F161@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 37, 39
+0 @I384@ INDI
+1 NAME Alia
+1 NAME عالیہ
+1 SEX F
+1 REFN 43.40(42.22)(41.11.B1)
+1 FAMC @F10@
+1 FAMS @F162@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported | m. Mohammad Kashif
+1 SOUR @S1@
+2 PAGE Slides 37, 39
+0 @I385@ INDI
+1 NAME Isra Fatima
+1 SEX F
+1 FAMC @F162@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 37, 39
+0 @I386@ INDI
+1 NAME Mohd Mujtaba Jafri
+1 NAME محمد مجتبی جعفری
+1 SEX M
+1 REFN 43.41(42.22)(41.11.B1)
+1 FAMC @F10@
+1 FAMS @F13@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 37, 39
+0 @I387@ INDI
+1 NAME Abaan Jafri
+1 NAME ابان جعفری
+1 SEX M
+1 REFN 44.35(43.41)(42.22)(41.11.B1)
+1 FAMC @F13@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 37, 39
+0 @I388@ INDI
+1 NAME Abu Musa
+1 NAME ابو موسیٰ
+1 SEX M
+1 REFN 44.36(43.41)(42.22)(41.11.B1)
+1 FAMC @F13@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 37, 39
+0 @I389@ INDI
+1 NAME Ahmad Mujtaba Jafri
+1 NAME احمد مجتبی جعفری
+1 SEX M
+1 REFN 43.42(42.22)(41.11.B1)
+1 FAMC @F10@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 37, 39
+0 @I390@ INDI
+1 NAME Aisha Feroz
+1 NAME عائشہ فیروز
+1 SEX F
+1 REFN 42.23(41.11.B1)
+1 FAMC @F157@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 42 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 37
+0 @I391@ INDI
+1 NAME Laiq Ali Jafri
+1 NAME لائق علی جعفری
+1 SEX M
+1 REFN 41.12.B1
+1 FAMC @F124@
+1 FAMS @F163@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 41 | Verification: Family-reported | 1st Wife Kulsoom
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 40
+0 @I392@ INDI
+1 NAME Shamail Akhtar
+1 NAME شمال اختر
+1 SEX F
+1 REFN 42.24(41.12.B1)
+1 FAMC @F163@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 42 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 40, 58
+0 @I393@ INDI
+1 NAME Talat Jamal
+1 NAME طلعت جمال
+1 SEX F
+1 REFN 42.25(41.12.B1)
+1 FAMC @F163@
+1 FAMS @F14@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 42 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 40
+0 @I394@ INDI
+1 NAME Shamim Ara Khatoon
+1 NAME شمیم خاتون
+1 SEX F
+1 REFN 41.13.B1
+1 FAMC @F124@
+1 FAMS @F164@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 41 | Verification: Family-reported | 2nd Wife Mobeen Fatima
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 56
+0 @I395@ INDI
+1 NAME Akhtar Sayed
+1 SEX M
+1 FAMC @F164@
+1 FAMS @F165@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 42 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 56
+0 @I396@ INDI
+1 NAME Faseeha
+1 SEX F
+1 FAMC @F165@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 56
+0 @I397@ INDI
+1 NAME Faraz
+1 SEX M
+1 FAMC @F165@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 56
+0 @I398@ INDI
+1 NAME Easha
+1 SEX F
+1 FAMC @F165@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 56
+0 @I399@ INDI
+1 NAME Mohd Ahmad
+1 SEX M
+1 FAMC @F165@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 56
+0 @I400@ INDI
+1 NAME Sualiha
+1 SEX F
+1 FAMC @F164@
+1 FAMS @F166@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 42 | Verification: Family-reported | m. Jaleel Ahmad Siddiqui
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 56
+0 @I401@ INDI
+1 NAME Khalid Siddiqui
+1 SEX M
+1 FAMC @F166@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 56
+0 @I402@ INDI
+1 NAME Atiya Jaleel
+1 SEX F
+1 FAMC @F166@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 56
+0 @I403@ INDI
+1 NAME Shariq
+1 SEX M
+1 FAMC @F166@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 56
+0 @I404@ INDI
+1 NAME Najma
+1 SEX F
+1 FAMC @F164@
+1 FAMS @F6@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 42 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 56
+0 @I405@ INDI
+1 NAME Nasra
+1 SEX F
+1 FAMC @F164@
+1 FAMS @F167@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 42 | Verification: Family-reported | m. Haseen Ahmad S/O Yaseen Ahmad
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 56
+0 @I406@ INDI
+1 NAME Shahina Khatoon
+1 SEX F
+1 FAMC @F167@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported | m. Shariq Siddiqui
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 56
+0 @I407@ INDI
+1 NAME Salma
+1 SEX F
+1 FAMC @F167@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 56
+0 @I408@ INDI
+1 NAME Nadia
+1 SEX F
+1 FAMC @F167@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 56
+0 @I409@ INDI
+1 NAME Syed Ahmad
+1 SEX M
+1 FAMC @F167@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 56
+0 @I410@ INDI
+1 NAME Sufiya
+1 SEX F
+1 FAMC @F167@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 56
+0 @I411@ INDI
+1 NAME Azra
+1 SEX F
+1 FAMC @F167@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 56
+0 @I412@ INDI
+1 NAME Waqas
+1 SEX M
+1 FAMC @F167@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 56
+0 @I413@ INDI
+1 NAME Qasim Ara Khatoon
+1 NAME قاسم علی خاتون
+1 SEX F
+1 REFN 41.14.B1
+1 FAMC @F124@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 41 | Verification: Family-reported | 2nd Wife Mobeen Fatima
+1 SOUR @S1@
+2 PAGE Slides 7, 8, 25, 26
+0 @I414@ INDI
+1 NAME Noor Jahan Khatoon
+1 NAME نور جہاں خاتون
+1 SEX F
+1 REFN 41.15.B1
+1 FAMC @F124@
+1 FAMS @F8@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 41 | Verification: Family-reported | 2nd Wife Mobeen Fatima
+1 SOUR @S1@
+2 PAGE Slides 7, 8, 25, 26
+0 @I415@ INDI
+1 NAME Shafiq Ali Jafri
+1 NAME شفیق علی جعفری
+1 SEX M
+1 REFN 41.16.B1
+1 FAMC @F124@
+1 FAMS @F168@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 41 | Verification: Family-reported | 2nd Wife Mobeen Fatima · m. Naseem Begum
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 41, 42
+0 @I416@ INDI
+1 NAME Mohammad Azim Jafri
+1 NAME محمد عظیم جعفری
+1 SEX M
+1 REFN 42.26(41.16.B1)
+1 FAMC @F168@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 42 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 41, 42
+0 @I417@ INDI
+1 NAME Muzaffar Ali Jafri
+1 NAME مظفر علی جعفری
+1 SEX M
+1 REFN 42.27(41.16.B1)
+1 FAMC @F168@
+1 FAMS @F169@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 42 | Verification: Family-reported | m. Farheen Aziz
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 41, 42
+0 @I418@ INDI
+1 NAME Aleeza
+1 NAME علیزہ
+1 SEX F
+1 REFN 43.43(42.27)(41.16.B1)
+1 FAMC @F169@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 41, 42
+0 @I419@ INDI
+1 NAME Umnaiza
+1 NAME عنائزہ
+1 SEX F
+1 REFN 43.44(42.27)(41.16.B1)
+1 FAMC @F169@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 41, 42
+0 @I420@ INDI
+1 NAME Irtiza Ali Jafri
+1 NAME ارتضی علی جعفری
+1 SEX M
+1 REFN 42.28(41.16.B1)
+1 FAMC @F168@
+1 FAMS @F170@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 42 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 41, 42
+0 @I421@ INDI
+1 NAME Mariyam
+1 SEX F
+1 REFN 43.56(42.28)(41.16.B1)
+1 FAMC @F170@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 41, 42
+0 @I422@ INDI
+1 NAME Najmussahar
+1 NAME نجم السحر
+1 SEX F
+1 REFN 42.29(41.16.B1)
+1 FAMC @F168@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 42 | Verification: Family-reported | m. Pervez
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 41, 42
+0 @I423@ INDI
+1 NAME Badrussahar
+1 NAME بدر السحر
+1 SEX F
+1 REFN 42.30(41.16.B1)
+1 FAMC @F168@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 42 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 41, 42
+0 @I424@ INDI
+1 NAME Anwar Jahan
+1 NAME انور جہاں
+1 SEX F
+1 REFN 41.17.B1
+1 FAMC @F124@
+1 FAMS @F171@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 41 | Verification: Family-reported | 2nd Wife Mobeen Fatima · m. Syed Ali Mohsin
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 57
+0 @I425@ INDI
+1 NAME Syed Moin-uz-Zafar
+1 SEX M
+1 FAMC @F171@
+1 FAMS @F172@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 42 | Verification: Family-reported | m. Shehwar
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 57
+0 @I426@ INDI
+1 NAME Hamza
+1 SEX M
+1 FAMC @F172@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 57
+0 @I427@ INDI
+1 NAME Hammad
+1 SEX M
+1 FAMC @F172@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 57
+0 @I428@ INDI
+1 NAME Iffat Zafar
+1 SEX F
+1 FAMC @F171@
+1 FAMS @F173@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 42 | Verification: Family-reported | m. Syed Mohd Arif
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 57
+0 @I429@ INDI
+1 NAME Areeba Arif
+1 SEX F
+1 FAMC @F173@
+1 FAMS @F174@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported | m. Al Hussain Ahmad
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 57
+0 @I430@ INDI
+1 NAME Aliyana
+1 SEX F
+1 FAMC @F174@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 44 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 57
+0 @I431@ INDI
+1 NAME Syed Mohd Zaki
+1 SEX M
+1 FAMC @F171@
+1 FAMS @F175@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 42 | Verification: Family-reported | m. Nayyar
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 57
+0 @I432@ INDI
+1 NAME Hiba
+1 SEX F
+1 FAMC @F175@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 57
+0 @I433@ INDI
+1 NAME Shahzeb
+1 SEX M
+1 FAMC @F175@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 57
+0 @I434@ INDI
+1 NAME Syed Ali Raza
+1 SEX M
+1 FAMC @F171@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 42 | Verification: Family-reported | m. Shaheen
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 57
+0 @I435@ INDI
+1 NAME Syed Mohd Wasi
+1 SEX M
+1 FAMC @F171@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 42 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 57
+0 @I436@ INDI
+1 NAME Iqbal Fatima
+1 NAME اقبال فاطمہ
+1 SEX F
+1 REFN 41.18.B1
+1 FAMC @F124@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 41 | Verification: Family-reported | 2nd Wife Mobeen Fatima
+1 SOUR @S1@
+2 PAGE Slides 7, 8, 25, 26
+0 @I437@ INDI
+1 NAME Mohammad Ali Jafri
+1 NAME محمد علی جعفری
+1 SEX M
+1 REFN 41.19.B1
+1 FAMC @F124@
+1 FAMS @F176@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 41 | Verification: Family-reported | m. Qaiser Jahan D/O Hakeem Zubair Ahmad
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 43, 44
+0 @I438@ INDI
+1 NAME Lubna
+1 NAME لبنی
+1 SEX F
+1 REFN 42.31(41.19.B1)
+1 FAMC @F176@
+1 FAMS @F177@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 42 | Verification: Family-reported | m. Akhlaq
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 43, 44
+0 @I439@ INDI
+1 NAME Hamnah Zahra
+1 SEX F
+1 FAMC @F177@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 43, 44
+0 @I440@ INDI
+1 NAME Ahmar Jafri
+1 NAME احمر جعفری
+1 SEX M
+1 REFN 42.32(41.19.B1)
+1 FAMC @F176@
+1 FAMS @F178@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 42 | Verification: Family-reported | m. Aisha D/O Syed Ayaz Ahmad
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 43, 44
+0 @I441@ INDI
+1 NAME Mohammad Arhan Jafri
+1 SEX M
+1 REFN 43.45(42.32)(41.19.B1)
+1 FAMC @F178@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 43, 44
+0 @I442@ INDI
+1 NAME Taufiq Ali Jafri
+1 NAME توفیق علی جعفری
+1 SEX M
+1 REFN 41.20.B1
+1 FAMC @F124@
+1 FAMS @F179@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 41 | Verification: Family-reported | m. Dildar Akhtar
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 45, 46
+0 @I443@ INDI
+1 NAME Shuaiba
+1 NAME شعیب
+1 SEX F
+1 REFN 42.33(41.20.B1)
+1 FAMC @F179@
+1 FAMS @F180@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 42 | Verification: Family-reported | m. Mughees Jilani
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 45, 46
+0 @I444@ INDI
+1 NAME Auqsa Jilani
+1 SEX F
+1 FAMC @F180@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 45, 46
+0 @I445@ INDI
+1 NAME Haris Jilani
+1 SEX M
+1 FAMC @F180@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 45, 46
+0 @I446@ INDI
+1 NAME Shehla
+1 NAME شہلا
+1 SEX F
+1 REFN 42.34(41.20.B1)
+1 FAMC @F179@
+1 FAMS @F181@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 42 | Verification: Family-reported | m. Mazhar Masood Rizvi
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 45, 46
+0 @I447@ INDI
+1 NAME Hassan Masood
+1 SEX M
+1 FAMC @F181@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 45, 46
+0 @I448@ INDI
+1 NAME Bilal Masood
+1 SEX M
+1 FAMC @F181@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 45, 46
+0 @I449@ INDI
+1 NAME Arshad Ali Jafri
+1 NAME ارشد علی جعفری
+1 SEX M
+1 REFN 42.35(41.20.B1)
+1 FAMC @F179@
+1 FAMS @F182@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 42 | Verification: Family-reported | m. Hafsa Khalid
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 45, 46
+0 @I450@ INDI
+1 NAME Hussain Ali Jafri
+1 NAME حسین علی جعفری
+1 SEX M
+1 REFN 43.46(42.35)(41.20.B1)
+1 FAMC @F182@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 45, 46
+0 @I451@ INDI
+1 NAME Hasan Ali Jafri
+1 NAME حسن علی جعفری
+1 SEX M
+1 REFN 43.47(42.35)(41.20.B1)
+1 FAMC @F182@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 45, 46
+0 @I452@ INDI
+1 NAME Faisal Ali Jafri
+1 NAME فیصل علی جعفری
+1 SEX M
+1 REFN 42.36(41.20.B1)
+1 FAMC @F179@
+1 FAMS @F183@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 42 | Verification: Family-reported | m. Ghazala Khalid
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 45, 46
+0 @I453@ INDI
+1 NAME Zara Batool
+1 SEX F
+1 REFN 43.48(42.36)(41.20.B1)
+1 FAMC @F183@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 45, 46
+0 @I454@ INDI
+1 NAME Mohammad Anas Jafri
+1 NAME محمد انس جعفری
+1 SEX M
+1 REFN 42.37(41.20.B1)
+1 FAMC @F179@
+1 FAMS @F184@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 42 | Verification: Family-reported | m. Iqura Rais
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 45, 46
+0 @I455@ INDI
+1 NAME Fatima
+1 NAME فاطمہ
+1 SEX F
+1 REFN 43.49(42.37)(41.20.B1)
+1 FAMC @F184@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 45, 46
+0 @I456@ INDI
+1 NAME Asad Ali Jafri
+1 NAME اسد علی جعفری
+1 SEX M
+1 REFN 43.50(42.37)(41.20.B1)
+1 FAMC @F184@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 43 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 25, 26, 45, 46
+0 @I457@ INDI
+1 NAME Hajra Khatoon
+1 NAME حافظہ خاتون
+1 SEX F
+1 REFN 40.6.B · B2
+1 FAMC @F123@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 40 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 6, 7, 8, 25
+0 @I458@ INDI
+1 NAME Zahida Khatoon
+1 NAME زاہدہ خاتون
+1 SEX F
+1 REFN 40.7.B · B3
+1 FAMC @F123@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 40 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 6, 7, 8, 25
+0 @I459@ INDI
+1 NAME Syed Mazhar Ali
+1 NAME سید مظہر علی
+1 SEX M
+1 REFN 40.8.B · B4
+1 FAMC @F123@
+1 FAMS @F185@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 40 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 6, 7, 8, 25
+0 @I460@ INDI
+1 NAME Syed Raunaq Ali
+1 NAME سید رونق علی
+1 SEX M
+1 REFN 41.21.B4
+1 FAMC @F185@
+1 FAMS @F186@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 41 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 6, 7, 8, 25
+0 @I461@ INDI
+1 NAME Shamima Khatoon
+1 NAME شمیمہ خاتون
+1 SEX F
+1 REFN 42.9(41.21.B4)
+1 FAMC @F186@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 42 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 6, 7, 8, 25
+0 @I462@ INDI
+1 NAME Ubaida Khatoon
+1 NAME عبیدہ خاتون
+1 SEX F
+1 REFN 42.10(41.21.B4)
+1 FAMC @F186@
+1 NOTE Branch: Branch B · Syed Asad Ali | Gen 42 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 6, 7, 8, 25
+0 @I463@ INDI
+1 NAME Aleemun-nisa
+1 NAME علم النساء
+1 SEX F
+1 REFN 39.3 · C
+1 FAMC @F52@
+1 NOTE Branch: Branch C · Aleemun-nisa | Gen 39 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 6, 7, 8
+0 @I464@ INDI
+1 NAME Syed Ameer Ali
+1 NAME سید امیر علی
+1 SEX M
+1 REFN 37.2(36.1)
+1 FAMC @F50@
+1 NOTE Branch: Trunk (Gen 31–38) | Gen 37 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 6, 7
+0 @I465@ INDI
+1 NAME Syed Peer Ali
+1 NAME سید پیر علی
+1 SEX M
+1 REFN 36.2
+1 FAMC @F49@
+1 NOTE Branch: Trunk (Gen 31–38) | Gen 36 | Verification: Family-reported
+1 SOUR @S1@
+2 PAGE Slides 6, 7
+0 @I466@ INDI
+1 NAME Qazi Syed Sadruddin
+1 NAME قاضی سید صدر الدین
+1 SEX M
+1 REFN 33.2
+1 FAMC @F46@
+1 NOTE Branch: Trunk (Gen 31–38) | Gen 33 | Verification: Family-reported | Qazi of Azampur
+1 SOUR @S1@
+2 PAGE Slides 6
+0 @F1@ FAM
+1 HUSB @I41@
+1 WIFE @I171@
+1 CHIL @I42@
+0 @F2@ FAM
+1 HUSB @I59@
+1 WIFE @I321@
+1 CHIL @I60@
+1 CHIL @I66@
+1 CHIL @I70@
+1 CHIL @I74@
+1 CHIL @I79@
+0 @F3@ FAM
+1 HUSB @I66@
+1 WIFE @I88@
+1 CHIL @I67@
+1 CHIL @I68@
+1 CHIL @I69@
+0 @F4@ FAM
+1 HUSB @I70@
+1 WIFE @I103@
+1 CHIL @I71@
+1 CHIL @I72@
+1 CHIL @I73@
+0 @F5@ FAM
+1 HUSB @I74@
+1 WIFE @I139@
+1 CHIL @I75@
+1 CHIL @I76@
+1 CHIL @I77@
+1 CHIL @I78@
+0 @F6@ FAM
+1 HUSB @I83@
+1 WIFE @I404@
+1 CHIL @I84@
+1 CHIL @I88@
+1 CHIL @I89@
+1 CHIL @I94@
+1 CHIL @I95@
+0 @F7@ FAM
+1 HUSB @I154@
+1 WIFE @I380@
+1 CHIL @I155@
+1 CHIL @I156@
+0 @F8@ FAM
+1 HUSB @I163@
+1 WIFE @I414@
+1 CHIL @I164@
+0 @F9@ FAM
+1 HUSB @I360@
+1 WIFE @I170@
+1 CHIL @I361@
+1 CHIL @I362@
+1 CHIL @I363@
+0 @F10@ FAM
+1 HUSB @I379@
+1 WIFE @I180@
+1 CHIL @I380@
+1 CHIL @I381@
+1 CHIL @I384@
+1 CHIL @I386@
+1 CHIL @I389@
+0 @F11@ FAM
+1 HUSB @I192@
+1 WIFE @I216@
+1 CHIL @I193@
+1 CHIL @I194@
+1 CHIL @I195@
+0 @F12@ FAM
+1 HUSB @I196@
+1 WIFE @I215@
+1 CHIL @I197@
+1 CHIL @I198@
+0 @F13@ FAM
+1 HUSB @I386@
+1 WIFE @I269@
+1 CHIL @I387@
+1 CHIL @I388@
+0 @F14@ FAM
+1 HUSB @I337@
+1 WIFE @I393@
+1 CHIL @I338@
+1 CHIL @I341@
+0 @F15@ FAM
+1 HUSB @I1@
+1 CHIL @I2@
+0 @F16@ FAM
+1 HUSB @I2@
+1 CHIL @I3@
+0 @F17@ FAM
+1 HUSB @I3@
+1 CHIL @I4@
+0 @F18@ FAM
+1 HUSB @I4@
+1 CHIL @I5@
+0 @F19@ FAM
+1 HUSB @I5@
+1 CHIL @I6@
+0 @F20@ FAM
+1 HUSB @I6@
+1 CHIL @I7@
+0 @F21@ FAM
+1 HUSB @I7@
+1 CHIL @I8@
+0 @F22@ FAM
+1 HUSB @I8@
+1 CHIL @I9@
+0 @F23@ FAM
+1 HUSB @I9@
+1 CHIL @I10@
+0 @F24@ FAM
+1 HUSB @I10@
+1 CHIL @I11@
+0 @F25@ FAM
+1 HUSB @I11@
+1 CHIL @I12@
+0 @F26@ FAM
+1 HUSB @I12@
+1 CHIL @I13@
+0 @F27@ FAM
+1 HUSB @I13@
+1 CHIL @I14@
+0 @F28@ FAM
+1 HUSB @I14@
+1 CHIL @I15@
+0 @F29@ FAM
+1 HUSB @I15@
+1 CHIL @I16@
+0 @F30@ FAM
+1 HUSB @I16@
+1 CHIL @I17@
+0 @F31@ FAM
+1 HUSB @I17@
+1 CHIL @I18@
+0 @F32@ FAM
+1 HUSB @I18@
+1 CHIL @I19@
+0 @F33@ FAM
+1 HUSB @I19@
+1 CHIL @I20@
+0 @F34@ FAM
+1 HUSB @I20@
+1 CHIL @I21@
+0 @F35@ FAM
+1 HUSB @I21@
+1 CHIL @I22@
+0 @F36@ FAM
+1 HUSB @I22@
+1 CHIL @I23@
+0 @F37@ FAM
+1 HUSB @I23@
+1 CHIL @I24@
+0 @F38@ FAM
+1 HUSB @I24@
+1 CHIL @I25@
+0 @F39@ FAM
+1 HUSB @I25@
+1 CHIL @I26@
+0 @F40@ FAM
+1 HUSB @I26@
+1 CHIL @I27@
+0 @F41@ FAM
+1 HUSB @I27@
+1 CHIL @I28@
+0 @F42@ FAM
+1 HUSB @I28@
+1 CHIL @I29@
+0 @F43@ FAM
+1 HUSB @I29@
+1 CHIL @I30@
+0 @F44@ FAM
+1 HUSB @I30@
+1 CHIL @I31@
+0 @F45@ FAM
+1 HUSB @I31@
+1 CHIL @I32@
+0 @F46@ FAM
+1 HUSB @I32@
+1 CHIL @I33@
+1 CHIL @I466@
+0 @F47@ FAM
+1 HUSB @I33@
+1 CHIL @I34@
+0 @F48@ FAM
+1 HUSB @I34@
+1 CHIL @I35@
+0 @F49@ FAM
+1 HUSB @I35@
+1 CHIL @I36@
+1 CHIL @I465@
+0 @F50@ FAM
+1 HUSB @I36@
+1 CHIL @I37@
+1 CHIL @I464@
+0 @F51@ FAM
+1 HUSB @I37@
+1 CHIL @I38@
+0 @F52@ FAM
+1 HUSB @I38@
+1 CHIL @I39@
+1 CHIL @I274@
+1 CHIL @I463@
+0 @F53@ FAM
+1 HUSB @I39@
+1 CHIL @I40@
+1 CHIL @I55@
+1 CHIL @I56@
+1 CHIL @I57@
+0 @F54@ FAM
+1 HUSB @I40@
+1 CHIL @I41@
+1 CHIL @I52@
+1 CHIL @I53@
+1 CHIL @I54@
+0 @F55@ FAM
+1 HUSB @I42@
+1 CHIL @I43@
+1 CHIL @I44@
+1 CHIL @I45@
+0 @F56@ FAM
+1 HUSB @I45@
+1 CHIL @I46@
+1 CHIL @I49@
+1 CHIL @I50@
+1 CHIL @I51@
+0 @F57@ FAM
+1 HUSB @I46@
+1 CHIL @I47@
+1 CHIL @I48@
+0 @F58@ FAM
+1 HUSB @I57@
+1 CHIL @I58@
+1 CHIL @I148@
+1 CHIL @I163@
+1 CHIL @I171@
+1 CHIL @I172@
+0 @F59@ FAM
+1 HUSB @I58@
+1 CHIL @I59@
+1 CHIL @I83@
+1 CHIL @I99@
+1 CHIL @I127@
+1 CHIL @I133@
+0 @F60@ FAM
+1 HUSB @I60@
+1 CHIL @I61@
+1 CHIL @I62@
+1 CHIL @I63@
+1 CHIL @I64@
+0 @F61@ FAM
+1 WIFE @I64@
+1 CHIL @I65@
+0 @F62@ FAM
+1 HUSB @I79@
+1 CHIL @I80@
+1 CHIL @I81@
+1 CHIL @I82@
+0 @F63@ FAM
+1 WIFE @I84@
+1 CHIL @I85@
+1 CHIL @I86@
+1 CHIL @I87@
+0 @F64@ FAM
+1 WIFE @I89@
+1 CHIL @I90@
+1 CHIL @I91@
+1 CHIL @I92@
+1 CHIL @I93@
+0 @F65@ FAM
+1 HUSB @I95@
+1 CHIL @I96@
+1 CHIL @I97@
+1 CHIL @I98@
+0 @F66@ FAM
+1 HUSB @I99@
+1 CHIL @I100@
+1 CHIL @I103@
+1 CHIL @I104@
+1 CHIL @I109@
+1 CHIL @I112@
+1 CHIL @I116@
+1 CHIL @I117@
+1 CHIL @I122@
+0 @F67@ FAM
+1 HUSB @I100@
+1 CHIL @I101@
+1 CHIL @I102@
+0 @F68@ FAM
+1 WIFE @I104@
+1 CHIL @I105@
+1 CHIL @I106@
+1 CHIL @I107@
+1 CHIL @I108@
+0 @F69@ FAM
+1 WIFE @I109@
+1 CHIL @I110@
+1 CHIL @I111@
+0 @F70@ FAM
+1 WIFE @I112@
+1 CHIL @I113@
+1 CHIL @I114@
+1 CHIL @I115@
+0 @F71@ FAM
+1 WIFE @I117@
+1 CHIL @I118@
+1 CHIL @I120@
+0 @F72@ FAM
+1 WIFE @I118@
+1 CHIL @I119@
+0 @F73@ FAM
+1 HUSB @I120@
+1 CHIL @I121@
+0 @F74@ FAM
+1 WIFE @I122@
+1 CHIL @I123@
+1 CHIL @I124@
+1 CHIL @I125@
+1 CHIL @I126@
+0 @F75@ FAM
+1 HUSB @I127@
+1 CHIL @I128@
+1 CHIL @I129@
+1 CHIL @I130@
+1 CHIL @I131@
+1 CHIL @I132@
+0 @F76@ FAM
+1 WIFE @I133@
+1 CHIL @I134@
+1 CHIL @I135@
+1 CHIL @I139@
+1 CHIL @I140@
+1 CHIL @I144@
+0 @F77@ FAM
+1 WIFE @I135@
+1 CHIL @I136@
+1 CHIL @I137@
+1 CHIL @I138@
+0 @F78@ FAM
+1 HUSB @I140@
+1 CHIL @I141@
+1 CHIL @I142@
+1 CHIL @I143@
+0 @F79@ FAM
+1 WIFE @I144@
+1 CHIL @I145@
+1 CHIL @I146@
+1 CHIL @I147@
+0 @F80@ FAM
+1 HUSB @I148@
+1 CHIL @I149@
+1 CHIL @I157@
+0 @F81@ FAM
+1 HUSB @I149@
+1 CHIL @I150@
+1 CHIL @I151@
+1 CHIL @I154@
+0 @F82@ FAM
+1 HUSB @I151@
+1 CHIL @I152@
+1 CHIL @I153@
+0 @F83@ FAM
+1 HUSB @I157@
+1 CHIL @I158@
+1 CHIL @I159@
+0 @F84@ FAM
+1 WIFE @I159@
+1 CHIL @I160@
+1 CHIL @I161@
+1 CHIL @I162@
+0 @F85@ FAM
+1 HUSB @I164@
+1 CHIL @I165@
+1 CHIL @I168@
+1 CHIL @I170@
+0 @F86@ FAM
+1 WIFE @I165@
+1 CHIL @I166@
+1 CHIL @I167@
+0 @F87@ FAM
+1 HUSB @I168@
+1 CHIL @I169@
+0 @F88@ FAM
+1 WIFE @I172@
+1 CHIL @I173@
+1 CHIL @I191@
+1 CHIL @I206@
+1 CHIL @I214@
+1 CHIL @I237@
+1 CHIL @I244@
+1 CHIL @I260@
+1 CHIL @I268@
+0 @F89@ FAM
+1 WIFE @I173@
+1 CHIL @I174@
+1 CHIL @I180@
+1 CHIL @I181@
+1 CHIL @I187@
+0 @F90@ FAM
+1 WIFE @I174@
+1 CHIL @I175@
+1 CHIL @I176@
+1 CHIL @I177@
+1 CHIL @I178@
+1 CHIL @I179@
+0 @F91@ FAM
+1 WIFE @I181@
+1 CHIL @I182@
+1 CHIL @I183@
+1 CHIL @I185@
+0 @F92@ FAM
+1 HUSB @I183@
+1 CHIL @I184@
+0 @F93@ FAM
+1 HUSB @I185@
+1 CHIL @I186@
+0 @F94@ FAM
+1 HUSB @I187@
+1 CHIL @I188@
+1 CHIL @I189@
+1 CHIL @I190@
+0 @F95@ FAM
+1 WIFE @I191@
+1 CHIL @I192@
+1 CHIL @I196@
+1 CHIL @I199@
+1 CHIL @I202@
+0 @F96@ FAM
+1 HUSB @I199@
+1 CHIL @I200@
+1 CHIL @I201@
+0 @F97@ FAM
+1 WIFE @I202@
+1 CHIL @I203@
+1 CHIL @I204@
+1 CHIL @I205@
+0 @F98@ FAM
+1 HUSB @I206@
+1 CHIL @I207@
+1 CHIL @I210@
+0 @F99@ FAM
+1 WIFE @I207@
+1 CHIL @I208@
+1 CHIL @I209@
+0 @F100@ FAM
+1 WIFE @I210@
+1 CHIL @I211@
+1 CHIL @I212@
+1 CHIL @I213@
+0 @F101@ FAM
+1 HUSB @I214@
+1 CHIL @I215@
+1 CHIL @I216@
+1 CHIL @I217@
+1 CHIL @I221@
+1 CHIL @I229@
+1 CHIL @I232@
+1 CHIL @I235@
+0 @F102@ FAM
+1 WIFE @I217@
+1 CHIL @I218@
+1 CHIL @I219@
+1 CHIL @I220@
+0 @F103@ FAM
+1 WIFE @I221@
+1 CHIL @I222@
+1 CHIL @I223@
+1 CHIL @I224@
+1 CHIL @I225@
+1 CHIL @I226@
+1 CHIL @I227@
+1 CHIL @I228@
+0 @F104@ FAM
+1 HUSB @I229@
+1 CHIL @I230@
+1 CHIL @I231@
+0 @F105@ FAM
+1 WIFE @I232@
+1 CHIL @I233@
+1 CHIL @I234@
+0 @F106@ FAM
+1 HUSB @I235@
+1 CHIL @I236@
+0 @F107@ FAM
+1 HUSB @I237@
+1 CHIL @I238@
+1 CHIL @I241@
+0 @F108@ FAM
+1 HUSB @I238@
+1 CHIL @I239@
+1 CHIL @I240@
+0 @F109@ FAM
+1 HUSB @I241@
+1 CHIL @I242@
+1 CHIL @I243@
+0 @F110@ FAM
+1 WIFE @I244@
+1 CHIL @I245@
+1 CHIL @I248@
+1 CHIL @I251@
+1 CHIL @I254@
+1 CHIL @I257@
+0 @F111@ FAM
+1 HUSB @I245@
+1 CHIL @I246@
+1 CHIL @I247@
+0 @F112@ FAM
+1 HUSB @I248@
+1 CHIL @I249@
+1 CHIL @I250@
+0 @F113@ FAM
+1 HUSB @I251@
+1 CHIL @I252@
+1 CHIL @I253@
+0 @F114@ FAM
+1 WIFE @I254@
+1 CHIL @I255@
+1 CHIL @I256@
+0 @F115@ FAM
+1 WIFE @I257@
+1 CHIL @I258@
+1 CHIL @I259@
+0 @F116@ FAM
+1 HUSB @I260@
+1 CHIL @I261@
+1 CHIL @I263@
+1 CHIL @I265@
+0 @F117@ FAM
+1 HUSB @I261@
+1 CHIL @I262@
+0 @F118@ FAM
+1 HUSB @I263@
+1 CHIL @I264@
+0 @F119@ FAM
+1 HUSB @I265@
+1 CHIL @I266@
+1 CHIL @I267@
+0 @F120@ FAM
+1 HUSB @I268@
+1 CHIL @I269@
+1 CHIL @I270@
+1 CHIL @I272@
+0 @F121@ FAM
+1 HUSB @I270@
+1 CHIL @I271@
+0 @F122@ FAM
+1 WIFE @I272@
+1 CHIL @I273@
+0 @F123@ FAM
+1 HUSB @I274@
+1 CHIL @I275@
+1 CHIL @I457@
+1 CHIL @I458@
+1 CHIL @I459@
+0 @F124@ FAM
+1 HUSB @I275@
+1 CHIL @I276@
+1 CHIL @I370@
+1 CHIL @I391@
+1 CHIL @I394@
+1 CHIL @I413@
+1 CHIL @I414@
+1 CHIL @I415@
+1 CHIL @I424@
+1 CHIL @I436@
+1 CHIL @I437@
+1 CHIL @I442@
+0 @F125@ FAM
+1 HUSB @I276@
+1 CHIL @I277@
+1 CHIL @I310@
+1 CHIL @I321@
+1 CHIL @I322@
+1 CHIL @I337@
+1 CHIL @I344@
+1 CHIL @I355@
+1 CHIL @I367@
+0 @F126@ FAM
+1 WIFE @I277@
+1 CHIL @I278@
+1 CHIL @I286@
+1 CHIL @I287@
+1 CHIL @I291@
+1 CHIL @I296@
+1 CHIL @I300@
+1 CHIL @I301@
+1 CHIL @I304@
+1 CHIL @I307@
+0 @F127@ FAM
+1 WIFE @I278@
+1 CHIL @I279@
+1 CHIL @I283@
+0 @F128@ FAM
+1 HUSB @I279@
+1 CHIL @I280@
+1 CHIL @I281@
+1 CHIL @I282@
+0 @F129@ FAM
+1 WIFE @I283@
+1 CHIL @I284@
+1 CHIL @I285@
+0 @F130@ FAM
+1 WIFE @I287@
+1 CHIL @I288@
+1 CHIL @I289@
+1 CHIL @I290@
+0 @F131@ FAM
+1 HUSB @I291@
+1 CHIL @I292@
+1 CHIL @I294@
+1 CHIL @I295@
+0 @F132@ FAM
+1 HUSB @I292@
+1 CHIL @I293@
+0 @F133@ FAM
+1 HUSB @I296@
+1 CHIL @I297@
+1 CHIL @I298@
+1 CHIL @I299@
+0 @F134@ FAM
+1 WIFE @I301@
+1 CHIL @I302@
+1 CHIL @I303@
+0 @F135@ FAM
+1 HUSB @I304@
+1 CHIL @I305@
+1 CHIL @I306@
+0 @F136@ FAM
+1 WIFE @I307@
+1 CHIL @I308@
+1 CHIL @I309@
+0 @F137@ FAM
+1 HUSB @I310@
+1 CHIL @I311@
+1 CHIL @I314@
+1 CHIL @I317@
+0 @F138@ FAM
+1 HUSB @I311@
+1 CHIL @I312@
+1 CHIL @I313@
+0 @F139@ FAM
+1 HUSB @I314@
+1 CHIL @I315@
+1 CHIL @I316@
+0 @F140@ FAM
+1 WIFE @I317@
+1 CHIL @I318@
+1 CHIL @I319@
+1 CHIL @I320@
+0 @F141@ FAM
+1 WIFE @I322@
+1 CHIL @I323@
+1 CHIL @I327@
+1 CHIL @I331@
+1 CHIL @I334@
+0 @F142@ FAM
+1 WIFE @I323@
+1 CHIL @I324@
+1 CHIL @I325@
+1 CHIL @I326@
+0 @F143@ FAM
+1 HUSB @I327@
+1 CHIL @I328@
+1 CHIL @I329@
+1 CHIL @I330@
+0 @F144@ FAM
+1 WIFE @I331@
+1 CHIL @I332@
+1 CHIL @I333@
+0 @F145@ FAM
+1 HUSB @I334@
+1 CHIL @I335@
+1 CHIL @I336@
+0 @F146@ FAM
+1 HUSB @I338@
+1 CHIL @I339@
+1 CHIL @I340@
+0 @F147@ FAM
+1 WIFE @I341@
+1 CHIL @I342@
+1 CHIL @I343@
+0 @F148@ FAM
+1 WIFE @I344@
+1 CHIL @I345@
+1 CHIL @I348@
+1 CHIL @I352@
+0 @F149@ FAM
+1 WIFE @I345@
+1 CHIL @I346@
+1 CHIL @I347@
+0 @F150@ FAM
+1 WIFE @I348@
+1 CHIL @I349@
+1 CHIL @I350@
+1 CHIL @I351@
+0 @F151@ FAM
+1 HUSB @I352@
+1 CHIL @I353@
+1 CHIL @I354@
+0 @F152@ FAM
+1 HUSB @I355@
+1 CHIL @I356@
+1 CHIL @I360@
+1 CHIL @I364@
+0 @F153@ FAM
+1 WIFE @I356@
+1 CHIL @I357@
+1 CHIL @I358@
+1 CHIL @I359@
+0 @F154@ FAM
+1 WIFE @I364@
+1 CHIL @I365@
+1 CHIL @I366@
+0 @F155@ FAM
+1 HUSB @I367@
+1 CHIL @I368@
+0 @F156@ FAM
+1 HUSB @I368@
+1 CHIL @I369@
+0 @F157@ FAM
+1 HUSB @I370@
+1 CHIL @I371@
+1 CHIL @I372@
+1 CHIL @I378@
+1 CHIL @I379@
+1 CHIL @I390@
+0 @F158@ FAM
+1 HUSB @I372@
+1 CHIL @I373@
+1 CHIL @I375@
+0 @F159@ FAM
+1 WIFE @I373@
+1 CHIL @I374@
+0 @F160@ FAM
+1 HUSB @I375@
+1 CHIL @I376@
+1 CHIL @I377@
+0 @F161@ FAM
+1 WIFE @I381@
+1 CHIL @I382@
+1 CHIL @I383@
+0 @F162@ FAM
+1 WIFE @I384@
+1 CHIL @I385@
+0 @F163@ FAM
+1 HUSB @I391@
+1 CHIL @I392@
+1 CHIL @I393@
+0 @F164@ FAM
+1 WIFE @I394@
+1 CHIL @I395@
+1 CHIL @I400@
+1 CHIL @I404@
+1 CHIL @I405@
+0 @F165@ FAM
+1 HUSB @I395@
+1 CHIL @I396@
+1 CHIL @I397@
+1 CHIL @I398@
+1 CHIL @I399@
+0 @F166@ FAM
+1 WIFE @I400@
+1 CHIL @I401@
+1 CHIL @I402@
+1 CHIL @I403@
+0 @F167@ FAM
+1 WIFE @I405@
+1 CHIL @I406@
+1 CHIL @I407@
+1 CHIL @I408@
+1 CHIL @I409@
+1 CHIL @I410@
+1 CHIL @I411@
+1 CHIL @I412@
+0 @F168@ FAM
+1 HUSB @I415@
+1 CHIL @I416@
+1 CHIL @I417@
+1 CHIL @I420@
+1 CHIL @I422@
+1 CHIL @I423@
+0 @F169@ FAM
+1 HUSB @I417@
+1 CHIL @I418@
+1 CHIL @I419@
+0 @F170@ FAM
+1 HUSB @I420@
+1 CHIL @I421@
+0 @F171@ FAM
+1 WIFE @I424@
+1 CHIL @I425@
+1 CHIL @I428@
+1 CHIL @I431@
+1 CHIL @I434@
+1 CHIL @I435@
+0 @F172@ FAM
+1 HUSB @I425@
+1 CHIL @I426@
+1 CHIL @I427@
+0 @F173@ FAM
+1 WIFE @I428@
+1 CHIL @I429@
+0 @F174@ FAM
+1 WIFE @I429@
+1 CHIL @I430@
+0 @F175@ FAM
+1 HUSB @I431@
+1 CHIL @I432@
+1 CHIL @I433@
+0 @F176@ FAM
+1 HUSB @I437@
+1 CHIL @I438@
+1 CHIL @I440@
+0 @F177@ FAM
+1 WIFE @I438@
+1 CHIL @I439@
+0 @F178@ FAM
+1 HUSB @I440@
+1 CHIL @I441@
+0 @F179@ FAM
+1 HUSB @I442@
+1 CHIL @I443@
+1 CHIL @I446@
+1 CHIL @I449@
+1 CHIL @I452@
+1 CHIL @I454@
+0 @F180@ FAM
+1 WIFE @I443@
+1 CHIL @I444@
+1 CHIL @I445@
+0 @F181@ FAM
+1 WIFE @I446@
+1 CHIL @I447@
+1 CHIL @I448@
+0 @F182@ FAM
+1 HUSB @I449@
+1 CHIL @I450@
+1 CHIL @I451@
+0 @F183@ FAM
+1 HUSB @I452@
+1 CHIL @I453@
+0 @F184@ FAM
+1 HUSB @I454@
+1 CHIL @I455@
+1 CHIL @I456@
+0 @F185@ FAM
+1 HUSB @I459@
+1 CHIL @I460@
+0 @F186@ FAM
+1 HUSB @I460@
+1 CHIL @I461@
+1 CHIL @I462@
+0 @S1@ SOUR
+1 TITL Jafri Family Tree (Shijrah) 58-Slide PDF
+0 TRLR
