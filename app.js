@@ -5,6 +5,7 @@ const state = {
   activeFocusUid: null,
   showUrdu: false,
   marriagesByPerson: new Map(),
+  pakistanUids: new Set(),
   bookOrder: {}
 };
 
@@ -23,9 +24,10 @@ function escapeHtml(s) {
 
 function formatNameWithLineage(p) {
   if (!p) return '';
+  const flag = state.pakistanUids.has(p.uid) ? '<span class="pk-flag-inline" title="Shifted to Pakistan">🇵🇰</span>' : '';
   return p.lineageId
-    ? `${escapeHtml(p.name)} <span class="lineage-num">· ${escapeHtml(p.lineageId)}</span>`
-    : escapeHtml(p.name);
+    ? `${flag}${escapeHtml(p.name)} <span class="lineage-num">· ${escapeHtml(p.lineageId)}</span>`
+    : `${flag}${escapeHtml(p.name)}`;
 }
 
 function getCharacterSvg(p) {
@@ -112,12 +114,8 @@ function getExternalDetails(p) {
   return { parents, location: locMatch ? locMatch[1] : '' };
 }
 
-const PAKISTAN_SHIFTED_UIDS = new Set([
-  'K_41.5.A4', 'K_42.1', 'K_42.2', 'K_42.3', 'K_42.4', 'K_42.5', 'K_42.13', 'K_41.13.B1'
-]);
-
 function renderPakistanBadge(p) {
-  if (!p || !PAKISTAN_SHIFTED_UIDS.has(p.uid)) return '';
+  if (!p || !state.pakistanUids.has(p.uid)) return '';
   return '<div class="pakistan-pill">🇵🇰 Shifted to Pakistan</div>';
 }
 
@@ -222,8 +220,9 @@ function renderWelcome() {
     `;
   };
 
+  const isPkPage = state.pakistanUids.has(p1.uid) || (p2 && state.pakistanUids.has(p2.uid));
   document.getElementById('storybookPage').innerHTML = `
-    <div class="illuminated-book-shell">
+    <div class="illuminated-book-shell ${isPkPage ? 'pakistan-theme' : ''}">
       <div class="illuminated-spread">
         <section class="book-leaf left-leaf">
           ${renderCornerFiligree('tl')}
@@ -344,8 +343,9 @@ function renderFamilyPage() {
     const p = state.model.individuals[state.activeFocusUid];
     if (!p) { renderWelcome(); return; }
     document.getElementById('storyProgress').textContent = `${p.originBranch}`;
+    const isPkPage = state.pakistanUids.has(p.uid);
     document.getElementById('storybookPage').innerHTML = `
-      <div class="illuminated-book-shell">
+      <div class="illuminated-book-shell ${isPkPage ? 'pakistan-theme' : ''}">
         <div class="illuminated-spread">
           <section class="book-leaf left-leaf">
             ${renderCornerFiligree('tl')}
@@ -499,8 +499,9 @@ function renderFamilyPage() {
     </div>
   ` : `<p class="story-sub" style="text-align:center;margin:16px 0;">No children are recorded for this couple in the family archive.</p>`;
 
+  const isPkPage = state.pakistanUids.has(p1.uid) || (p2 && state.pakistanUids.has(p2.uid));
   document.getElementById('storybookPage').innerHTML = `
-    <div class="illuminated-book-shell">
+    <div class="illuminated-book-shell ${isPkPage ? 'pakistan-theme' : ''}">
       <div class="illuminated-spread">
         <section class="book-leaf left-leaf">
           ${renderCornerFiligree('tl')}
@@ -628,6 +629,24 @@ async function init() {
   }
 
   buildBookOrders();
+
+  // Compute Zia Ali Jafri (K_41.5.A4) + all descendants + flagged sheet heads
+  state.pakistanUids = new Set(['K_41.5.A4', 'K_42.13', 'K_41.13.B1']);
+  const pkQ = ['K_41.5.A4'];
+  while (pkQ.length) {
+    const u = pkQ.shift();
+    for (const mid of (state.marriagesByPerson.get(u) || [])) {
+      const m = state.model.marriages[mid];
+      if (!m) continue;
+      for (const cid of m.childrenUids) {
+        if (!state.pakistanUids.has(cid)) {
+          state.pakistanUids.add(cid);
+          pkQ.push(cid);
+        }
+      }
+    }
+  }
+
   document.body.classList.add('hide-urdu');
   renderBookTabs();
   renderWelcome();
@@ -675,7 +694,7 @@ async function init() {
 
     sDrop.innerHTML = hits.map(p => `
       <button type="button" class="search-item" data-search-uid="${escapeHtml(p.uid)}">
-        <strong>${escapeHtml(p.name)}</strong>${p.lineageId ? ` <span class="lineage-num">· ${escapeHtml(p.lineageId)}</span>` : ''}
+        <strong>${state.pakistanUids.has(p.uid) ? '🇵🇰 ' : ''}${escapeHtml(p.name)}</strong>${p.lineageId ? ` <span class="lineage-num">· ${escapeHtml(p.lineageId)}</span>` : ''}
         <div style="font-size:0.7rem;color:#6b4423;">${escapeHtml(p.originBranch)}</div>
       </button>
     `).join('') || `<div class="search-item">No matching person</div>`;

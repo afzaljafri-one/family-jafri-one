@@ -71,21 +71,31 @@ body.hide-urdu .urdu-block {
 
 .book-subtitle { font-size: 0.72rem; color: #e7cf98; margin-top: 2px; }
 
-.search-wrap { position: relative; flex: 1 1 230px; max-width: 310px; }
+.search-wrap { position: relative; flex: 1 1 250px; max-width: 340px; }
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.92rem;
+  pointer-events: none;
+}
 
 .search-input {
   width: 100%;
-  padding: 9px 16px;
+  padding: 10px 16px 10px 38px;
   border-radius: 999px;
-  border: 1.5px solid var(--gold);
-  background: #fffdf7;
-  color: var(--ink);
-  font-size: 0.84rem;
+  border: 2.5px solid #f7e3ab;
+  background: #ffffff;
+  color: #3b090e;
+  font-size: 0.9rem;
+  font-weight: 700;
   outline: none;
-  box-shadow: inset 0 1px 3px rgba(44, 20, 6, 0.12);
+  box-shadow: 0 0 0 3px rgba(247, 227, 171, 0.28), 0 4px 12px rgba(0, 0, 0, 0.22);
 }
 
-.search-input::placeholder { color: #7c5836; opacity: 0.85; }
+.search-input::placeholder { color: #6e0e18; font-weight: 700; opacity: 0.95; }
 
 .search-dropdown {
   position: absolute;
@@ -446,6 +456,58 @@ body.hide-urdu .urdu-block {
 .book-choice-card:hover { border-color: var(--burgundy); }
 
 /* Illuminated Open Book Spread (Creative 1 Welcome & Family Pages) */
+/* Pakistan Flag Page Theme (Zia Ali Jafri & Descendants) */
+.pk-flag-inline {
+  display: inline-block;
+  margin-right: 4px;
+  font-size: 1.02em;
+  vertical-align: baseline;
+}
+
+.illuminated-book-shell.pakistan-theme {
+  background: linear-gradient(135deg, #ffffff 0%, #ffffff 18%, #01411C 18.2%, #015926 100%);
+  border-color: #ffffff;
+  box-shadow: 0 24px 52px rgba(1, 65, 28, 0.34), inset 0 0 0 1.5px rgba(255, 255, 255, 0.45);
+}
+
+.illuminated-book-shell.pakistan-theme .illuminated-spread {
+  border-color: #01411C;
+  box-shadow:
+    -5px 0 0 #e6f4ec,
+    -9px 0 0 #cde8d8,
+    5px 0 0 #e6f4ec,
+    9px 0 0 #cde8d8,
+    inset 0 0 28px rgba(1, 65, 28, 0.12);
+}
+
+.illuminated-book-shell.pakistan-theme .book-leaf {
+  background: radial-gradient(circle at center, #ffffff 0%, #f3fbf6 72%, #dff2e7 100%);
+}
+
+.illuminated-book-shell.pakistan-theme .book-inner-frame {
+  border-color: rgba(1, 65, 28, 0.38);
+}
+
+.illuminated-book-shell.pakistan-theme .chapter-eyebrow {
+  background: #01411C;
+  color: #ffffff;
+  border-color: #10b981;
+}
+
+.illuminated-book-shell.pakistan-theme .chapter-title {
+  color: #01411C;
+}
+
+.illuminated-book-shell.pakistan-theme .book-leaf::before {
+  content: '☪';
+  position: absolute;
+  top: 16px;
+  right: 22px;
+  font-size: 2.2rem;
+  color: rgba(1, 65, 28, 0.14);
+  pointer-events: none;
+}
+
 .illuminated-book-shell {
   background: linear-gradient(145deg, #4b0d14 0%, #32070c 100%);
   border: 2.5px solid var(--gold);
