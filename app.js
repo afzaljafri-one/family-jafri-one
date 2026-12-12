@@ -401,8 +401,11 @@ function renderFamilyPage() {
     return;
   }
 
-  const p1 = state.model.individuals[m.partner1Uid];
-  const p2 = m.partner2Uid ? state.model.individuals[m.partner2Uid] : null;
+  const rawP1 = state.model.individuals[m.partner1Uid];
+  const rawP2 = m.partner2Uid ? state.model.individuals[m.partner2Uid] : null;
+  const swapOrder = Boolean(rawP2 && state.activeFocusUid && state.activeFocusUid === rawP2.uid);
+  const p1 = swapOrder ? rawP2 : rawP1;
+  const p2 = swapOrder ? rawP1 : rawP2;
   const kids = m.childrenUids.map(u => state.model.individuals[u]).filter(Boolean);
 
   // Check if p1 has multiple marriages
@@ -611,12 +614,11 @@ function jumpToPerson(uid) {
   renderBookTabs();
 
   const mids = state.marriagesByPerson.get(uid) || [];
+  state.activeFocusUid = uid;
   if (mids.length) {
     state.activeMarriageId = mids[0];
-    state.activeFocusUid = null;
   } else {
     state.activeMarriageId = null;
-    state.activeFocusUid = uid;
   }
   renderFamilyPage();
   window.scrollTo({ top: 0, behavior: 'smooth' });
