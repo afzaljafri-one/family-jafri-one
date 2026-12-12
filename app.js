@@ -117,9 +117,38 @@ function getExternalDetails(p) {
   return { parents, location: locMatch ? locMatch[1] : '' };
 }
 
+const HISTORICAL_NOTES = {
+  K_31: {
+    badge: '📜 Iraq → Delhi (Humayun Era)',
+    title: '📜 Historical Chronicle — Qazi Syed Ibraheem',
+    text: 'Qazi Syed Ibraheem came to India from Iraq during the reign of Mughal Emperor Naseer-ud-din Humayun who ruled the territory what now consists of Afghanistan, Pakistan, Northern India and Bangladesh from 1530 to 1540 and again from 1555 to 1556. Syed Ibraheem settled down at Delhi. He was a great scholar of Islamic teachings. He got himself engaged in teaching theology.'
+  },
+  K_32: {
+    badge: '⚖️ Qazi of Azampur (1607 AD)',
+    title: '📜 Royal Decree — Qazi Syed Inayatullah',
+    text: 'Emperor Jahangir who ruled India from 1605 to 1627 appointed the son of Syed Ibraheem, Syed Inayatullah through a royal decree the Qazi (Judge) of Azampur, a town in district Moradabad in 1014 Hijra i.e. 1607 AD. Syed Inayatullah had two sons — Syed Sadruddin and Syed Ghulam Mohiuddin. Syed Sadruddin became the Qazi of Azampur in his father’s place. Syed Ghulam Mohiuddin was appointed the Qazi of Amroha, a town in district Moradabad and now a district itself.'
+  },
+  'K_33.1': {
+    badge: '⚖️ Qazi of Amroha',
+    title: '⚖️ Qazi of Amroha',
+    text: 'Syed Ghulam Mohiuddin was appointed the Qazi of Amroha, a town in district Moradabad and now a district itself.'
+  },
+  N_361: {
+    badge: '⚖️ Qazi of Azampur',
+    title: '⚖️ Qazi of Azampur',
+    text: 'Syed Sadruddin became the Qazi of Azampur in his father’s place.'
+  }
+};
+
 function renderPakistanBadge(p) {
   if (!p || !state.pakistanUids.has(p.uid)) return '';
   return '<div class="pakistan-pill">🇵🇰 Shifted to Pakistan</div>';
+}
+
+function renderHistoryBadge(p) {
+  const hn = p ? HISTORICAL_NOTES[p.uid] : null;
+  if (!hn) return '';
+  return `<div class="history-title-pill">${escapeHtml(hn.badge)}</div>`;
 }
 
 function renderPersonTile(p, roleLabel) {
@@ -133,6 +162,7 @@ function renderPersonTile(p, roleLabel) {
       <h3 class="char-name">${formatNameWithLineage(p)}</h3>
       ${p.ur ? `<div class="char-urdu urdu urdu-block" lang="ur">${escapeHtml(p.ur)}</div>` : ''}
       <div class="branch-pill">${escapeHtml(getFriendlyOriginTag(p))}</div>
+      ${renderHistoryBadge(p)}
       ${renderPakistanBadge(p)}
       ${parentsLine ? `<div class="char-parents">${escapeHtml(parentsLine)}</div>` : ''}
       ${ext.location ? `<div class="char-parents"><strong>Location:</strong> ${escapeHtml(ext.location)}</div>` : ''}
@@ -473,6 +503,7 @@ function renderFamilyPage() {
             <div class="child-info">
               <h4 class="char-name">${formatNameWithLineage(k)}</h4>
               ${k.ur ? `<div class="char-urdu urdu urdu-block" style="font-size:1.05rem;margin-bottom:2px;" lang="ur">${escapeHtml(k.ur)}</div>` : ''}
+              ${renderHistoryBadge(k)}
               ${renderPakistanBadge(k)}
               ${kSpouse ? `<div style="font-size:0.78rem;color:#6b4423;margin-top:2px;">${kSpouse.isCanonical ? 'Married in same family' : 'Married outside family'}: ${escapeHtml(kSpouse.name)}${kSpouse.lineageId ? ` · ${escapeHtml(kSpouse.lineageId)}` : ''}${!kSpouse.isCanonical && kSpouse.parentsText ? ` (${escapeHtml(kSpouse.parentsText)})` : ''}</div>` : ''}
               <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:5px;">
@@ -487,6 +518,14 @@ function renderFamilyPage() {
       }).join('')}
     </div>
   ` : `<p class="story-sub" style="text-align:center;margin:16px 0;">No children are recorded for this couple in the family archive.</p>`;
+
+  const chronicleNote = HISTORICAL_NOTES[p1.uid] || (p2 && HISTORICAL_NOTES[p2.uid]) || null;
+  const chronicleHtml = chronicleNote ? `
+    <div class="historical-chronicle-box">
+      <div class="historical-chronicle-title">${escapeHtml(chronicleNote.title)}</div>
+      <div class="historical-chronicle-body">${escapeHtml(chronicleNote.text)}</div>
+    </div>
+  ` : '';
 
   const isPkPage = state.pakistanUids.has(p1.uid) || (p2 && state.pakistanUids.has(p2.uid));
   document.getElementById('storybookPage').innerHTML = `
@@ -507,6 +546,7 @@ function renderFamilyPage() {
             ${multiMarriageSwitcher}
             ${unverifiedWarn}
             ${coupleStageHtml}
+            ${chronicleHtml}
           </div>
         </section>
 
