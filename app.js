@@ -97,15 +97,17 @@ function getFriendlyOriginTag(p) {
   return 'From the early Jafri family';
 }
 
-function getParentsLine(p) {
-  if (!p.isCanonical) return p.parentsText || '';
+function renderParentsHtml(p) {
+  if (!p.isCanonical) return escapeHtml(p.parentsText || '');
+  const mkLink = (par) => `<a href="#${escapeHtml(par.uid)}" class="parent-jump-link" data-jump-person="${escapeHtml(par.uid)}">${escapeHtml(par.name)}</a>`;
   const f = p.fatherUid ? state.model.individuals[p.fatherUid] : null;
   const m = p.motherUid ? state.model.individuals[p.motherUid] : null;
-  if (f && m) return `Child of ${f.name} & ${m.name}`;
-  if (f) return `Child of ${f.name}`;
-  if (m) return `Child of ${m.name}`;
+  if (f && m) return `Child of ${mkLink(f)} &amp; ${m.isCanonical ? mkLink(m) : escapeHtml(m.name)}`;
+  if (f) return `Child of ${f.isCanonical ? mkLink(f) : escapeHtml(f.name)}`;
+  if (m) return `Child of ${m.isCanonical ? mkLink(m) : escapeHtml(m.name)}`;
   if (p.canonicalParentUid && state.model.individuals[p.canonicalParentUid]) {
-    return `Child of ${state.model.individuals[p.canonicalParentUid].name}`;
+    const cp = state.model.individuals[p.canonicalParentUid];
+    return `Child of ${cp.isCanonical ? mkLink(cp) : escapeHtml(cp.name)}`;
   }
   return '';
 }
@@ -153,7 +155,7 @@ function renderHistoryBadge(p) {
 
 function renderPersonTile(p, roleLabel) {
   const cls = p.originBranch === 'Branch A' ? 'branch-a' : (p.originBranch === 'Branch B' ? 'branch-b' : '');
-  const parentsLine = getParentsLine(p);
+  const parentsHtml = renderParentsHtml(p);
   const ext = getExternalDetails(p);
   return `
     <article class="character-card ${cls}">
@@ -164,7 +166,7 @@ function renderPersonTile(p, roleLabel) {
       <div class="branch-pill">${escapeHtml(getFriendlyOriginTag(p))}</div>
       ${renderHistoryBadge(p)}
       ${renderPakistanBadge(p)}
-      ${parentsLine ? `<div class="char-parents">${escapeHtml(parentsLine)}</div>` : ''}
+      ${parentsHtml ? `<div class="char-parents">${parentsHtml}</div>` : ''}
       ${ext.location ? `<div class="char-parents"><strong>Location:</strong> ${escapeHtml(ext.location)}</div>` : ''}
     </article>
   `;
@@ -715,6 +717,7 @@ async function init() {
     }
     const jumpBtn = e.target.closest('[data-jump-person]');
     if (jumpBtn) {
+      e.preventDefault();
       jumpToPerson(jumpBtn.dataset.jumpPerson);
     }
   });

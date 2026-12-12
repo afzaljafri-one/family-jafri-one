@@ -428,6 +428,14 @@ body.hide-urdu .urdu-block {
 }
 
 .char-parents { margin-top: 6px; font-size: 0.78rem; color: var(--ink-soft); }
+.parent-jump-link {
+  color: var(--burgundy);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.parent-jump-link:hover { color: #09172e; }
 
 .marriage-heart { display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .heart-medallion {
