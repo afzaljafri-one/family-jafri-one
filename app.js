@@ -14,7 +14,7 @@ const state = {
 const BOOKS = [
   { id: 'WELCOME', cls: 'tab-welcome', label: 'Home (Shajra Preface)', rootUid: null, desc: 'Shajra Khandan-e-Saadat' },
   { id: 'ORIGINS', cls: 'tab-origins', label: 'Hazrat Ali to Syed Naimatullah', rootUid: 'G1', desc: 'Generations 1–30' },
-  { id: 'TRUNK_1', cls: 'tab-trunk1', label: 'Qazi Syed Ibraheem to Qazi Syed Hafeez Ali', rootUid: 'K_31', desc: 'Generations 31–35' },
+  { id: 'TRUNK_1', cls: 'tab-trunk1', topFlags: '🇮🇶 → 🇮🇳', label: 'Qazi Syed Ibraheem to Qazi Syed Hafeez Ali', rootUid: 'K_31', desc: 'Generations 31–35' },
   { id: 'TRUNK_2', cls: 'tab-trunk2', label: 'Qazi Syed Hafeez Ali to Qazi Syed Shair Ali', rootUid: 'K_35', desc: 'Generations 35–38' },
   { id: 'A', cls: 'tab-a', label: 'Syed Sarfaraz Ali (A)', rootUid: 'K_39.1', desc: 'Branch A · 235 People' },
   { id: 'B', cls: 'tab-b', label: 'Syed Asad Ali (B)', rootUid: 'K_39.2', desc: 'Branch B · 189 People' },
@@ -310,7 +310,7 @@ function renderWelcome() {
               <h3 class="chapter-title" style="font-size:1.35rem;text-align:center;margin:0;">Enter the Interactive Family Tree</h3>
               <div class="home-branch-row">
                 <button type="button" class="journey-dot tab-origins" data-open-book="ORIGINS">Hazrat Ali to Syed Naimatullah</button>
-                <button type="button" class="journey-dot tab-trunk1" data-open-book="TRUNK_1">Qazi Syed Ibraheem to Qazi Syed Hafeez Ali</button>
+                <button type="button" class="journey-dot tab-trunk1" data-open-book="TRUNK_1"><span class="tab-top-flags">🇮🇶 → 🇮🇳</span><span>Qazi Syed Ibraheem to Qazi Syed Hafeez Ali</span></button>
                 <button type="button" class="journey-dot tab-trunk2" data-open-book="TRUNK_2">Qazi Syed Hafeez Ali to Qazi Syed Shair Ali</button>
                 <button type="button" class="journey-dot tab-a" data-open-book="A">Syed Sarfaraz Ali (A)</button>
                 <button type="button" class="journey-dot tab-b" data-open-book="B">Syed Asad Ali (B)</button>
@@ -566,7 +566,8 @@ function renderFamilyPage() {
 function renderBookTabs() {
   document.getElementById('bookTabs').innerHTML = BOOKS.map(b => `
     <button type="button" class="journey-dot ${b.cls || ''} ${state.activeBook === b.id ? 'active' : ''}" data-open-book="${b.id}">
-      ${escapeHtml(b.label)}
+      ${b.topFlags ? `<span class="tab-top-flags">${escapeHtml(b.topFlags)}</span>` : ''}
+      <span>${escapeHtml(b.label)}</span>
     </button>
   `).join('');
 }
