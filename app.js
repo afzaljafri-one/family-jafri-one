@@ -739,10 +739,25 @@ async function init() {
       || (p.lineageId && p.lineageId.toLowerCase().includes(q))
     ).slice(0, 20);
 
+    const getSearchSubtitle = (p) => {
+      const p1 = getDirectParent(p);
+      const p2 = getDirectParent(p1);
+      if (p1 && p2) return `Parent: ${p1.name} · Grandparent: ${p2.name}`;
+      if (p1) return `Parent: ${p1.name}`;
+      if (!p.isCanonical) {
+        const mids = state.marriagesByPerson.get(p.uid) || [];
+        const m = mids.length ? state.model.marriages[mids[0]] : null;
+        const sp = m ? state.model.individuals[m.partner1Uid === p.uid ? m.partner2Uid : m.partner1Uid] : null;
+        const bits = [p.parentsText || '', sp ? `Spouse of ${sp.name}` : ''].filter(Boolean);
+        if (bits.length) return bits.join(' · ');
+      }
+      return p.originBranch;
+    };
+
     sDrop.innerHTML = hits.map(p => `
       <button type="button" class="search-item" data-search-uid="${escapeHtml(p.uid)}">
         <strong>${state.pakistanUids.has(p.uid) ? '🇵🇰 ' : ''}${escapeHtml(p.name)}</strong>${p.lineageId ? ` <span class="lineage-num">· ${escapeHtml(p.lineageId)}</span>` : ''}
-        <div style="font-size:0.7rem;color:#6b4423;">${escapeHtml(p.originBranch)}</div>
+        <div style="font-size:0.74rem;color:#6b4423;margin-top:2px;">${escapeHtml(getSearchSubtitle(p))}</div>
       </button>
     `).join('') || `<div class="search-item">No matching person</div>`;
     sDrop.hidden = false;
