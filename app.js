@@ -220,9 +220,8 @@ function renderWelcome() {
     `;
   };
 
-  const isPkPage = state.pakistanUids.has(p1.uid) || (p2 && state.pakistanUids.has(p2.uid));
   document.getElementById('storybookPage').innerHTML = `
-    <div class="illuminated-book-shell ${isPkPage ? 'pakistan-theme' : ''}">
+    <div class="illuminated-book-shell">
       <div class="illuminated-spread">
         <section class="book-leaf left-leaf">
           ${renderCornerFiligree('tl')}
