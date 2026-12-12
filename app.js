@@ -90,6 +90,15 @@ function getExternalDetails(p) {
   return { parents, location: locMatch ? locMatch[1] : '' };
 }
 
+const PAKISTAN_SHIFTED_UIDS = new Set([
+  'K_41.5.A4', 'K_42.1', 'K_42.2', 'K_42.3', 'K_42.4', 'K_42.5', 'K_42.13', 'K_41.13.B1'
+]);
+
+function renderPakistanBadge(p) {
+  if (!p || !PAKISTAN_SHIFTED_UIDS.has(p.uid)) return '';
+  return '<div class="pakistan-pill">🇵🇰 Shifted to Pakistan</div>';
+}
+
 function renderPersonTile(p, roleLabel) {
   const cls = p.originBranch === 'Branch A' ? 'branch-a' : (p.originBranch === 'Branch B' ? 'branch-b' : '');
   const parentsLine = getParentsLine(p);
@@ -101,6 +110,7 @@ function renderPersonTile(p, roleLabel) {
       <h3 class="char-name">${formatNameWithLineage(p)}</h3>
       ${p.ur ? `<div class="char-urdu urdu urdu-block" lang="ur">${escapeHtml(p.ur)}</div>` : ''}
       <div class="branch-pill">${escapeHtml(getFriendlyOriginTag(p))}</div>
+      ${renderPakistanBadge(p)}
       ${parentsLine ? `<div class="char-parents">${escapeHtml(parentsLine)}</div>` : ''}
       ${ext.location ? `<div class="char-parents"><strong>Location:</strong> ${escapeHtml(ext.location)}</div>` : ''}
     </article>
@@ -425,6 +435,7 @@ function renderFamilyPage() {
               <div class="role-label">Child ${i + 1}</div>
               <h3 class="char-name" style="font-size:1.2rem;">${formatNameWithLineage(k)}</h3>
               ${k.ur ? `<div class="char-urdu urdu urdu-block" style="font-size:1.15rem;" lang="ur">${escapeHtml(k.ur)}</div>` : ''}
+              ${renderPakistanBadge(k)}
               ${kSpouse ? `<div style="font-size:0.8rem;color:#6b4423;margin-top:4px;">${kSpouse.isCanonical ? 'Married in same family' : 'Married outside family'}: ${escapeHtml(kSpouse.name)}${kSpouse.lineageId ? ` · ${escapeHtml(kSpouse.lineageId)}` : ''}${!kSpouse.isCanonical && kSpouse.parentsText ? ` (${escapeHtml(kSpouse.parentsText)})` : ''}</div>` : ''}
               ${totalKChildren > 0 ? `<div class="branch-pill">${totalKChildren} ${totalKChildren === 1 ? 'child' : 'children'}</div>` : ''}
             </div>
