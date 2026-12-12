@@ -2451,7 +2451,7 @@
       "generation": 42,
       "originBranch": "Branch A",
       "fatherUid": null,
-      "motherUid": "EXT_003",
+      "motherUid": "EXT_004",
       "canonicalParentUid": "K_41.5.A4",
       "sourcePages": [
         10,
@@ -11609,8 +11609,7 @@
       "childrenUids": [
         "K_42.1",
         "K_42.2",
-        "K_42.3",
-        "K_42.4"
+        "K_42.3"
       ],
       "sourcePages": [
         10,
@@ -11630,6 +11629,7 @@
       "marriageOrder": 2,
       "marriageType": "external",
       "childrenUids": [
+        "K_42.4",
         "K_42.5"
       ],
       "sourcePages": [
