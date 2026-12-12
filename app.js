@@ -32,31 +32,53 @@ function getCharacterSvg(p) {
   const isChild = !p.isCanonical ? false : ((state.marriagesByPerson.get(p.uid) || []).length === 0 && (p.generation || 0) >= 44);
   const b = p.originBranch;
   let robe = '#7c5326';
-  if (b === 'Branch A' || b === 'Central Trunk' || b === 'Origins') robe = p.gender === 'F' ? '#9f1239' : '#8b1e24';
-  else if (b === 'Branch B') robe = p.gender === 'F' ? '#166534' : '#15803d';
+  if (b === 'Branch A' || b === 'Central Trunk' || b === 'Origins') robe = p.gender === 'F' ? '#9f1239' : '#7b1822';
+  else if (b === 'Branch B') robe = p.gender === 'F' ? '#166534' : '#156b35';
   else if (b === 'Branch C') robe = '#b45309';
 
-  const headOverlay = p.gender === 'F'
-    ? `<path d="M23 56 Q22 20 45 20 Q68 20 67 56" fill="none" stroke="${robe}" stroke-width="6" stroke-linecap="round"/>`
-    : (p.gender === 'M' && p.generation && p.generation <= 41
-      ? `<path d="M29 31 Q45 17 61 31 L60 35 Q45 31 30 35 Z" fill="${robe}" stroke="#f7e3ab" stroke-width="1.8"/>`
-      : `<path d="M30 35 Q33 21 45 21 Q57 21 60 35 Q52 29 45 30 Q38 29 30 35 Z" fill="#2a1b14"/>`);
+  const isFemale = p.gender === 'F';
+  const skin = '#eec39d';
+  const hair = (p.generation || 0) <= 40 && !isChild ? '#4a3c35' : '#2a1a12';
+
+  const attire = isFemale
+    ? `
+      <path d="M14 86 Q20 58 45 58 Q70 58 76 86 Z" fill="${robe}" stroke="#e7c675" stroke-width="1.5"/>
+      <path d="M23 62 Q22 20 45 20 Q68 20 67 62 L71 86 H19 Z" fill="${robe}" opacity="0.22"/>
+      <path d="M24 58 Q23 22 45 22 Q67 22 66 58" fill="none" stroke="${robe}" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M25 58 Q25 24 45 24 Q65 24 65 58" fill="none" stroke="#e7c675" stroke-width="1" stroke-dasharray="2 2"/>
+    `
+    : `
+      <path d="M14 86 Q20 58 45 58 Q70 58 76 86 Z" fill="${robe}" stroke="#e7c675" stroke-width="1.5"/>
+      <path d="M45 59 V86" stroke="#f7e3ab" stroke-width="1.6"/>
+      <circle cx="45" cy="67" r="1.4" fill="#f7e3ab"/>
+      <circle cx="45" cy="74" r="1.4" fill="#f7e3ab"/>
+    `;
+
+  const headTop = isFemale
+    ? `<path d="M29 38 Q32 23 45 23 Q58 23 61 38 Q53 31 45 31 Q37 31 29 38 Z" fill="${hair}"/>`
+    : (p.gender === 'M' && p.generation && p.generation <= 40
+      ? `<path d="M28 32 Q45 14 62 32 L60 36 Q45 31 30 36 Z" fill="${robe}" stroke="#e7c675" stroke-width="1.5"/>`
+      : `<path d="M29 37 Q32 21 45 21 Q58 21 61 37 Q53 30 45 31 Q37 30 29 37 Z" fill="${hair}"/>`);
 
   const beard = p.gender === 'M' && !isChild && (p.generation || 0) <= 42
-    ? `<path d="M32 45 Q45 58 58 45 Q54 54 45 55 Q36 54 32 45 Z" fill="#2a1b14" opacity="0.82"/>`
+    ? `<path d="M32 45 Q45 59 58 45 Q54 55 45 56 Q36 55 32 45 Z" fill="${hair}" opacity="0.85"/>`
     : '';
 
   return `
-    <svg width="78" height="78" viewBox="0 0 90 90" aria-label="Symbolic Storybook Illustration">
-      <circle cx="45" cy="45" r="42" fill="#f7ebd2" stroke="#d4a345" stroke-width="2"/>
-      <path d="M18 81 Q23 58 45 58 Q67 58 72 81 Z" fill="${robe}" stroke="#f7e3ab" stroke-width="2"/>
-      <rect x="40" y="51" width="10" height="9" rx="4" fill="#f1caa6"/>
-      <circle cx="45" cy="40" r="15" fill="#f1caa6" stroke="#b99352" stroke-width="1.4"/>
-      ${beard}
-      ${headOverlay}
-      <circle cx="39" cy="39" r="1.8" fill="#2c1406"/>
-      <circle cx="51" cy="39" r="1.8" fill="#2c1406"/>
-      <path d="M39.5 46 Q45 50 50.5 46" fill="none" stroke="#7c2d12" stroke-width="1.8" stroke-linecap="round"/>
+    <svg width="68" height="68" viewBox="0 0 90 90" aria-label="Symbolic Storybook Illustration">
+      <rect x="4" y="4" width="82" height="82" rx="14" fill="#faf0da" stroke="#d4a345" stroke-width="2"/>
+      <rect x="9" y="9" width="72" height="72" rx="10" fill="none" stroke="#e2c382" stroke-width="1"/>
+      <clipPath id="clip_${escapeHtml(p.uid)}"><rect x="6" y="6" width="78" height="78" rx="12"/></clipPath>
+      <g clip-path="url(#clip_${escapeHtml(p.uid)})">
+        ${attire}
+        <rect x="40" y="51" width="10" height="9" rx="4" fill="${skin}"/>
+        <circle cx="45" cy="40" r="14.5" fill="${skin}" stroke="#c29a62" stroke-width="1.2"/>
+        ${beard}
+        ${headTop}
+        <circle cx="39.5" cy="39" r="1.7" fill="#2c1406"/>
+        <circle cx="50.5" cy="39" r="1.7" fill="#2c1406"/>
+        <path d="M40 46 Q45 49.5 50 46" fill="none" stroke="#7c2d12" stroke-width="1.6" stroke-linecap="round"/>
+      </g>
     </svg>
   `;
 }
@@ -284,13 +306,43 @@ function renderWelcome() {
   `;
 }
 
+function getDirectParent(p) {
+  if (!p) return null;
+  const pid = p.fatherUid || p.motherUid || p.canonicalParentUid;
+  return pid ? state.model.individuals[pid] || null : null;
+}
+
+function renderAncestorButtons(person) {
+  const a1 = getDirectParent(person);
+  const a2 = getDirectParent(a1);
+  const a3 = getDirectParent(a2);
+  const isF = (x) => x && (x.gender === 'F' || x.gender === 'female');
+  const isM = (x) => x && (x.gender === 'M' || x.gender === 'male');
+  const items = [
+    a1 ? { person: a1, cls: 'gen1', label: isF(a1) ? 'Mother' : (isM(a1) ? 'Father' : 'Parent') } : null,
+    a2 ? { person: a2, cls: 'gen2', label: isF(a2) ? 'Grandmother' : (isM(a2) ? 'Grandfather' : 'Grandparent') } : null,
+    a3 ? { person: a3, cls: 'gen3', label: isF(a3) ? 'Great-Grandmother' : (isM(a3) ? 'Great-Grandfather' : 'Great-Grandparent') } : null
+  ].filter(Boolean);
+
+  if (!items.length) return '';
+  return `
+    <div class="ancestors-bar" aria-label="Previous 3 Generations">
+      ${items.map(it => `
+        <button type="button" class="anc-pill ${it.cls}" data-jump-person="${escapeHtml(it.person.uid)}">
+          <span class="anc-rel">${escapeHtml(it.label)} ·</span>
+          <span class="anc-name">${escapeHtml(it.person.name)}</span>
+        </button>
+      `).join('')}
+    </div>
+  `;
+}
+
 function renderFamilyPage() {
   const m = state.model.marriages[state.activeMarriageId];
   if (!m) {
     // Leaf person with no marriage/children
     const p = state.model.individuals[state.activeFocusUid];
     if (!p) { renderWelcome(); return; }
-    const parentUid = p.fatherUid || p.motherUid || p.canonicalParentUid;
     document.getElementById('storyProgress').textContent = `${p.originBranch}`;
     document.getElementById('storybookPage').innerHTML = `
       <div class="illuminated-book-shell">
@@ -299,7 +351,7 @@ function renderFamilyPage() {
             ${renderCornerFiligree('tl')}
             ${renderCornerFiligree('bl')}
             <div class="book-inner-frame">
-              ${parentUid ? `<div class="up-nav-wrap"><button type="button" class="up-btn" data-jump-person="${escapeHtml(parentUid)}">↑ Back to ${escapeHtml(state.model.individuals[parentUid]?.name || 'Parents')}</button></div>` : ''}
+              ${renderAncestorButtons(p)}
               <div class="chapter-head">
                 <div class="chapter-eyebrow">${escapeHtml(p.originBranch)}</div>
                 <h2 class="chapter-title">Meet ${escapeHtml(p.name)}</h2>
@@ -315,15 +367,11 @@ function renderFamilyPage() {
             ${renderCornerFiligree('tr')}
             ${renderCornerFiligree('br')}
             <div class="book-inner-frame">
-              <div class="chapter-eyebrow">Family Archive Note</div>
-              <h3 class="chapter-title" style="font-size:1.4rem;text-align:center;">Next Generation</h3>
+              <div class="chapter-eyebrow">The Next Generation</div>
+              <h3 class="chapter-title" style="font-size:1.4rem;text-align:center;">Family Archive Note</h3>
               <p class="story-sub" style="text-align:center;margin:18px 0;">
                 No marriage or children are recorded for ${escapeHtml(p.name)} in the family archive.
               </p>
-              <div class="page-nav">
-                <button type="button" class="nav-btn prev" data-open-book="WELCOME">← Back to Books</button>
-                ${parentUid ? `<button type="button" class="nav-btn next" data-jump-person="${escapeHtml(parentUid)}">Back to Parents ↑</button>` : ''}
-              </div>
             </div>
           </section>
         </div>
@@ -419,8 +467,10 @@ function renderFamilyPage() {
   `;
 
   const childrenHtml = kids.length ? `
-    <div class="children-banner">↓ Their ${kids.length === 1 ? 'Child' : `Children (${kids.length} Brothers & Sisters)`}</div>
-    <div class="children-row">
+    <h3 class="chapter-title" style="font-size:1.35rem;text-align:center;margin:4px 0 8px;">
+      Their ${kids.length === 1 ? 'Child' : `Children (${kids.length} Brothers &amp; Sisters)`}
+    </h3>
+    <div class="children-stack">
       ${kids.map((k, i) => {
         const kMarriages = state.marriagesByPerson.get(k.uid) || [];
         const kFirst = kMarriages.length ? state.model.marriages[kMarriages[0]] : null;
@@ -429,19 +479,20 @@ function renderFamilyPage() {
           : null;
         const totalKChildren = kMarriages.reduce((sum, mid) => sum + state.model.marriages[mid].childrenUids.length, 0);
         return `
-          <article class="child-story-card clickable" data-jump-person="${escapeHtml(k.uid)}">
-            <div>
-              <div>${getCharacterSvg(k)}</div>
-              <div class="role-label">Child ${i + 1}</div>
-              <h3 class="char-name" style="font-size:1.2rem;">${formatNameWithLineage(k)}</h3>
-              ${k.ur ? `<div class="char-urdu urdu urdu-block" style="font-size:1.15rem;" lang="ur">${escapeHtml(k.ur)}</div>` : ''}
+          <article class="child-row-card" data-jump-person="${escapeHtml(k.uid)}">
+            <div class="child-avatar">${getCharacterSvg(k)}</div>
+            <div class="child-info">
+              <h4 class="char-name">${formatNameWithLineage(k)}</h4>
+              ${k.ur ? `<div class="char-urdu urdu urdu-block" style="font-size:1.05rem;margin-bottom:2px;" lang="ur">${escapeHtml(k.ur)}</div>` : ''}
               ${renderPakistanBadge(k)}
-              ${kSpouse ? `<div style="font-size:0.8rem;color:#6b4423;margin-top:4px;">${kSpouse.isCanonical ? 'Married in same family' : 'Married outside family'}: ${escapeHtml(kSpouse.name)}${kSpouse.lineageId ? ` · ${escapeHtml(kSpouse.lineageId)}` : ''}${!kSpouse.isCanonical && kSpouse.parentsText ? ` (${escapeHtml(kSpouse.parentsText)})` : ''}</div>` : ''}
-              ${totalKChildren > 0 ? `<div class="branch-pill">${totalKChildren} ${totalKChildren === 1 ? 'child' : 'children'}</div>` : ''}
+              ${kSpouse ? `<div style="font-size:0.78rem;color:#6b4423;margin-top:2px;">${kSpouse.isCanonical ? 'Married in same family' : 'Married outside family'}: ${escapeHtml(kSpouse.name)}${kSpouse.lineageId ? ` · ${escapeHtml(kSpouse.lineageId)}` : ''}${!kSpouse.isCanonical && kSpouse.parentsText ? ` (${escapeHtml(kSpouse.parentsText)})` : ''}</div>` : ''}
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:5px;">
+                <button type="button" class="tap-cta" data-jump-person="${escapeHtml(k.uid)}">
+                  ${kMarriages.length ? `Meet ${escapeHtml(k.name.split(' ')[0])}’s family` : `View ${escapeHtml(k.name.split(' ')[0])}`}
+                </button>
+                ${totalKChildren > 0 ? `<span class="branch-pill" style="margin-top:0;">${totalKChildren} ${totalKChildren === 1 ? 'child' : 'children'}</span>` : ''}
+              </div>
             </div>
-            <button type="button" class="tap-cta" data-jump-person="${escapeHtml(k.uid)}">
-              ${kMarriages.length ? `Meet ${escapeHtml(k.name.split(' ')[0])}’s family →` : `View ${escapeHtml(k.name.split(' ')[0])} →`}
-            </button>
           </article>
         `;
       }).join('')}
@@ -455,12 +506,12 @@ function renderFamilyPage() {
           ${renderCornerFiligree('tl')}
           ${renderCornerFiligree('bl')}
           <div class="book-inner-frame">
-            ${parentJumpUid ? `<div class="up-nav-wrap"><button type="button" class="up-btn" data-jump-person="${escapeHtml(parentJumpUid)}">↑ Back to ${escapeHtml(state.model.individuals[parentJumpUid]?.name || 'Parents')}</button></div>` : ''}
+            ${renderAncestorButtons(p1)}
 
             <div class="chapter-head" style="margin-bottom:12px;">
               <div class="chapter-eyebrow">${escapeHtml(badgeText)}</div>
               <h2 class="chapter-title" style="font-size:1.55rem;">Meet ${escapeHtml(p1.name)}${p2 ? ` &amp; ${escapeHtml(p2.name)}` : ''}</h2>
-              <p class="story-lead" style="font-size:0.98rem;">${escapeHtml(storyLead)}</p>
+              <p class="story-lead" style="font-size:0.96rem;">${escapeHtml(storyLead)}</p>
             </div>
 
             ${multiMarriageSwitcher}
@@ -475,12 +526,6 @@ function renderFamilyPage() {
           <div class="book-inner-frame">
             <div class="chapter-eyebrow">The Next Generation</div>
             ${childrenHtml}
-
-            <div class="page-nav">
-              <button type="button" class="nav-btn prev" id="btnPrev" ${prevId ? `data-open-marriage="${prevId}"` : `data-open-book="WELCOME"`}>
-                ${prevId ? '← Previous Family' : '← Welcome Page'}
-              </button>
-            </div>
           </div>
         </section>
       </div>
