@@ -1,5 +1,7 @@
 const state = {
   model: null,
+  shajraPages: [],
+  shajraSection: 0,
   activeBook: 'WELCOME',
   activeMarriageId: null,
   activeFocusUid: null,
@@ -10,7 +12,7 @@ const state = {
 };
 
 const BOOKS = [
-  { id: 'WELCOME', label: 'Welcome', rootUid: null, desc: 'Start the family story' },
+  { id: 'WELCOME', label: 'Home (Shajra Preface)', rootUid: null, desc: 'Shajra Khandan-e-Saadat' },
   { id: 'ORIGINS', label: '1. Origins (30)', rootUid: 'G1', desc: 'Where the Jafri family began' },
   { id: 'TRUNK', label: '2. Central Trunk (11)', rootUid: 'K_31', desc: 'From Qazi Syed Ibraheem to Qazi Syed Shair Ali' },
   { id: 'A', label: '3. Branch A (235)', rootUid: 'K_39.1', desc: 'Syed Sarfaraz Ali’s family' },
@@ -193,32 +195,45 @@ function renderHeritagePortrait(variant) {
   `;
 }
 
-function renderWelcome() {
-  document.getElementById('storyProgress').textContent = 'Welcome · Illuminated Heritage Book';
-  const trunkRows = [
-    ['K_31'],
-    ['K_32'],
-    ['K_33.1', 'N_361'],
-    ['K_34'],
-    ['K_35'],
-    ['K_36.1', 'N_360'],
-    ['K_37.1', 'N_359'],
-    ['K_38']
-  ];
+function formatShajraParagraphs(txt) {
+  return String(txt || '')
+    .split(/\n\s*\n+/)
+    .map(p => p.replace(/\n+/g, ' ').replace(/\s+/g, ' ').trim())
+    .filter(Boolean)
+    .map(p => `<p>${escapeHtml(p)}</p>`)
+    .join('');
+}
 
-  const renderTrunkBtn = (uid) => {
-    const p = state.model.individuals[uid];
-    if (!p) return '';
-    const isPatriarch = uid === 'K_38';
-    const seal = uid === 'K_31' ? '<span class="wax-seal" title="Generation 31">31</span>'
-      : uid === 'K_38' ? '<span class="wax-seal" title="Generation 38">38</span>' : '';
-    return `
-      <button type="button" class="hier-node ${isPatriarch ? 'patriarch' : ''}" data-jump-person="${escapeHtml(uid)}">
-        <span>${formatNameWithLineage(p)}${seal}</span>
-        ${p.ur ? `<div class="urdu urdu-block" style="font-size:0.9rem;color:#451a03;" lang="ur">${escapeHtml(p.ur)}</div>` : ''}
-      </button>
-    `;
-  };
+function renderWelcome() {
+  document.getElementById('storyProgress').textContent = 'Home · Shajra Khandan-e-Saadat';
+  const pText = (n) => (state.shajraPages.find(x => x.page === n)?.text || '');
+  const sections = [
+    {
+      label: '1. Origins & Syeds',
+      html: formatShajraParagraphs([pText(2), pText(3), pText(4).split('This part of our shajra')[0]].join('\n\n'))
+    },
+    {
+      label: '2. Delhi & Amroha',
+      html: formatShajraParagraphs(['This part of our shajra' + (pText(4).split('This part of our shajra')[1] || ''), pText(5)].join('\n\n'))
+    },
+    {
+      label: '3. Bachhraon & Sources',
+      html: formatShajraParagraphs([pText(6), pText(7)].join('\n\n'))
+    },
+    {
+      label: '4. اردو معروضات',
+      html: `
+        <img class="shajra-urdu-scan" src="./shajra-p8-0.png" alt="Urdu Preface Page 8 (Part 1)" />
+        <img class="shajra-urdu-scan" src="./shajra-p8-1.png" alt="Urdu Preface Page 8 (Part 2)" />
+        <img class="shajra-urdu-scan" src="./shajra-p8-2.png" alt="Urdu Preface Page 8 (Part 3)" />
+        <img class="shajra-urdu-scan" src="./shajra-p9-0.png" alt="Urdu Preface Page 9 (Part 1)" />
+        <img class="shajra-urdu-scan" src="./shajra-p9-1.png" alt="Urdu Preface Page 9 (Part 2)" />
+        <img class="shajra-urdu-scan" src="./shajra-p10-0.png" alt="Urdu Preface Page 10" />
+      `
+    }
+  ];
+  const secIdx = Math.max(0, Math.min(sections.length - 1, state.shajraSection || 0));
+  const nextSecIdx = (secIdx + 1) % sections.length;
 
   document.getElementById('storybookPage').innerHTML = `
     <div class="illuminated-book-shell">
@@ -227,22 +242,26 @@ function renderWelcome() {
           ${renderCornerFiligree('tl')}
           ${renderCornerFiligree('bl')}
           <div class="book-inner-frame">
-            <div class="chapter-eyebrow">An Illustrated Family Story</div>
-            <h2 class="chapter-title" style="font-size:1.85rem;text-align:center;">Let’s meet the Jafri family!</h2>
-            <p class="story-sub" style="text-align:center;margin-bottom:6px;">
-              Central Family Trunk · Generations 31–38 (11 People)
-            </p>
-            <button type="button" class="hier-origins-btn" data-open-book="ORIGINS">
-              ↑ Early Origins (Gen 1–30 · 30 People) — Tap to Open
-            </button>
-            <div class="vine-trunk">
-              <div class="vine-stem"></div>
-              ${trunkRows.map((row, idx) => `
-                <div class="hier-row">
-                  ${row.map(uid => renderTrunkBtn(uid)).join('')}
-                </div>
-                ${idx < trunkRows.length - 1 ? '<div class="vine-stem"></div>' : ''}
+            <h2 class="chapter-title" style="font-size:1.75rem;text-align:center;margin-bottom:4px;">Shajra Khandan-e-Saadat</h2>
+            <div class="story-sub" style="text-align:center;font-style:italic;">from Qazi Syed Naimatullah — Nov 2020</div>
+            <div class="shajra-author-pill">Compiled by Afsar Ali Jafri · Delhi, 2 Dec 2020</div>
+
+            <div class="shajra-tabs" role="tablist" aria-label="Shajra Preface Sections">
+              ${sections.map((s, idx) => `
+                <button type="button" class="shajra-tab ${idx === secIdx ? 'active' : ''}" data-shajra-sec="${idx}">
+                  ${escapeHtml(s.label)}
+                </button>
               `).join('')}
+            </div>
+
+            <div class="shajra-scroll-body">
+              ${sections[secIdx].html}
+            </div>
+
+            <div style="margin-top:12px;">
+              <button type="button" class="tap-cta" data-shajra-sec="${nextSecIdx}">
+                ${secIdx < sections.length - 1 ? 'Read Next Section →' : 'Back to Section 1 ↺'}
+              </button>
             </div>
           </div>
         </section>
@@ -251,51 +270,22 @@ function renderWelcome() {
           ${renderCornerFiligree('tr')}
           ${renderCornerFiligree('br')}
           <div class="book-inner-frame">
-            <div class="chapter-eyebrow">Three Main Family Branches</div>
-            <h3 class="chapter-title" style="font-size:1.4rem;text-align:center;margin-bottom:4px;">
-              From Qazi Syed Shair Ali · 38.(37.1)
-            </h3>
-            <p class="story-sub" style="text-align:center;">
-              Choose a branch crest below to explore one family at a time.
-            </p>
-
-            <div class="right-branch-stack">
-              <article class="branch-crest-card ba" data-open-book="A">
-                <div class="crest-shield">${renderShieldCrest('#8b1620')}</div>
-                <div class="crest-portrait">${renderHeritagePortrait('A')}</div>
-                <div class="crest-meta">
-                  <div class="role-label" style="color:#991b1b;">Branch A · 235 People</div>
-                  <h4 class="char-name">${formatNameWithLineage(state.model.individuals['K_39.1'])}</h4>
-                  <div class="char-urdu urdu urdu-block" lang="ur">سید سرفراز علی</div>
-                </div>
-                <button type="button" class="crest-btn ba" data-open-book="A">Family Tree →</button>
-              </article>
-
-              <article class="branch-crest-card bb" data-open-book="B">
-                <div class="crest-shield">${renderShieldCrest('#166534')}</div>
-                <div class="crest-portrait">${renderHeritagePortrait('B')}</div>
-                <div class="crest-meta">
-                  <div class="role-label" style="color:#166534;">Branch B · 189 People</div>
-                  <h4 class="char-name">${formatNameWithLineage(state.model.individuals['K_39.2'])}</h4>
-                  <div class="char-urdu urdu urdu-block" lang="ur">سید اسد علی</div>
-                </div>
-                <button type="button" class="crest-btn bb" data-open-book="B">Family Tree →</button>
-              </article>
-
-              <article class="branch-crest-card bc" data-open-book="C">
-                <div class="crest-shield">${renderShieldCrest('#b46914')}</div>
-                <div class="crest-portrait">${renderHeritagePortrait('C')}</div>
-                <div class="crest-meta">
-                  <div class="role-label" style="color:#92400e;">Branch C · 1 Person</div>
-                  <h4 class="char-name">${formatNameWithLineage(state.model.individuals['K_39.3'])}</h4>
-                  <div class="char-urdu urdu urdu-block" lang="ur">علم النساء</div>
-                </div>
-                <button type="button" class="crest-btn bc" data-open-book="C">Family Tree →</button>
-              </article>
+            <div class="shajra-photo-frame">
+              <img src="./shajra-p5-0.png" alt="Syed Rafiq Ali & Syed Zahoor Ali — Historical Photograph from Shajra Document" />
+              <div class="shajra-photo-caption">Syed Rafiq Ali &amp; Syed Zahoor Ali (Exact Photograph from Shajra Document)</div>
             </div>
 
-            <div class="book-spread-hint">
-              Tap any ancestor plaque on the left or any branch crest above to turn the page into their story.
+            <div class="home-tree-gateway">
+              <h3 class="chapter-title" style="font-size:1.35rem;text-align:center;margin:0;">Enter the Interactive Family Tree</h3>
+              <button type="button" class="tap-cta" style="padding:10px 22px;font-size:0.88rem;" data-open-book="TRUNK">
+                Central Trunk (Gen 31–38) →
+              </button>
+              <div class="home-branch-row">
+                <button type="button" class="home-branch-btn" data-open-book="A">Branch A · 235</button>
+                <button type="button" class="home-branch-btn" data-open-book="B">Branch B · 189</button>
+                <button type="button" class="home-branch-btn" data-open-book="C">Branch C · 1</button>
+                <button type="button" class="home-branch-btn" data-open-book="ORIGINS">Origins (1–30)</button>
+              </div>
             </div>
           </div>
         </section>
@@ -613,8 +603,12 @@ function buildBookOrders() {
 }
 
 async function init() {
-  const resp = await fetch('./storybook-model.json');
+  const [resp, shajraResp] = await Promise.all([
+    fetch('./storybook-model.json'),
+    fetch('./shajra-preface.json')
+  ]);
   state.model = await resp.json();
+  state.shajraPages = await shajraResp.json();
 
   for (const [mid, m] of Object.entries(state.model.marriages)) {
     if (m.partner1Uid) {
@@ -651,6 +645,12 @@ async function init() {
   renderWelcome();
 
   document.body.addEventListener('click', (e) => {
+    const shajraBtn = e.target.closest('[data-shajra-sec]');
+    if (shajraBtn) {
+      state.shajraSection = Number(shajraBtn.dataset.shajraSec) || 0;
+      renderWelcome();
+      return;
+    }
     const bookBtn = e.target.closest('[data-open-book]');
     if (bookBtn) {
       openBook(bookBtn.dataset.openBook);
