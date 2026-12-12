@@ -12,12 +12,13 @@ const state = {
 };
 
 const BOOKS = [
-  { id: 'WELCOME', label: 'Home (Shajra Preface)', rootUid: null, desc: 'Shajra Khandan-e-Saadat' },
-  { id: 'ORIGINS', label: '1. Origins (30)', rootUid: 'G1', desc: 'Where the Jafri family began' },
-  { id: 'TRUNK', label: '2. Central Trunk (11)', rootUid: 'K_31', desc: 'From Qazi Syed Ibraheem to Qazi Syed Shair Ali' },
-  { id: 'A', label: '3. Branch A (235)', rootUid: 'K_39.1', desc: 'Syed Sarfaraz Ali’s family' },
-  { id: 'B', label: '4. Branch B (189)', rootUid: 'K_39.2', desc: 'Syed Asad Ali’s family' },
-  { id: 'C', label: '5. Branch C (1)', rootUid: 'K_39.3', desc: 'Aleemun-nisa’s story' }
+  { id: 'WELCOME', cls: 'tab-welcome', label: 'Home (Shajra Preface)', rootUid: null, desc: 'Shajra Khandan-e-Saadat' },
+  { id: 'ORIGINS', cls: 'tab-origins', label: 'Hazrat Ali to Syed Naimatullah', rootUid: 'G1', desc: 'Generations 1–30' },
+  { id: 'TRUNK_1', cls: 'tab-trunk1', label: 'Qazi Syed Ibraheem to Qazi Syed Hafeez Ali', rootUid: 'K_31', desc: 'Generations 31–35' },
+  { id: 'TRUNK_2', cls: 'tab-trunk2', label: 'Qazi Syed Hafeez Ali to Qazi Syed Shair Ali', rootUid: 'K_35', desc: 'Generations 35–38' },
+  { id: 'A', cls: 'tab-a', label: 'Syed Sarfaraz Ali (A)', rootUid: 'K_39.1', desc: 'Branch A · 235 People' },
+  { id: 'B', cls: 'tab-b', label: 'Syed Asad Ali (B)', rootUid: 'K_39.2', desc: 'Branch B · 189 People' },
+  { id: 'C', cls: 'tab-c', label: 'Aleemun-nisa (C)', rootUid: 'K_39.3', desc: 'Branch C · 1 Person' }
 ];
 
 function escapeHtml(s) {
@@ -277,14 +278,13 @@ function renderWelcome() {
 
             <div class="home-tree-gateway">
               <h3 class="chapter-title" style="font-size:1.35rem;text-align:center;margin:0;">Enter the Interactive Family Tree</h3>
-              <button type="button" class="tap-cta" style="padding:10px 22px;font-size:0.88rem;" data-open-book="TRUNK">
-                Central Trunk (Gen 31–38) →
-              </button>
               <div class="home-branch-row">
-                <button type="button" class="home-branch-btn" data-open-book="A">Branch A · 235</button>
-                <button type="button" class="home-branch-btn" data-open-book="B">Branch B · 189</button>
-                <button type="button" class="home-branch-btn" data-open-book="C">Branch C · 1</button>
-                <button type="button" class="home-branch-btn" data-open-book="ORIGINS">Origins (1–30)</button>
+                <button type="button" class="journey-dot tab-origins" data-open-book="ORIGINS">Hazrat Ali to Syed Naimatullah</button>
+                <button type="button" class="journey-dot tab-trunk1" data-open-book="TRUNK_1">Qazi Syed Ibraheem to Qazi Syed Hafeez Ali</button>
+                <button type="button" class="journey-dot tab-trunk2" data-open-book="TRUNK_2">Qazi Syed Hafeez Ali to Qazi Syed Shair Ali</button>
+                <button type="button" class="journey-dot tab-a" data-open-book="A">Syed Sarfaraz Ali (A)</button>
+                <button type="button" class="journey-dot tab-b" data-open-book="B">Syed Asad Ali (B)</button>
+                <button type="button" class="journey-dot tab-c" data-open-book="C">Aleemun-nisa (C)</button>
               </div>
             </div>
           </div>
@@ -525,7 +525,7 @@ function renderFamilyPage() {
 
 function renderBookTabs() {
   document.getElementById('bookTabs').innerHTML = BOOKS.map(b => `
-    <button type="button" class="journey-dot ${state.activeBook === b.id ? 'active' : ''}" data-open-book="${b.id}">
+    <button type="button" class="journey-dot ${b.cls || ''} ${state.activeBook === b.id ? 'active' : ''}" data-open-book="${b.id}">
       ${escapeHtml(b.label)}
     </button>
   `).join('');
@@ -556,7 +556,13 @@ function jumpToPerson(uid) {
   const p = state.model.individuals[uid];
   if (!p) return;
   // Switch book tab to match person's branch
-  const bMap = { 'Origins': 'ORIGINS', 'Central Trunk': 'TRUNK', 'Branch A': 'A', 'Branch B': 'B', 'Branch C': 'C' };
+  const bMap = {
+    'Origins': 'ORIGINS',
+    'Central Trunk': (p.generation && p.generation >= 35) ? 'TRUNK_2' : 'TRUNK_1',
+    'Branch A': 'A',
+    'Branch B': 'B',
+    'Branch C': 'C'
+  };
   const targetBook = bMap[p.originBranch] || state.activeBook;
   if (targetBook && targetBook !== 'WELCOME') state.activeBook = targetBook;
   renderBookTabs();
@@ -574,7 +580,7 @@ function jumpToPerson(uid) {
 }
 
 function buildBookOrders() {
-  const roots = { ORIGINS: 'G1', TRUNK: 'K_31', A: 'K_39.1', B: 'K_39.2', C: 'K_39.3' };
+  const roots = { ORIGINS: 'G1', TRUNK_1: 'K_31', TRUNK_2: 'K_35', A: 'K_39.1', B: 'K_39.2', C: 'K_39.3' };
   for (const [bookId, rootUid] of Object.entries(roots)) {
     const order = [];
     const seenM = new Set();
@@ -587,7 +593,8 @@ function buildBookOrders() {
       const p = state.model.individuals[u];
       if (!p) continue;
       if (bookId === 'ORIGINS' && p.generation > 30) continue;
-      if (bookId === 'TRUNK' && (p.generation < 31 || p.generation > 38)) continue;
+      if (bookId === 'TRUNK_1' && (p.generation < 31 || p.generation > 34)) continue;
+      if (bookId === 'TRUNK_2' && (p.generation < 35 || p.generation > 38)) continue;
 
       const mids = state.marriagesByPerson.get(u) || [];
       for (const mid of mids) {
