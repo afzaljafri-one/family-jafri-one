@@ -3,7 +3,7 @@ import path from 'path';
 
 const ROOT = '/Users/afzaljafri/.gemini/antigravity/scratch/family-jafri-one';
 const MODEL_PATH = path.join(ROOT, 'storybook-model.json');
-const ASSET_VER = '20261213n';
+const ASSET_VER = '20261213o';
 
 const model = JSON.parse(fs.readFileSync(MODEL_PATH, 'utf8'));
 
@@ -101,6 +101,40 @@ for (const p of canonicalList) {
     .map(x => `<li><a href="../../p/${escapeHtml(x.slug)}/">${escapeHtml(x.name)}${x.lineageId ? ` · ${escapeHtml(x.lineageId)}` : ''}</a></li>`)
     .join('');
 
+  const parentObjs = [father, mother, canonParent]
+    .filter((x, i, arr) => x && arr.findIndex(y => y?.uid === x.uid) === i);
+  const childObjs = ms
+    .flatMap(m => m.childrenUids.map(cid => model.individuals[cid]))
+    .filter(Boolean);
+  const personLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: p.name,
+    ...(p.ur ? { alternateName: p.ur } : {}),
+    ...(p.lineageId ? { identifier: p.lineageId } : {}),
+    url: canonUrl,
+    description: desc,
+    isPartOf: {
+      '@type': 'WebSite',
+      name: 'Shajra Khandan-e-Saadat (The Jafri Family Tree)',
+      url: 'https://family.jafri.one/'
+    }
+  };
+  if (parentObjs.length) {
+    personLd.parent = parentObjs.map(x => ({
+      '@type': 'Person',
+      name: x.name,
+      ...(x.slug ? { url: `https://family.jafri.one/p/${x.slug}/` } : {})
+    }));
+  }
+  if (childObjs.length) {
+    personLd.children = childObjs.map(x => ({
+      '@type': 'Person',
+      name: x.name,
+      ...(x.slug ? { url: `https://family.jafri.one/p/${x.slug}/` } : {})
+    }));
+  }
+
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -122,6 +156,7 @@ for (const p of canonicalList) {
   <meta property="og:description" content="${escapeHtml(desc)}" />
   <meta property="og:url" content="${escapeHtml(canonUrl)}" />
   <meta property="og:image" content="https://family.jafri.one/logo.png" />
+  <script type="application/ld+json">${JSON.stringify(personLd).replace(/</g, '\\u003c')}</script>
   <link rel="icon" type="image/x-icon" href="../../favicon.ico?v=${ASSET_VER}" />
   <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png?v=${ASSET_VER}" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../favicon-192x192.png?v=${ASSET_VER}" />
@@ -230,6 +265,24 @@ ${urls.join('\n')}
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemap);
 
 const robots = `User-agent: *
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
 Allow: /
 
 Sitemap: https://family.jafri.one/sitemap.xml
