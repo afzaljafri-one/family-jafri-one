@@ -3,7 +3,7 @@ import path from 'path';
 
 const ROOT = '/Users/afzaljafri/.gemini/antigravity/scratch/family-jafri-one';
 const MODEL_PATH = path.join(ROOT, 'storybook-model.json');
-const ASSET_VER = '20261213s';
+const ASSET_VER = '20261213t';
 
 const model = JSON.parse(fs.readFileSync(MODEL_PATH, 'utf8'));
 

@@ -50,6 +50,7 @@ export async function signInAdmin(adminId, password) {
   }
   const session = {
     access_token: data.access_token,
+    refresh_token: data.refresh_token || null,
     email: data.user?.email || email,
     expires_at: Math.floor(Date.now() / 1000) + (data.expires_in || 3600)
   };
@@ -57,6 +58,30 @@ export async function signInAdmin(adminId, password) {
 
   // Record login audit in Supabase + fire login email alert (non-blocking)
   logAdminLogin(session).catch(() => {});
+  return session;
+}
+
+async function ensureValidSession(session) {
+  if (!session?.access_token) throw new Error('Admin session expired — please Logout and log in again.');
+  if (!session.expires_at || Date.now() / 1000 < session.expires_at - 60) return session;
+  if (!session.refresh_token) {
+    clearSession();
+    throw new Error('Admin session expired — please click Logout and log in again.');
+  }
+  const resp = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=refresh_token`, {
+    method: 'POST',
+    headers: { apikey: SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ refresh_token: session.refresh_token })
+  });
+  const data = await resp.json().catch(() => ({}));
+  if (!resp.ok || !data.access_token) {
+    clearSession();
+    throw new Error('Admin session expired — please click Logout and log in again.');
+  }
+  session.access_token = data.access_token;
+  session.refresh_token = data.refresh_token || session.refresh_token;
+  session.expires_at = Math.floor(Date.now() / 1000) + (data.expires_in || 3600);
+  localStorage.setItem(SESSION_KEY, JSON.stringify(session));
   return session;
 }
 
@@ -107,6 +132,7 @@ export async function fetchLiveAdditions() {
 }
 
 export async function insertSpouse(session, payload) {
+  session = await ensureValidSession(session);
   const resp = await fetch(`${SUPABASE_URL}/rest/v1/added_spouses`, {
     method: 'POST',
     headers: {
@@ -132,6 +158,7 @@ export async function insertSpouse(session, payload) {
 }
 
 export async function insertChild(session, payload) {
+  session = await ensureValidSession(session);
   const resp = await fetch(`${SUPABASE_URL}/rest/v1/added_children`, {
     method: 'POST',
     headers: {
@@ -186,6 +213,7 @@ function resizeImageToJpegBlob(file, maxSize = 480) {
 }
 
 export async function uploadMemberPhoto(session, memberUid, file) {
+  session = await ensureValidSession(session);
   if (!file || !/^image\/(jpeg|png|webp)$/i.test(file.type)) {
     throw new Error('Please choose a JPG, PNG, or WebP image.');
   }

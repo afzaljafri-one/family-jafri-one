@@ -7,8 +7,8 @@ import {
   insertSpouse,
   insertChild,
   uploadMemberPhoto
-} from './admin.js?v=20261213b';
-import { t, detectInitialLang, saveLang, autoHindiName } from './i18n.js?v=20261213s';
+} from './admin.js?v=20261213t';
+import { t, detectInitialLang, saveLang, autoHindiName } from './i18n.js?v=20261213t';
 
 function gaEvent(name, params = {}) {
   try {
