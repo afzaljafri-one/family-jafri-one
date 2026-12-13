@@ -1373,7 +1373,7 @@ function scheduleWhatsAppPopup() {
       <div class="wa-modal" role="dialog" aria-modal="true" aria-label="Share family photos on WhatsApp">
         <button type="button" class="wa-close-btn" data-close-wa="1" aria-label="Close">&times;</button>
         <div class="wa-logo-ring">
-          <img src="${ASSET_ROOT}logo.png" alt="Shajra Khandan-e-Saadat Logo" />
+          <img src="${ASSET_ROOT}logo.png?v=20261213i" alt="Shajra Khandan-e-Saadat Logo" />
         </div>
         <h3>${escapeHtml(t(L, 'waTitle'))}</h3>
         <p>${escapeHtml(t(L, 'waBody'))}</p>
