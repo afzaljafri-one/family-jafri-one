@@ -948,6 +948,21 @@ function renderAdminBar() {
   `;
 }
 
+function getSearchSubtitle(p) {
+  const p1 = getDirectParent(p);
+  const p2 = getDirectParent(p1);
+  if (p1 && p2) return `Parent: ${p1.name} · Grandparent: ${p2.name}`;
+  if (p1) return `Parent: ${p1.name}`;
+  if (!p.isCanonical) {
+    const mids = state.marriagesByPerson.get(p.uid) || [];
+    const m = mids.length ? state.model.marriages[mids[0]] : null;
+    const sp = m ? state.model.individuals[m.partner1Uid === p.uid ? m.partner2Uid : m.partner1Uid] : null;
+    const bits = [p.parentsText || '', sp ? `Spouse of ${sp.name}` : ''].filter(Boolean);
+    if (bits.length) return bits.join(' · ');
+  }
+  return p.originBranch;
+}
+
 function openAdminModal(mode) {
   const existing = document.querySelector('.admin-modal-backdrop');
   if (existing) existing.remove();
@@ -1060,21 +1075,6 @@ function openAdminModal(mode) {
       </div>
     `;
     document.body.appendChild(wrap);
-
-function getSearchSubtitle(p) {
-  const p1 = getDirectParent(p);
-  const p2 = getDirectParent(p1);
-  if (p1 && p2) return `Parent: ${p1.name} · Grandparent: ${p2.name}`;
-  if (p1) return `Parent: ${p1.name}`;
-  if (!p.isCanonical) {
-    const mids = state.marriagesByPerson.get(p.uid) || [];
-    const m = mids.length ? state.model.marriages[mids[0]] : null;
-    const sp = m ? state.model.individuals[m.partner1Uid === p.uid ? m.partner2Uid : m.partner1Uid] : null;
-    const bits = [p.parentsText || '', sp ? `Spouse of ${sp.name}` : ''].filter(Boolean);
-    if (bits.length) return bits.join(' · ');
-  }
-  return p.originBranch;
-}
 
     const mInp = wrap.querySelector('#admMemberSearch');
     const mHid = wrap.querySelector('#admMemberUid');
