@@ -999,6 +999,21 @@ function openAdminModal(mode) {
     `;
     document.body.appendChild(wrap);
 
+function getSearchSubtitle(p) {
+  const p1 = getDirectParent(p);
+  const p2 = getDirectParent(p1);
+  if (p1 && p2) return `Parent: ${p1.name} · Grandparent: ${p2.name}`;
+  if (p1) return `Parent: ${p1.name}`;
+  if (!p.isCanonical) {
+    const mids = state.marriagesByPerson.get(p.uid) || [];
+    const m = mids.length ? state.model.marriages[mids[0]] : null;
+    const sp = m ? state.model.individuals[m.partner1Uid === p.uid ? m.partner2Uid : m.partner1Uid] : null;
+    const bits = [p.parentsText || '', sp ? `Spouse of ${sp.name}` : ''].filter(Boolean);
+    if (bits.length) return bits.join(' · ');
+  }
+  return p.originBranch;
+}
+
     const mInp = wrap.querySelector('#admMemberSearch');
     const mHid = wrap.querySelector('#admMemberUid');
     const mDrop = wrap.querySelector('#admMemberDrop');
@@ -1006,8 +1021,17 @@ function openAdminModal(mode) {
       const q = mInp.value.trim().toLowerCase();
       mHid.value = '';
       if (!q) { mDrop.hidden = true; return; }
-      const hits = Object.values(state.model.individuals).filter(p => p.name.toLowerCase().includes(q)).slice(0, 10);
-      mDrop.innerHTML = hits.map(p => `<button type="button" class="search-item" data-pick-uid="${escapeHtml(p.uid)}" data-pick-name="${escapeHtml(p.name)}"><strong>${escapeHtml(p.name)}</strong>${p.lineageId ? ` · ${escapeHtml(p.lineageId)}` : ''}</button>`).join('') || '<div class="search-item">No match</div>';
+      const hits = Object.values(state.model.individuals).filter(p =>
+        p.name.toLowerCase().includes(q)
+        || (p.ur && p.ur.includes(q))
+        || (p.lineageId && p.lineageId.toLowerCase().includes(q))
+      ).slice(0, 20);
+      mDrop.innerHTML = hits.map(p => `
+        <button type="button" class="search-item" data-pick-uid="${escapeHtml(p.uid)}" data-pick-name="${escapeHtml(p.name)}">
+          <strong>${state.pakistanUids.has(p.uid) ? '🇵🇰 ' : ''}${escapeHtml(p.name)}</strong>${p.lineageId ? ` <span class="lineage-num">· ${escapeHtml(p.lineageId)}</span>` : ''}
+          <div style="font-size:0.74rem;color:#6b4423;margin-top:2px;">${escapeHtml(getSearchSubtitle(p))}</div>
+        </button>
+      `).join('') || '<div class="search-item">No match</div>';
       mDrop.hidden = false;
     });
     mDrop.addEventListener('click', (ev) => {
@@ -1177,21 +1201,6 @@ async function init() {
       || (p.ur && p.ur.includes(q))
       || (p.lineageId && p.lineageId.toLowerCase().includes(q))
     ).slice(0, 20);
-
-    const getSearchSubtitle = (p) => {
-      const p1 = getDirectParent(p);
-      const p2 = getDirectParent(p1);
-      if (p1 && p2) return `Parent: ${p1.name} · Grandparent: ${p2.name}`;
-      if (p1) return `Parent: ${p1.name}`;
-      if (!p.isCanonical) {
-        const mids = state.marriagesByPerson.get(p.uid) || [];
-        const m = mids.length ? state.model.marriages[mids[0]] : null;
-        const sp = m ? state.model.individuals[m.partner1Uid === p.uid ? m.partner2Uid : m.partner1Uid] : null;
-        const bits = [p.parentsText || '', sp ? `Spouse of ${sp.name}` : ''].filter(Boolean);
-        if (bits.length) return bits.join(' · ');
-      }
-      return p.originBranch;
-    };
 
     sDrop.innerHTML = hits.map(p => `
       <button type="button" class="search-item" data-search-uid="${escapeHtml(p.uid)}">
