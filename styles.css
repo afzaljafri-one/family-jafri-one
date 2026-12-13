@@ -20,7 +20,19 @@ html, body {
   background: radial-gradient(circle at top, #f7f9fc 0%, var(--parchment-outer) 100%);
   color: var(--ink);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+/* Sticky / Frozen Top Chrome (Header + WhatsApp Bar + Branch Tabs) */
+.sticky-top-shell {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(234, 237, 243, 0.97);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding-bottom: 8px;
+  box-shadow: 0 4px 16px rgba(9, 23, 46, 0.12);
 }
 
 .urdu {
@@ -1532,6 +1544,9 @@ body.lang-ur .wa-flow-top { padding-right: 0; padding-left: 28px; }
     font-size: 0.7rem;
   }
 
+  .sticky-top-shell {
+    padding-bottom: 6px;
+  }
   /* Slim WhatsApp callout bar on mobile */
   .wa-callout-wrap {
     margin: 8px auto 0;
