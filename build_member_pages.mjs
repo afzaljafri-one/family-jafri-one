@@ -3,7 +3,7 @@ import path from 'path';
 
 const ROOT = '/Users/afzaljafri/.gemini/antigravity/scratch/family-jafri-one';
 const MODEL_PATH = path.join(ROOT, 'storybook-model.json');
-const ASSET_VER = '20261213m';
+const ASSET_VER = '20261213n';
 
 const model = JSON.parse(fs.readFileSync(MODEL_PATH, 'utf8'));
 
@@ -107,6 +107,14 @@ for (const p of canonicalList) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escapeHtml(fullTitle)}</title>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QC8R8PTHRX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-QC8R8PTHRX');
+  </script>
   <meta name="description" content="${escapeHtml(desc)}" />
   <link rel="canonical" href="${escapeHtml(canonUrl)}" />
   <meta property="og:type" content="profile" />

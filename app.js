@@ -8,7 +8,23 @@ import {
   insertChild,
   uploadMemberPhoto
 } from './admin.js?v=20261213b';
-import { t, detectInitialLang, saveLang, autoHindiName } from './i18n.js?v=20261213m';
+import { t, detectInitialLang, saveLang, autoHindiName } from './i18n.js?v=20261213n';
+
+function gaEvent(name, params = {}) {
+  try {
+    if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+      window.gtag('event', name, params);
+    }
+  } catch {}
+}
+
+function gaPageView(pagePath, pageTitle) {
+  gaEvent('page_view', {
+    page_path: pagePath,
+    page_title: pageTitle,
+    page_location: (typeof location !== 'undefined' ? location.href : '')
+  });
+}
 
 const BASE_PATH = (typeof window !== 'undefined' && window.__BASE_PATH__) ? window.__BASE_PATH__ : './';
 const ASSET_ROOT = (typeof location !== 'undefined' && (location.protocol === 'https:' || location.protocol === 'http:')) ? '/' : BASE_PATH;
@@ -97,7 +113,10 @@ function applyLanguageChrome() {
 function setLanguage(lang, persist = true) {
   const next = (lang === 'hi' || lang === 'ur') ? lang : 'en';
   state.lang = next;
-  if (persist) saveLang(next);
+  if (persist) {
+    saveLang(next);
+    gaEvent('language_change', { language: next });
+  }
   applyLanguageChrome();
   renderBookTabs();
   if (state.activeBook === 'WELCOME') renderWelcome();
@@ -774,7 +793,10 @@ function jumpToPerson(uid, opts = { pushUrl: true }) {
   }
   if (opts.pushUrl && p.slug && typeof history !== 'undefined') {
     const targetPath = new URL(`${BASE_PATH}p/${p.slug}/`, location.href).pathname;
-    if (location.pathname !== targetPath) history.pushState({ uid: p.uid }, '', targetPath);
+    if (location.pathname !== targetPath) {
+      history.pushState({ uid: p.uid }, '', targetPath);
+      gaPageView(targetPath, `${p.name}${p.lineageId ? ` · ${p.lineageId}` : ''} — Shajra Khandan-e-Saadat`);
+    }
     document.title = `${p.name}${p.lineageId ? ` · ${p.lineageId}` : ''} — Shajra Khandan-e-Saadat`;
   }
   renderFamilyPage();
@@ -1383,6 +1405,7 @@ function buildWhatsAppMessage(updateType, person) {
 }
 
 function openWhatsAppFlowModal() {
+  gaEvent('whatsapp_flow_open', { language: state.lang });
   document.getElementById('waFlowBackdrop')?.remove();
   const L = state.lang;
   const TYPES = [
@@ -1476,6 +1499,10 @@ function openWhatsAppFlowModal() {
   };
 
   wrap.addEventListener('click', (e) => {
+    const sendLink = e.target.closest('a.wa-cta-btn:not(.disabled)');
+    if (sendLink && chosenPerson) {
+      gaEvent('whatsapp_send_click', { update_type: chosenType || 'photo', language: state.lang });
+    }
     if (e.target === wrap || e.target.closest('[data-close-waflow]')) {
       wrap.remove();
       return;
@@ -1483,6 +1510,7 @@ function openWhatsAppFlowModal() {
     const typeBtn = e.target.closest('[data-wa-type]');
     if (typeBtn) {
       chosenType = typeBtn.dataset.waType;
+      gaEvent('whatsapp_type_selected', { update_type: chosenType });
       step = 2;
       renderModal();
       return;
