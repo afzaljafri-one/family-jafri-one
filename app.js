@@ -730,6 +730,72 @@ function buildBookOrders() {
   }
 }
 
+function autoUrduName(englishName) {
+  const dict = {
+    syed: 'سید', syeda: 'سیدہ', qazi: 'قاضی', qauzi: 'قاضی', haji: 'حاجی', maulvi: 'مولوی', maulana: 'مولانا',
+    ali: 'علی', jafri: 'جعفری', jaufri: 'جعفری', khan: 'خان', siddiqui: 'صدیقی', qureshi: 'قریشی', farooqui: 'فاروقی',
+    mohammad: 'محمد', muhammad: 'محمد', mohd: 'محمد', ahmad: 'احمد', ahmed: 'احمد', hussain: 'حسین', husain: 'حسین',
+    hasan: 'حسن', fatima: 'فاطمہ', khatoon: 'خاتون', begum: 'بیگم', bano: 'بانو', jahan: 'جہاں', ara: 'آرہ',
+    jamal: 'جمال', hamza: 'حمزہ', zainab: 'زینب', ayesha: 'عائشہ', aaisha: 'عائشہ', sana: 'ثنا', uzma: 'عظمیٰ',
+    afzal: 'افضل', afsar: 'افسر', rehan: 'ریحان', perveen: 'پروین', parveen: 'پروین', akif: 'عاکف', atique: 'عتیق',
+    haaziq: 'حاذق', aaira: 'عائرہ', izyaan: 'اذیان', zia: 'ضیا', azhar: 'اظہر', asad: 'اسد', sarfaraz: 'سرفراز',
+    shair: 'شیر', ibraheem: 'ابراہیم', ibrahim: 'ابراہیم', hafeez: 'حفیظ', rafiq: 'رفیق', ashiq: 'عاشق',
+    shafiq: 'شفیق', laiq: 'لائق', shaiq: 'شائق', murtaza: 'مرتضیٰ', irtaza: 'ارتضیٰ', istifa: 'استفا',
+    iqbal: 'اقبال', kaneez: 'کنیز', shamim: 'شمیم', noor: 'نور', zahoor: 'ظہور', aftab: 'آفتاب', anwar: 'انور',
+    umar: 'عمر', usman: 'عثمان', bilal: 'بلال', tariq: 'طارق', faisal: 'فیصل', zoya: 'زویا', zara: 'زارا',
+    maya: 'مایہ', sara: 'سارہ', inaya: 'عنایہ', ayaan: 'ایان', areeb: 'اریب', reem: 'ریم'
+  };
+  if (state.model?.individuals) {
+    for (const ind of Object.values(state.model.individuals)) {
+      if (!ind.isCanonical || !ind.name || !ind.ur) continue;
+      const eParts = ind.name.replace(/^\d+\.\s*/, '').trim().split(/\s+/);
+      const uParts = ind.ur.trim().split(/\s+/);
+      if (eParts.length === uParts.length) {
+        for (let i = 0; i < eParts.length; i++) {
+          const k = eParts[i].toLowerCase().replace(/[^a-z]/g, '');
+          if (k && !dict[k]) dict[k] = uParts[i];
+        }
+      }
+    }
+  }
+  const translitWord = (w) => {
+    const clean = w.toLowerCase().replace(/[^a-z]/g, '');
+    if (!clean) return '';
+    if (dict[clean]) return dict[clean];
+    const digraphs = [
+      ['kh', 'خ'], ['sh', 'ش'], ['ch', 'چ'], ['gh', 'غ'], ['ph', 'ف'],
+      ['th', 'تھ'], ['dh', 'دھ'], ['bh', 'بھ'], ['jh', 'جھ'], ['zh', 'ژ'],
+      ['aa', 'ا'], ['ee', 'ی'], ['ii', 'ی'], ['oo', 'و'], ['uu', 'و'], ['ai', 'ی']
+    ];
+    const singles = {
+      a: 'ا', b: 'ب', c: 'ک', d: 'د', e: 'ی', f: 'ف', g: 'گ', h: 'ہ', i: 'ی',
+      j: 'ج', k: 'ک', l: 'ل', m: 'م', n: 'ن', o: 'و', p: 'پ', q: 'ق', r: 'ر',
+      s: 'س', t: 'ت', u: 'و', v: 'و', w: 'و', x: 'کس', y: 'ی', z: 'ز'
+    };
+    let out = '';
+    let i = 0;
+    while (i < clean.length) {
+      const two = clean.slice(i, i + 2);
+      const dm = digraphs.find(d => d[0] === two);
+      if (dm) {
+        out += dm[1];
+        i += 2;
+      } else {
+        const ch = clean[i];
+        if (i > 0 && i < clean.length - 1 && (ch === 'a' || ch === 'e' || ch === 'i' || ch === 'u')) {
+          if (ch === 'i' || ch === 'e') out += 'ی';
+          else if (ch === 'u') out += 'و';
+        } else {
+          out += singles[ch] || '';
+        }
+        i += 1;
+      }
+    }
+    return out;
+  };
+  return String(englishName || '').trim().split(/\s+/).map(translitWord).filter(Boolean).join(' ');
+}
+
 function rebuildDerivedState(additions = { spouses: [], children: [], photos: [] }) {
   state.model = JSON.parse(JSON.stringify(state.baseModelRaw));
   state.marriagesByPerson = new Map();
@@ -760,7 +826,7 @@ function rebuildDerivedState(additions = { spouses: [], children: [], photos: []
       isCanonical: false,
       lineageId: '',
       name: row.spouse_name,
-      ur: '',
+      ur: autoUrduName(row.spouse_name),
       gender: row.spouse_gender || (member.gender === 'female' ? 'male' : 'female'),
       generation: member.generation,
       originBranch: 'External',
@@ -817,7 +883,7 @@ function rebuildDerivedState(additions = { spouses: [], children: [], photos: []
       isCanonical: true,
       lineageId: row.birth_date ? `Born ${row.birth_date}` : 'New Generation',
       name: row.child_name,
-      ur: row.child_urdu || '',
+      ur: row.child_urdu || autoUrduName(row.child_name),
       gender: row.gender || 'male',
       generation: (par.generation || 44) + 1,
       originBranch: par.originBranch || 'Branch A',
@@ -960,10 +1026,6 @@ function openAdminModal(mode) {
         <input type="text" id="admChildName" required placeholder="e.g. Hamza Ali Jafri" />
       </div>
       <div class="admin-field">
-        <label for="admChildUrdu">Urdu Name (Optional)</label>
-        <input type="text" id="admChildUrdu" placeholder="حمزہ علی جعفری" />
-      </div>
-      <div class="admin-field">
         <label for="admChildGender">Gender</label>
         <select id="admChildGender"><option value="male">Boy (Male)</option><option value="female">Girl (Female)</option></select>
       </div>
@@ -1063,11 +1125,12 @@ function getSearchSubtitle(p) {
             spouse_location: wrap.querySelector('#admSpouseLoc').value
           });
         } else if (mode === 'child') {
+          const childNameVal = wrap.querySelector('#admChildName').value;
           await insertChild(state.adminSession, {
             parent_uid: targetUid,
             marriage_ref: state.activeMarriageId || null,
-            child_name: wrap.querySelector('#admChildName').value,
-            child_urdu: wrap.querySelector('#admChildUrdu').value,
+            child_name: childNameVal,
+            child_urdu: autoUrduName(childNameVal),
             gender: wrap.querySelector('#admChildGender').value,
             birth_date: wrap.querySelector('#admChildDob').value
           });
