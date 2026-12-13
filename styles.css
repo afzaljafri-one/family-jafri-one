@@ -1127,6 +1127,83 @@ body.hide-urdu .urdu-block {
 .admin-msg.ok { color: #166534; }
 .admin-modal-btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
 
+/* 30-Second WhatsApp Contribution Pop-Up */
+.wa-modal {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background: #fdfbf6;
+  border: 2.5px solid var(--gold);
+  border-top: 6px solid var(--burgundy-deep);
+  border-radius: 20px;
+  padding: 28px 26px 24px;
+  text-align: center;
+  box-shadow: 0 24px 58px rgba(9, 23, 46, 0.42);
+  color: var(--ink);
+}
+.wa-close-btn {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  background: none;
+  border: none;
+  font-size: 1.45rem;
+  line-height: 1;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.wa-close-btn:hover { color: var(--burgundy-deep); }
+.wa-logo-ring {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2.5px solid var(--gold);
+  box-shadow: 0 4px 14px rgba(9, 23, 46, 0.2);
+}
+.wa-logo-ring img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wa-modal h3 {
+  margin: 0 0 8px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.55rem;
+  color: var(--burgundy-deep);
+}
+.wa-modal p {
+  margin: 0 0 18px;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.wa-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #25d366 0%, #1da851 100%);
+  color: #ffffff;
+  font-size: 0.96rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(29, 168, 81, 0.35);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.wa-cta-btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+.wa-later-btn {
+  display: block;
+  margin: 12px auto 0;
+  background: none;
+  border: none;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
 @media (max-width: 768px) {
   .storybook-header { padding: 10px 12px; }
   .book-title { font-size: 1.1rem; }

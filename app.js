@@ -1282,4 +1282,46 @@ async function init() {
   });
 }
 
+function scheduleWhatsAppPopup() {
+  if (typeof sessionStorage === 'undefined') return;
+  if (sessionStorage.getItem('jafri_wa_popup_seen') === '1') return;
+  setTimeout(() => {
+    if (state.adminSession) return;
+    if (document.querySelector('.admin-modal-backdrop')) return;
+    if (sessionStorage.getItem('jafri_wa_popup_seen') === '1') return;
+    sessionStorage.setItem('jafri_wa_popup_seen', '1');
+
+    const msg = encodeURIComponent('Assalam-o-Alaikum, I would like to share a family photo / update for Shajra Khandan-e-Saadat.');
+    const waUrl = `https://wa.me/918777786086?text=${msg}`;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'admin-modal-backdrop';
+    wrap.setAttribute('id', 'waPopupBackdrop');
+    wrap.innerHTML = `
+      <div class="wa-modal" role="dialog" aria-modal="true" aria-label="Share family photos on WhatsApp">
+        <button type="button" class="wa-close-btn" data-close-wa="1" aria-label="Close">&times;</button>
+        <div class="wa-logo-ring">
+          <img src="${BASE_PATH}logo.png" alt="Shajra Khandan-e-Saadat Logo" />
+        </div>
+        <h3>Help Us Grow Our Family Tree!</h3>
+        <p>Do you have your family photos or want to get anything updated? Please send us a message on WhatsApp.</p>
+        <a href="${waUrl}" target="_blank" rel="noopener" class="wa-cta-btn" data-close-wa="1">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.12c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.95-.31-1.63-.61-2.86-1.24-4.73-4.12-4.87-4.31-.14-.19-1.16-1.55-1.16-2.95s.73-2.09.99-2.38c.26-.28.57-.35.76-.35.19 0 .38 0 .54.01.17.01.4-.07.63.48.24.57.81 1.98.88 2.12.07.14.12.31.02.5-.1.19-.14.31-.28.48-.14.17-.3.37-.43.5-.14.14-.29.29-.12.57.17.28.74 1.22 1.59 1.98 1.09.97 2.01 1.28 2.29 1.42.28.14.45.12.62-.07.17-.19.71-.83.9-1.12.19-.28.38-.24.64-.14.26.1 1.67.79 1.95.93.28.14.47.21.54.33.07.12.07.69-.17 1.37z"/>
+          </svg>
+          <span>Send on WhatsApp</span>
+        </a>
+        <button type="button" class="wa-later-btn" data-close-wa="1">Maybe Later</button>
+      </div>
+    `;
+    document.body.appendChild(wrap);
+    wrap.addEventListener('click', (e) => {
+      if (e.target === wrap || e.target.closest('[data-close-wa]')) {
+        wrap.remove();
+      }
+    });
+  }, 30000);
+}
+
 init();
+scheduleWhatsAppPopup();
