@@ -1137,13 +1137,26 @@ body.lang-ur .lineage-num {
 .admin-footer-btn:hover { background: rgba(247, 227, 171, 0.24); }
 
 .member-photo-avatar {
-  width: 68px;
-  height: 68px;
-  border-radius: 12px;
-  object-fit: cover;
-  border: 2px solid var(--gold);
-  background: #faf0da;
+  width: 96px;
+  height: 96px;
+  border-radius: 14px;
+  object-fit: contain;
+  object-position: center center;
+  padding: 3px;
+  border: 2.5px solid var(--gold);
+  background: linear-gradient(145deg, #fffdf7 0%, #f5e9ce 100%);
+  box-shadow: 0 0 0 3px rgba(212, 163, 69, 0.28), 0 6px 16px rgba(9, 23, 46, 0.18);
   display: inline-block;
+  margin-bottom: 4px;
+}
+
+.child-row-card .child-avatar .member-photo-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  padding: 2px;
+  margin-bottom: 0;
+  box-shadow: 0 0 0 2px rgba(212, 163, 69, 0.24), 0 4px 10px rgba(9, 23, 46, 0.14);
 }
 
 .admin-bar {
@@ -1693,10 +1706,14 @@ body.lang-ur .wa-flow-top { padding-right: 0; padding-left: 28px; }
     padding: 10px 6px;
     border-radius: 12px;
   }
-  .book-leaf .character-card svg,
-  .book-leaf .character-card .member-photo-avatar {
+  .book-leaf .character-card svg {
     width: 50px;
     height: 50px;
+  }
+  .book-leaf .character-card .member-photo-avatar {
+    width: 78px;
+    height: 78px;
+    padding: 2px;
   }
   .book-leaf .character-card .role-label {
     font-size: 0.58rem;
@@ -1739,10 +1756,14 @@ body.lang-ur .wa-flow-top { padding-right: 0; padding-left: 28px; }
     padding: 9px 10px;
     gap: 9px;
   }
-  .child-row-card .child-avatar svg,
-  .child-row-card .child-avatar .member-photo-avatar {
+  .child-row-card .child-avatar svg {
     width: 46px;
     height: 46px;
+  }
+  .child-row-card .child-avatar .member-photo-avatar {
+    width: 56px;
+    height: 56px;
+    padding: 2px;
   }
   .child-row-card .char-name {
     font-size: 0.94rem;
