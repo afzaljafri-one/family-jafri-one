@@ -3,7 +3,7 @@ import path from 'path';
 
 const ROOT = '/Users/afzaljafri/.gemini/antigravity/scratch/family-jafri-one';
 const MODEL_PATH = path.join(ROOT, 'storybook-model.json');
-const ASSET_VER = '20261213t';
+const ASSET_VER = '20261213u';
 
 const model = JSON.parse(fs.readFileSync(MODEL_PATH, 'utf8'));
 
@@ -233,6 +233,7 @@ for (const p of canonicalList) {
     <div id="bookTabs" class="journey-dots"></div>
     <div id="storyProgress" class="chapter-counter">${escapeHtml(p.originBranch)}</div>
   </nav>
+  </div>
 
   <div id="adminRoot"></div>
   <main id="storybookPage" class="storybook-stage" aria-live="polite">

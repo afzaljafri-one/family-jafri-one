@@ -235,19 +235,19 @@ body.lang-ur .lineage-num {
 /* Book Tabs Bar */
 .journey-bar {
   max-width: 1140px;
-  margin: 16px auto 0;
+  margin: 7px auto 0;
   padding: 0 20px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 8px;
+  gap: 5px;
 }
 
-.journey-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; align-items: center; }
+.journey-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; align-items: center; }
 
 .journey-dot {
-  padding: 9px 16px;
+  padding: 6px 13px;
   border-radius: 999px;
   border: 2px solid #e7c675;
   background: linear-gradient(180deg, #581018 0%, #3b090e 100%);
@@ -1603,9 +1603,9 @@ body.lang-ur .wa-flow-top { padding-right: 0; padding-left: 28px; }
 
   /* Compact 2-row centered branch/section tabs with zero overflow */
   .journey-bar {
-    margin: 10px auto 0;
+    margin: 5px auto 0;
     padding: 0 8px;
-    gap: 6px;
+    gap: 4px;
   }
   .journey-dots {
     width: 100%;
