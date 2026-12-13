@@ -1,7 +1,19 @@
+import {
+  getSavedSession,
+  clearSession,
+  signInAdmin,
+  fetchLiveAdditions,
+  insertSpouse,
+  insertChild,
+  uploadMemberPhoto
+} from './admin.js?v=20261213a';
+
 const BASE_PATH = (typeof window !== 'undefined' && window.__BASE_PATH__) ? window.__BASE_PATH__ : './';
 
 const state = {
   model: null,
+  baseModelRaw: null,
+  adminSession: null,
   shajraPages: [],
   shajraSection: 0,
   activeBook: 'WELCOME',
@@ -36,6 +48,9 @@ function formatNameWithLineage(p) {
 }
 
 function getCharacterSvg(p) {
+  if (p && p.photoUrl) {
+    return `<img class="member-photo-avatar" src="${escapeHtml(p.photoUrl)}" alt="${escapeHtml(p.name)}" />`;
+  }
   const isChild = !p.isCanonical ? false : ((state.marriagesByPerson.get(p.uid) || []).length === 0 && (p.generation || 0) >= 44);
   const b = p.originBranch;
   let robe = '#7c5326';
@@ -714,22 +729,109 @@ function buildBookOrders() {
   }
 }
 
-async function init() {
-  const [resp, shajraResp] = await Promise.all([
-    fetch(`${BASE_PATH}storybook-model.json`),
-    fetch(`${BASE_PATH}shajra-preface.json`)
-  ]);
-  state.model = await resp.json();
-  state.shajraPages = await shajraResp.json();
+function rebuildDerivedState(additions = { spouses: [], children: [], photos: [] }) {
+  state.model = JSON.parse(JSON.stringify(state.baseModelRaw));
+  state.marriagesByPerson = new Map();
 
-  for (const [mid, m] of Object.entries(state.model.marriages)) {
+  const registerMarriage = (mid, m) => {
     if (m.partner1Uid) {
       if (!state.marriagesByPerson.has(m.partner1Uid)) state.marriagesByPerson.set(m.partner1Uid, []);
-      state.marriagesByPerson.get(m.partner1Uid).push(mid);
+      if (!state.marriagesByPerson.get(m.partner1Uid).includes(mid)) state.marriagesByPerson.get(m.partner1Uid).push(mid);
     }
     if (m.partner2Uid) {
       if (!state.marriagesByPerson.has(m.partner2Uid)) state.marriagesByPerson.set(m.partner2Uid, []);
-      state.marriagesByPerson.get(m.partner2Uid).push(mid);
+      if (!state.marriagesByPerson.get(m.partner2Uid).includes(mid)) state.marriagesByPerson.get(m.partner2Uid).push(mid);
+    }
+  };
+
+  for (const [mid, m] of Object.entries(state.model.marriages)) {
+    registerMarriage(mid, m);
+  }
+
+  // Merge live added spouses (append-only)
+  for (const row of (additions.spouses || [])) {
+    const member = state.model.individuals[row.member_uid];
+    if (!member) continue;
+    const spUid = `LIVE_SP_${row.id}`;
+    const parentsBits = [row.spouse_parents, row.spouse_location ? `(${row.spouse_location})` : ''].filter(Boolean).join(' ');
+    state.model.individuals[spUid] = {
+      uid: spUid,
+      isCanonical: false,
+      lineageId: '',
+      name: row.spouse_name,
+      ur: '',
+      gender: row.spouse_gender || (member.gender === 'female' ? 'male' : 'female'),
+      generation: member.generation,
+      originBranch: 'External',
+      parentsText: parentsBits || '',
+      verificationStatus: 'Admin Added'
+    };
+    const mid = `LIVE_MAR_${row.id}`;
+    const existingMids = state.marriagesByPerson.get(member.uid) || [];
+    const firstEmpty = existingMids.find(id => !state.model.marriages[id].partner2Uid);
+    if (firstEmpty) {
+      state.model.marriages[firstEmpty].partner2Uid = spUid;
+      registerMarriage(firstEmpty, state.model.marriages[firstEmpty]);
+    } else {
+      const mObj = {
+        marriageId: mid,
+        partner1Uid: member.uid,
+        partner2Uid: spUid,
+        marriageOrder: existingMids.length + 1,
+        marriageType: 'external',
+        childrenUids: [],
+        verificationStatus: 'Admin Added'
+      };
+      state.model.marriages[mid] = mObj;
+      registerMarriage(mid, mObj);
+    }
+  }
+
+  // Merge live added children / newborns (append-only)
+  for (const row of (additions.children || [])) {
+    const par = state.model.individuals[row.parent_uid];
+    if (!par) continue;
+    const chUid = `LIVE_CH_${row.id}`;
+    const parMids = state.marriagesByPerson.get(par.uid) || [];
+    let targetMid = row.marriage_ref && state.model.marriages[row.marriage_ref] ? row.marriage_ref : parMids[0];
+    if (!targetMid) {
+      targetMid = `LIVE_PAR_MAR_${par.uid}`;
+      state.model.marriages[targetMid] = {
+        marriageId: targetMid,
+        partner1Uid: par.uid,
+        partner2Uid: null,
+        marriageOrder: 1,
+        marriageType: 'single-parent',
+        childrenUids: [],
+        verificationStatus: 'Admin Added'
+      };
+      registerMarriage(targetMid, state.model.marriages[targetMid]);
+    }
+    const mar = state.model.marriages[targetMid];
+    const p1 = state.model.individuals[mar.partner1Uid];
+    const p2 = mar.partner2Uid ? state.model.individuals[mar.partner2Uid] : null;
+    const isFemalePar = p1?.gender === 'female' || p1?.gender === 'F';
+    state.model.individuals[chUid] = {
+      uid: chUid,
+      isCanonical: true,
+      lineageId: row.birth_date ? `Born ${row.birth_date}` : 'New Generation',
+      name: row.child_name,
+      ur: row.child_urdu || '',
+      gender: row.gender || 'male',
+      generation: (par.generation || 44) + 1,
+      originBranch: par.originBranch || 'Branch A',
+      fatherUid: isFemalePar ? (p2?.uid || null) : p1?.uid,
+      motherUid: isFemalePar ? p1?.uid : (p2?.uid || null),
+      canonicalParentUid: par.uid,
+      verificationStatus: 'Admin Added'
+    };
+    if (!mar.childrenUids.includes(chUid)) mar.childrenUids.push(chUid);
+  }
+
+  // Merge live uploaded photos (latest per member)
+  for (const row of (additions.photos || [])) {
+    if (state.model.individuals[row.member_uid]) {
+      state.model.individuals[row.member_uid].photoUrl = row.photo_url;
     }
   }
 
@@ -751,6 +853,230 @@ async function init() {
       }
     }
   }
+}
+
+function renderAdminBar() {
+  const root = document.getElementById('adminRoot');
+  const authBtn = document.getElementById('btnAdminAuth');
+  if (!root) return;
+  if (!state.adminSession) {
+    root.innerHTML = '';
+    if (authBtn) authBtn.textContent = '🔐 Admin Login';
+    return;
+  }
+  if (authBtn) authBtn.textContent = `🔐 Admin: ${state.adminSession.email}`;
+  root.innerHTML = `
+    <div class="admin-bar">
+      <div style="font-size:0.8rem;font-weight:700;">
+        🔐 Admin Mode (${escapeHtml(state.adminSession.email)}) · <span style="color:#f7e3ab;">Additions &amp; Photos Only</span>
+      </div>
+      <div class="admin-bar-actions">
+        <button type="button" class="admin-act-btn" data-admin-modal="spouse">💍 Add Spouse</button>
+        <button type="button" class="admin-act-btn" data-admin-modal="child">👶 Add Child / Newborn</button>
+        <button type="button" class="admin-act-btn" data-admin-modal="photo">📷 Upload Photo</button>
+        <button type="button" class="admin-act-btn logout" data-admin-logout="1">Logout</button>
+      </div>
+    </div>
+  `;
+}
+
+function openAdminModal(mode) {
+  const existing = document.querySelector('.admin-modal-backdrop');
+  if (existing) existing.remove();
+
+  const wrap = document.createElement('div');
+  wrap.className = 'admin-modal-backdrop';
+
+  if (mode === 'login') {
+    wrap.innerHTML = `
+      <div class="admin-modal" role="dialog" aria-modal="true" aria-label="Admin Login">
+        <h3>🔐 Family Admin Login</h3>
+        <p style="font-size:0.8rem;color:#4b5d75;margin:0 0 12px;">Enter your shared Admin ID and password. Only adding spouses, children, and photos is allowed.</p>
+        <form id="adminForm">
+          <div class="admin-field">
+            <label for="admEmail">Admin ID (Email)</label>
+            <input type="email" id="admEmail" required placeholder="admin@jafri.one" />
+          </div>
+          <div class="admin-field">
+            <label for="admPass">Password</label>
+            <input type="password" id="admPass" required placeholder="••••••••" />
+          </div>
+          <div id="admMsg" class="admin-msg"></div>
+          <div class="admin-modal-btns">
+            <button type="button" class="admin-act-btn" data-close-modal="1">Cancel</button>
+            <button type="submit" class="tap-cta">Sign In</button>
+          </div>
+        </form>
+      </div>
+    `;
+    document.body.appendChild(wrap);
+    wrap.querySelector('#adminForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = wrap.querySelector('#admMsg');
+      msg.className = 'admin-msg';
+      msg.textContent = 'Signing in...';
+      try {
+        state.adminSession = await signInAdmin(
+          wrap.querySelector('#admEmail').value,
+          wrap.querySelector('#admPass').value
+        );
+        wrap.remove();
+        renderAdminBar();
+      } catch (err) {
+        msg.className = 'admin-msg err';
+        msg.textContent = err.message;
+      }
+    });
+  } else {
+    const preUid = state.activeFocusUid || (state.activeMarriageId && state.model.marriages[state.activeMarriageId]?.partner1Uid) || '';
+    const prePerson = preUid ? state.model.individuals[preUid] : null;
+    const titleMap = {
+      spouse: '💍 Add Spouse to Existing Member',
+      child: '👶 Add Child / Newborn',
+      photo: '📷 Upload Member Photo'
+    };
+    const extraFields = mode === 'spouse' ? `
+      <div class="admin-field">
+        <label for="admSpouseName">Spouse Full Name *</label>
+        <input type="text" id="admSpouseName" required placeholder="e.g. Zainab Fatima" />
+      </div>
+      <div class="admin-field">
+        <label for="admSpouseGender">Gender</label>
+        <select id="admSpouseGender"><option value="female">Female</option><option value="male">Male</option></select>
+      </div>
+      <div class="admin-field">
+        <label for="admSpouseParents">Parents (Optional)</label>
+        <input type="text" id="admSpouseParents" placeholder="e.g. D/o Tariq Ali" />
+      </div>
+      <div class="admin-field">
+        <label for="admSpouseLoc">City / Location (Optional)</label>
+        <input type="text" id="admSpouseLoc" placeholder="e.g. Delhi / Karachi" />
+      </div>
+    ` : mode === 'child' ? `
+      <div class="admin-field">
+        <label for="admChildName">Child / Newborn Full Name *</label>
+        <input type="text" id="admChildName" required placeholder="e.g. Hamza Ali Jafri" />
+      </div>
+      <div class="admin-field">
+        <label for="admChildUrdu">Urdu Name (Optional)</label>
+        <input type="text" id="admChildUrdu" placeholder="حمزہ علی جعفری" />
+      </div>
+      <div class="admin-field">
+        <label for="admChildGender">Gender</label>
+        <select id="admChildGender"><option value="male">Boy (Male)</option><option value="female">Girl (Female)</option></select>
+      </div>
+      <div class="admin-field">
+        <label for="admChildDob">Birth Date / Year (Optional)</label>
+        <input type="text" id="admChildDob" placeholder="e.g. 13 Dec 2026" />
+      </div>
+    ` : `
+      <div class="admin-field">
+        <label for="admPhotoFile">Choose Photo (JPG, PNG, or WebP) *</label>
+        <input type="file" id="admPhotoFile" accept="image/jpeg,image/png,image/webp" required />
+      </div>
+    `;
+
+    wrap.innerHTML = `
+      <div class="admin-modal" role="dialog" aria-modal="true" aria-label="${escapeHtml(titleMap[mode])}">
+        <h3>${escapeHtml(titleMap[mode])}</h3>
+        <form id="adminActionForm">
+          <div class="admin-field">
+            <label for="admMemberSearch">${mode === 'child' ? 'Select Parent *' : 'Select Family Member *'}</label>
+            <input type="text" id="admMemberSearch" autocomplete="off" placeholder="Type name to search..." value="${escapeHtml(prePerson ? prePerson.name : '')}" />
+            <input type="hidden" id="admMemberUid" value="${escapeHtml(prePerson ? prePerson.uid : '')}" />
+            <div id="admMemberDrop" class="search-dropdown" hidden></div>
+          </div>
+          ${extraFields}
+          <div id="admMsg" class="admin-msg"></div>
+          <div class="admin-modal-btns">
+            <button type="button" class="admin-act-btn" data-close-modal="1">Cancel</button>
+            <button type="submit" class="tap-cta">Save &amp; Publish</button>
+          </div>
+        </form>
+      </div>
+    `;
+    document.body.appendChild(wrap);
+
+    const mInp = wrap.querySelector('#admMemberSearch');
+    const mHid = wrap.querySelector('#admMemberUid');
+    const mDrop = wrap.querySelector('#admMemberDrop');
+    mInp.addEventListener('input', () => {
+      const q = mInp.value.trim().toLowerCase();
+      mHid.value = '';
+      if (!q) { mDrop.hidden = true; return; }
+      const hits = Object.values(state.model.individuals).filter(p => p.name.toLowerCase().includes(q)).slice(0, 10);
+      mDrop.innerHTML = hits.map(p => `<button type="button" class="search-item" data-pick-uid="${escapeHtml(p.uid)}" data-pick-name="${escapeHtml(p.name)}"><strong>${escapeHtml(p.name)}</strong>${p.lineageId ? ` · ${escapeHtml(p.lineageId)}` : ''}</button>`).join('') || '<div class="search-item">No match</div>';
+      mDrop.hidden = false;
+    });
+    mDrop.addEventListener('click', (ev) => {
+      const b = ev.target.closest('[data-pick-uid]');
+      if (!b) return;
+      mHid.value = b.dataset.pickUid;
+      mInp.value = b.dataset.pickName;
+      mDrop.hidden = true;
+    });
+
+    wrap.querySelector('#adminActionForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = wrap.querySelector('#admMsg');
+      const targetUid = mHid.value;
+      if (!targetUid) {
+        msg.className = 'admin-msg err';
+        msg.textContent = 'Please select a person from the dropdown list.';
+        return;
+      }
+      msg.className = 'admin-msg';
+      msg.textContent = 'Saving...';
+      try {
+        if (mode === 'spouse') {
+          await insertSpouse(state.adminSession, {
+            member_uid: targetUid,
+            spouse_name: wrap.querySelector('#admSpouseName').value,
+            spouse_gender: wrap.querySelector('#admSpouseGender').value,
+            spouse_parents: wrap.querySelector('#admSpouseParents').value,
+            spouse_location: wrap.querySelector('#admSpouseLoc').value
+          });
+        } else if (mode === 'child') {
+          await insertChild(state.adminSession, {
+            parent_uid: targetUid,
+            marriage_ref: state.activeMarriageId || null,
+            child_name: wrap.querySelector('#admChildName').value,
+            child_urdu: wrap.querySelector('#admChildUrdu').value,
+            gender: wrap.querySelector('#admChildGender').value,
+            birth_date: wrap.querySelector('#admChildDob').value
+          });
+        } else {
+          const file = wrap.querySelector('#admPhotoFile').files[0];
+          await uploadMemberPhoto(state.adminSession, targetUid, file);
+        }
+        const live = await fetchLiveAdditions();
+        rebuildDerivedState(live);
+        wrap.remove();
+        jumpToPerson(targetUid, { pushUrl: false });
+      } catch (err) {
+        msg.className = 'admin-msg err';
+        msg.textContent = err.message;
+      }
+    });
+  }
+
+  wrap.addEventListener('click', (e) => {
+    if (e.target === wrap || e.target.closest('[data-close-modal]')) wrap.remove();
+  });
+}
+
+async function init() {
+  const [resp, shajraResp, additions] = await Promise.all([
+    fetch(`${BASE_PATH}storybook-model.json`),
+    fetch(`${BASE_PATH}shajra-preface.json`),
+    fetchLiveAdditions().catch(() => ({ spouses: [], children: [], photos: [] }))
+  ]);
+  state.baseModelRaw = await resp.json();
+  state.shajraPages = await shajraResp.json();
+  state.adminSession = getSavedSession();
+
+  rebuildDerivedState(additions);
+  renderAdminBar();
 
   document.body.classList.add('hide-urdu');
   renderBookTabs();
@@ -778,6 +1104,23 @@ async function init() {
   });
 
   document.body.addEventListener('click', (e) => {
+    const admAuthBtn = e.target.closest('#btnAdminAuth');
+    if (admAuthBtn) {
+      openAdminModal(state.adminSession ? 'photo' : 'login');
+      return;
+    }
+    const admModalBtn = e.target.closest('[data-admin-modal]');
+    if (admModalBtn) {
+      openAdminModal(admModalBtn.dataset.adminModal);
+      return;
+    }
+    const admLogoutBtn = e.target.closest('[data-admin-logout]');
+    if (admLogoutBtn) {
+      clearSession();
+      state.adminSession = null;
+      renderAdminBar();
+      return;
+    }
     const copyBtn = e.target.closest('[data-copy-slug]');
     if (copyBtn) {
       const url = new URL(`${BASE_PATH}p/${copyBtn.dataset.copySlug}/`, location.href).href;

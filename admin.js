@@ -1,0 +1,219 @@
+export const SUPABASE_URL = 'https://zhakbrtswzkoaqnaiyed.supabase.co';
+export const SUPABASE_ANON_KEY = 'sb_publishable_t8e96E0O3kCG1xtif5RAGA_2KVAzy3Q';
+
+// Owner email for login alerts (activated on first FormSubmit confirmation)
+export const ALERT_EMAIL = 'afzaljafri@gmail.com';
+
+const SESSION_KEY = 'jafri_family_admin_session_v1';
+
+export function getSavedSession() {
+  try {
+    const raw = localStorage.getItem(SESSION_KEY);
+    if (!raw) return null;
+    const s = JSON.parse(raw);
+    if (!s?.access_token || (s.expires_at && Date.now() / 1000 > s.expires_at - 30)) {
+      localStorage.removeItem(SESSION_KEY);
+      return null;
+    }
+    return s;
+  } catch {
+    return null;
+  }
+}
+
+export function clearSession() {
+  localStorage.removeItem(SESSION_KEY);
+}
+
+export async function signInAdmin(email, password) {
+  const resp = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+    method: 'POST',
+    headers: {
+      apikey: SUPABASE_ANON_KEY,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ email: email.trim(), password })
+  });
+  const data = await resp.json();
+  if (!resp.ok || !data.access_token) {
+    throw new Error(data.error_description || data.msg || 'Invalid Admin ID or Password');
+  }
+  const session = {
+    access_token: data.access_token,
+    email: data.user?.email || email.trim(),
+    expires_at: Math.floor(Date.now() / 1000) + (data.expires_in || 3600)
+  };
+  localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+
+  // Record login audit in Supabase + fire login email alert (non-blocking)
+  logAdminLogin(session).catch(() => {});
+  return session;
+}
+
+async function logAdminLogin(session) {
+  const nowStr = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+  await fetch(`${SUPABASE_URL}/rest/v1/admin_login_logs`, {
+    method: 'POST',
+    headers: {
+      apikey: SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${session.access_token}`,
+      'Content-Type': 'application/json',
+      Prefer: 'return=minimal'
+    },
+    body: JSON.stringify({
+      admin_email: session.email,
+      user_agent: navigator.userAgent.slice(0, 220)
+    })
+  });
+
+  if (ALERT_EMAIL) {
+    await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(ALERT_EMAIL)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        _subject: `Shajra Admin Login Alert: ${session.email}`,
+        admin_id: session.email,
+        login_time_ist: nowStr,
+        site: 'https://family.jafri.one/',
+        device: navigator.userAgent.slice(0, 140)
+      })
+    }).catch(() => {});
+  }
+}
+
+export async function fetchLiveAdditions() {
+  const headers = { apikey: SUPABASE_ANON_KEY };
+  const [spousesR, childrenR, photosR] = await Promise.all([
+    fetch(`${SUPABASE_URL}/rest/v1/added_spouses?select=*&order=created_at.asc`, { headers }),
+    fetch(`${SUPABASE_URL}/rest/v1/added_children?select=*&order=created_at.asc`, { headers }),
+    fetch(`${SUPABASE_URL}/rest/v1/member_photos?select=*&order=created_at.asc`, { headers })
+  ]);
+  return {
+    spouses: spousesR.ok ? await spousesR.json() : [],
+    children: childrenR.ok ? await childrenR.json() : [],
+    photos: photosR.ok ? await photosR.json() : []
+  };
+}
+
+export async function insertSpouse(session, payload) {
+  const resp = await fetch(`${SUPABASE_URL}/rest/v1/added_spouses`, {
+    method: 'POST',
+    headers: {
+      apikey: SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${session.access_token}`,
+      'Content-Type': 'application/json',
+      Prefer: 'return=representation'
+    },
+    body: JSON.stringify({
+      member_uid: payload.member_uid,
+      spouse_name: payload.spouse_name.trim(),
+      spouse_gender: payload.spouse_gender || null,
+      spouse_parents: payload.spouse_parents?.trim() || null,
+      spouse_location: payload.spouse_location?.trim() || null,
+      added_by: session.email
+    })
+  });
+  if (!resp.ok) {
+    const err = await resp.json().catch(() => ({}));
+    throw new Error(err.message || 'Could not save spouse');
+  }
+  return resp.json();
+}
+
+export async function insertChild(session, payload) {
+  const resp = await fetch(`${SUPABASE_URL}/rest/v1/added_children`, {
+    method: 'POST',
+    headers: {
+      apikey: SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${session.access_token}`,
+      'Content-Type': 'application/json',
+      Prefer: 'return=representation'
+    },
+    body: JSON.stringify({
+      parent_uid: payload.parent_uid,
+      marriage_ref: payload.marriage_ref || null,
+      child_name: payload.child_name.trim(),
+      child_urdu: payload.child_urdu?.trim() || null,
+      gender: payload.gender || 'male',
+      birth_date: payload.birth_date?.trim() || null,
+      added_by: session.email
+    })
+  });
+  if (!resp.ok) {
+    const err = await resp.json().catch(() => ({}));
+    throw new Error(err.message || 'Could not save child');
+  }
+  return resp.json();
+}
+
+function resizeImageToJpegBlob(file, maxSize = 480) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+      const w = Math.max(1, Math.round(img.width * scale));
+      const h = Math.max(1, Math.round(img.height * scale));
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      canvas.toBlob(
+        (blob) => (blob ? resolve(blob) : reject(new Error('Image compression failed'))),
+        'image/jpeg',
+        0.86
+      );
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error('Invalid image file'));
+    };
+    img.src = url;
+  });
+}
+
+export async function uploadMemberPhoto(session, memberUid, file) {
+  if (!file || !/^image\/(jpeg|png|webp)$/i.test(file.type)) {
+    throw new Error('Please choose a JPG, PNG, or WebP image.');
+  }
+  const blob = await resizeImageToJpegBlob(file, 480);
+  const safeUid = memberUid.replace(/[^a-zA-Z0-9._-]/g, '_');
+  const filePath = `${safeUid}_${Date.now()}.jpg`;
+
+  const upResp = await fetch(`${SUPABASE_URL}/storage/v1/object/family-photos/${filePath}`, {
+    method: 'POST',
+    headers: {
+      apikey: SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${session.access_token}`,
+      'Content-Type': 'image/jpeg'
+    },
+    body: blob
+  });
+  if (!upResp.ok) {
+    const err = await upResp.json().catch(() => ({}));
+    throw new Error(err.message || 'Photo upload failed');
+  }
+
+  const publicUrl = `${SUPABASE_URL}/storage/v1/object/public/family-photos/${filePath}`;
+  const dbResp = await fetch(`${SUPABASE_URL}/rest/v1/member_photos`, {
+    method: 'POST',
+    headers: {
+      apikey: SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${session.access_token}`,
+      'Content-Type': 'application/json',
+      Prefer: 'return=representation'
+    },
+    body: JSON.stringify({
+      member_uid: memberUid,
+      photo_url: publicUrl,
+      uploaded_by: session.email
+    })
+  });
+  if (!dbResp.ok) {
+    const err = await dbResp.json().catch(() => ({}));
+    throw new Error(err.message || 'Could not link photo to member');
+  }
+  return publicUrl;
+}

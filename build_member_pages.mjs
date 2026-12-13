@@ -3,7 +3,7 @@ import path from 'path';
 
 const ROOT = '/Users/afzaljafri/.gemini/antigravity/scratch/family-jafri-one';
 const MODEL_PATH = path.join(ROOT, 'storybook-model.json');
-const ASSET_VER = '20261212m';
+const ASSET_VER = '20261213a';
 
 const model = JSON.parse(fs.readFileSync(MODEL_PATH, 'utf8'));
 
@@ -163,6 +163,7 @@ for (const p of canonicalList) {
     <div id="storyProgress" class="chapter-counter">${escapeHtml(p.originBranch)}</div>
   </nav>
 
+  <div id="adminRoot"></div>
   <main id="storybookPage" class="storybook-stage" aria-live="polite">
     <article class="book-page">
       <h2>${escapeHtml(p.name)}${p.lineageId ? ` · ${escapeHtml(p.lineageId)}` : ''}</h2>
@@ -176,6 +177,7 @@ for (const p of canonicalList) {
 
   <footer class="storybook-footer">
     <span>Symbolic Storybook Artwork · Read-Only Family Archive · 466 Canonical People · ₹0 Edition</span>
+    <button type="button" id="btnAdminAuth" class="admin-footer-btn">🔐 Admin Login</button>
   </footer>
 
   <script type="module" src="../../app.js?v=${ASSET_VER}"></script>
