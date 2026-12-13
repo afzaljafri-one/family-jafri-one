@@ -3,7 +3,7 @@ import path from 'path';
 
 const ROOT = '/Users/afzaljafri/.gemini/antigravity/scratch/family-jafri-one';
 const MODEL_PATH = path.join(ROOT, 'storybook-model.json');
-const ASSET_VER = '20261213o';
+const ASSET_VER = '20261213p';
 
 const model = JSON.parse(fs.readFileSync(MODEL_PATH, 'utf8'));
 
@@ -155,7 +155,16 @@ for (const p of canonicalList) {
   <meta property="og:title" content="${escapeHtml(fullTitle)}" />
   <meta property="og:description" content="${escapeHtml(desc)}" />
   <meta property="og:url" content="${escapeHtml(canonUrl)}" />
-  <meta property="og:image" content="https://family.jafri.one/logo.png" />
+  <meta property="og:site_name" content="Shajra Khandan-e-Saadat" />
+  <meta property="og:image" content="https://family.jafri.one/og-preview.jpg" />
+  <meta property="og:image:secure_url" content="https://family.jafri.one/og-preview.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${escapeHtml(fullTitle)}" />
+  <meta name="twitter:description" content="${escapeHtml(desc)}" />
+  <meta name="twitter:image" content="https://family.jafri.one/og-preview.jpg" />
   <script type="application/ld+json">${JSON.stringify(personLd).replace(/</g, '\\u003c')}</script>
   <link rel="icon" type="image/x-icon" href="../../favicon.ico?v=${ASSET_VER}" />
   <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png?v=${ASSET_VER}" />
