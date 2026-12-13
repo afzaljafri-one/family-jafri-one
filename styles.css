@@ -28,6 +28,9 @@ html, body {
   position: sticky;
   top: 0;
   z-index: 50;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: clip;
   background: rgba(234, 237, 243, 0.97);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -1544,8 +1547,28 @@ body.lang-ur .wa-flow-top { padding-right: 0; padding-left: 28px; }
     font-size: 0.7rem;
   }
 
+  html, body {
+    max-width: 100vw;
+    overflow-x: clip;
+  }
   .sticky-top-shell {
     padding-bottom: 6px;
+  }
+  .storybook-stage,
+  .illuminated-book-shell,
+  .illuminated-spread,
+  .book-leaf,
+  .book-inner-frame {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: clip;
+  }
+  .home-branch-row .journey-dot {
+    white-space: normal;
+    flex-direction: column;
+    text-align: center;
+    max-width: 100%;
+    line-height: 1.25;
   }
   /* Slim WhatsApp callout bar on mobile */
   .wa-callout-wrap {
