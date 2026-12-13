@@ -2,11 +2,12 @@ import {
   getSavedSession,
   clearSession,
   signInAdmin,
+  displayAdminId,
   fetchLiveAdditions,
   insertSpouse,
   insertChild,
   uploadMemberPhoto
-} from './admin.js?v=20261213a';
+} from './admin.js?v=20261213b';
 
 const BASE_PATH = (typeof window !== 'undefined' && window.__BASE_PATH__) ? window.__BASE_PATH__ : './';
 
@@ -864,11 +865,12 @@ function renderAdminBar() {
     if (authBtn) authBtn.textContent = '🔐 Admin Login';
     return;
   }
-  if (authBtn) authBtn.textContent = `🔐 Admin: ${state.adminSession.email}`;
+  const shortId = displayAdminId(state.adminSession.email);
+  if (authBtn) authBtn.textContent = `🔐 Admin: ${shortId}`;
   root.innerHTML = `
     <div class="admin-bar">
       <div style="font-size:0.8rem;font-weight:700;">
-        🔐 Admin Mode (${escapeHtml(state.adminSession.email)}) · <span style="color:#f7e3ab;">Additions &amp; Photos Only</span>
+        🔐 Admin Mode (${escapeHtml(shortId)}) · <span style="color:#f7e3ab;">Additions &amp; Photos Only</span>
       </div>
       <div class="admin-bar-actions">
         <button type="button" class="admin-act-btn" data-admin-modal="spouse">💍 Add Spouse</button>
@@ -894,8 +896,8 @@ function openAdminModal(mode) {
         <p style="font-size:0.8rem;color:#4b5d75;margin:0 0 12px;">Enter your shared Admin ID and password. Only adding spouses, children, and photos is allowed.</p>
         <form id="adminForm">
           <div class="admin-field">
-            <label for="admEmail">Admin ID (Email)</label>
-            <input type="email" id="admEmail" required placeholder="admin@jafri.one" />
+            <label for="admEmail">Admin ID</label>
+            <input type="text" id="admEmail" required autocomplete="username" placeholder="e.g. admin1" />
           </div>
           <div class="admin-field">
             <label for="admPass">Password</label>

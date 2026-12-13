@@ -25,14 +25,24 @@ export function clearSession() {
   localStorage.removeItem(SESSION_KEY);
 }
 
-export async function signInAdmin(email, password) {
+function normalizeAdminEmail(rawId) {
+  const clean = String(rawId || '').trim().toLowerCase();
+  return clean.includes('@') ? clean : `${clean}@admin.jafri.one`;
+}
+
+export function displayAdminId(email) {
+  return String(email || '').replace(/@admin\.jafri\.one$/i, '');
+}
+
+export async function signInAdmin(adminId, password) {
+  const email = normalizeAdminEmail(adminId);
   const resp = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
     method: 'POST',
     headers: {
       apikey: SUPABASE_ANON_KEY,
       'Content-Type': 'application/json'
     },
-    body: JSON.stringify({ email: email.trim(), password })
+    body: JSON.stringify({ email, password })
   });
   const data = await resp.json();
   if (!resp.ok || !data.access_token) {
@@ -40,7 +50,7 @@ export async function signInAdmin(email, password) {
   }
   const session = {
     access_token: data.access_token,
-    email: data.user?.email || email.trim(),
+    email: data.user?.email || email,
     expires_at: Math.floor(Date.now() / 1000) + (data.expires_in || 3600)
   };
   localStorage.setItem(SESSION_KEY, JSON.stringify(session));
@@ -67,12 +77,13 @@ async function logAdminLogin(session) {
   });
 
   if (ALERT_EMAIL) {
+    const shortId = displayAdminId(session.email);
     await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(ALERT_EMAIL)}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
-        _subject: `Shajra Admin Login Alert: ${session.email}`,
-        admin_id: session.email,
+        _subject: `Shajra Admin Login Alert: ${shortId}`,
+        admin_id: shortId,
         login_time_ist: nowStr,
         site: 'https://family.jafri.one/',
         device: navigator.userAgent.slice(0, 140)
