@@ -8,6 +8,7 @@ import {
   insertChild,
   uploadMemberPhoto
 } from './admin.js?v=20261213b';
+import { t, detectInitialLang, saveLang, autoHindiName } from './i18n.js?v=20261213h';
 
 const BASE_PATH = (typeof window !== 'undefined' && window.__BASE_PATH__) ? window.__BASE_PATH__ : './';
 const ASSET_ROOT = (typeof location !== 'undefined' && (location.protocol === 'https:' || location.protocol === 'http:')) ? '/' : BASE_PATH;
@@ -21,6 +22,7 @@ const state = {
   activeBook: 'WELCOME',
   activeMarriageId: null,
   activeFocusUid: null,
+  lang: 'en',
   showUrdu: false,
   marriagesByPerson: new Map(),
   pakistanUids: new Set(),
@@ -41,12 +43,65 @@ function escapeHtml(s) {
   return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
+function displayPersonName(p) {
+  if (!p) return '';
+  if (state.lang === 'ur') return p.ur || autoUrduName(p.name) || p.name;
+  if (state.lang === 'hi') return autoHindiName(p.name) || p.name;
+  return p.name;
+}
+
+function firstDisplayWord(p) {
+  const n = displayPersonName(p);
+  return String(n || '').trim().split(/\s+/)[0] || '';
+}
+
+function applyLanguageChrome() {
+  const lang = state.lang || 'en';
+  document.documentElement.lang = lang;
+  document.body.classList.remove('lang-en', 'lang-hi', 'lang-ur');
+  document.body.classList.add(`lang-${lang}`);
+  state.showUrdu = lang === 'ur';
+  document.body.classList.toggle('hide-urdu', lang !== 'ur');
+
+  const titleEl = document.querySelector('.book-title');
+  if (titleEl) titleEl.textContent = t(lang, 'siteTitle');
+
+  const sInp = document.getElementById('storySearch');
+  if (sInp) {
+    sInp.placeholder = t(lang, 'searchPlaceholder');
+    sInp.setAttribute('aria-label', t(lang, 'searchAria'));
+  }
+
+  const footSpan = document.querySelector('.storybook-footer > span');
+  if (footSpan) footSpan.textContent = t(lang, 'footerText');
+
+  const admBtn = document.getElementById('btnAdminAuth');
+  if (admBtn) admBtn.textContent = t(lang, 'adminLogin');
+
+  document.querySelectorAll('[data-set-lang]').forEach(btn => {
+    const active = btn.dataset.setLang === lang;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+}
+
+function setLanguage(lang, persist = true) {
+  const next = (lang === 'hi' || lang === 'ur') ? lang : 'en';
+  state.lang = next;
+  if (persist) saveLang(next);
+  applyLanguageChrome();
+  renderBookTabs();
+  if (state.activeBook === 'WELCOME') renderWelcome();
+  else renderFamilyPage();
+}
+
 function formatNameWithLineage(p) {
   if (!p) return '';
   const flag = state.pakistanUids.has(p.uid) ? '<span class="pk-flag-inline" title="Shifted to Pakistan">🇵🇰</span>' : '';
+  const disp = escapeHtml(displayPersonName(p));
   return p.lineageId
-    ? `${flag}${escapeHtml(p.name)} <span class="lineage-num">· ${escapeHtml(p.lineageId)}</span>`
-    : `${flag}${escapeHtml(p.name)}`;
+    ? `${flag}${disp} <span class="lineage-num">· ${escapeHtml(p.lineageId)}</span>`
+    : `${flag}${disp}`;
 }
 
 function getCharacterSvg(p) {
@@ -108,25 +163,26 @@ function getCharacterSvg(p) {
 }
 
 function getFriendlyOriginTag(p) {
-  if (!p.isCanonical) return 'Married from outside the Jafri family';
-  if (p.originBranch === 'Branch A') return 'From Syed Sarfaraz Ali’s family';
-  if (p.originBranch === 'Branch B') return 'From Syed Asad Ali’s family';
-  if (p.originBranch === 'Branch C') return 'Aleemun-nisa’s family';
-  if (p.originBranch === 'Central Trunk') return 'From the Central Family Trunk';
-  return 'From the early Jafri family';
+  if (!p.isCanonical) return t(state.lang, 'fromOutside');
+  if (p.originBranch === 'Branch A') return t(state.lang, 'fromBranchA');
+  if (p.originBranch === 'Branch B') return t(state.lang, 'fromBranchB');
+  if (p.originBranch === 'Branch C') return t(state.lang, 'fromBranchC');
+  if (p.originBranch === 'Central Trunk') return t(state.lang, 'fromTrunk');
+  return t(state.lang, 'fromOrigins');
 }
 
 function renderParentsHtml(p) {
   if (!p.isCanonical) return escapeHtml(p.parentsText || '');
-  const mkLink = (par) => `<a href="#${escapeHtml(par.uid)}" class="parent-jump-link" data-jump-person="${escapeHtml(par.uid)}">${escapeHtml(par.name)}</a>`;
+  const prefix = escapeHtml(t(state.lang, 'childOf'));
+  const mkLink = (par) => `<a href="#${escapeHtml(par.uid)}" class="parent-jump-link" data-jump-person="${escapeHtml(par.uid)}">${escapeHtml(displayPersonName(par))}</a>`;
   const f = p.fatherUid ? state.model.individuals[p.fatherUid] : null;
   const m = p.motherUid ? state.model.individuals[p.motherUid] : null;
-  if (f && m) return `Child of ${mkLink(f)} &amp; ${m.isCanonical ? mkLink(m) : escapeHtml(m.name)}`;
-  if (f) return `Child of ${f.isCanonical ? mkLink(f) : escapeHtml(f.name)}`;
-  if (m) return `Child of ${m.isCanonical ? mkLink(m) : escapeHtml(m.name)}`;
+  if (f && m) return `${prefix} ${mkLink(f)} &amp; ${m.isCanonical ? mkLink(m) : escapeHtml(displayPersonName(m))}`;
+  if (f) return `${prefix} ${f.isCanonical ? mkLink(f) : escapeHtml(displayPersonName(f))}`;
+  if (m) return `${prefix} ${m.isCanonical ? mkLink(m) : escapeHtml(displayPersonName(m))}`;
   if (p.canonicalParentUid && state.model.individuals[p.canonicalParentUid]) {
     const cp = state.model.individuals[p.canonicalParentUid];
-    return `Child of ${cp.isCanonical ? mkLink(cp) : escapeHtml(cp.name)}`;
+    return `${prefix} ${cp.isCanonical ? mkLink(cp) : escapeHtml(displayPersonName(cp))}`;
   }
   return '';
 }
@@ -163,7 +219,7 @@ const HISTORICAL_NOTES = {
 
 function renderPakistanBadge(p) {
   if (!p || !state.pakistanUids.has(p.uid)) return '';
-  return '<div class="pakistan-pill">🇵🇰 Shifted to Pakistan</div>';
+  return `<div class="pakistan-pill">🇵🇰 ${escapeHtml(t(state.lang, 'shiftedPakistan'))}</div>`;
 }
 
 function renderHistoryBadge(p) {
@@ -176,17 +232,18 @@ function renderPersonTile(p, roleLabel) {
   const cls = p.originBranch === 'Branch A' ? 'branch-a' : (p.originBranch === 'Branch B' ? 'branch-b' : '');
   const parentsHtml = renderParentsHtml(p);
   const ext = getExternalDetails(p);
+  const showSecondaryUrdu = state.lang !== 'ur' && p.ur;
   return `
     <article class="character-card ${cls}">
       <div>${getCharacterSvg(p)}</div>
       <div class="role-label">${escapeHtml(roleLabel)}</div>
       <h3 class="char-name">${formatNameWithLineage(p)}</h3>
-      ${p.ur ? `<div class="char-urdu urdu urdu-block" lang="ur">${escapeHtml(p.ur)}</div>` : ''}
+      ${showSecondaryUrdu ? `<div class="char-urdu urdu urdu-block" lang="ur">${escapeHtml(p.ur)}</div>` : ''}
       <div class="branch-pill">${escapeHtml(getFriendlyOriginTag(p))}</div>
       ${renderHistoryBadge(p)}
       ${renderPakistanBadge(p)}
       ${parentsHtml ? `<div class="char-parents">${parentsHtml}</div>` : ''}
-      ${ext.location ? `<div class="char-parents"><strong>Location:</strong> ${escapeHtml(ext.location)}</div>` : ''}
+      ${ext.location ? `<div class="char-parents"><strong>${escapeHtml(t(state.lang, 'location'))}</strong> ${escapeHtml(ext.location)}</div>` : ''}
     </article>
   `;
 }
@@ -257,23 +314,25 @@ function formatShajraParagraphs(txt) {
 }
 
 function renderWelcome() {
-  document.getElementById('storyProgress').textContent = 'Home · Shajra Khandan-e-Saadat';
+  const L = state.lang;
+  document.getElementById('storyProgress').textContent = t(L, 'homeProgress');
   const pText = (n) => (state.shajraPages.find(x => x.page === n)?.text || '');
+  const secLabels = t(L, 'secLabels');
   const sections = [
     {
-      label: '1. Origins & Syeds',
+      label: secLabels[0],
       html: formatShajraParagraphs([pText(2), pText(3), pText(4).split('This part of our shajra')[0]].join('\n\n'))
     },
     {
-      label: '2. Delhi & Amroha',
+      label: secLabels[1],
       html: formatShajraParagraphs(['This part of our shajra' + (pText(4).split('This part of our shajra')[1] || ''), pText(5)].join('\n\n'))
     },
     {
-      label: '3. Bachhraon & Sources',
+      label: secLabels[2],
       html: formatShajraParagraphs([pText(6), pText(7)].join('\n\n'))
     },
     {
-      label: '4. اردو معروضات',
+      label: secLabels[3],
       html: `
         <img class="shajra-urdu-scan" src="${ASSET_ROOT}shajra-p8-0.png" alt="Urdu Preface Page 8 (Part 1)" />
         <img class="shajra-urdu-scan" src="${ASSET_ROOT}shajra-p8-1.png" alt="Urdu Preface Page 8 (Part 2)" />
@@ -286,6 +345,7 @@ function renderWelcome() {
   ];
   const secIdx = Math.max(0, Math.min(sections.length - 1, state.shajraSection || 0));
   const nextSecIdx = (secIdx + 1) % sections.length;
+  const tabDict = t(L, 'tabs');
 
   document.getElementById('storybookPage').innerHTML = `
     <div class="illuminated-book-shell">
@@ -294,9 +354,9 @@ function renderWelcome() {
           ${renderCornerFiligree('tl')}
           ${renderCornerFiligree('bl')}
           <div class="book-inner-frame">
-            <h2 class="chapter-title" style="font-size:1.75rem;text-align:center;margin-bottom:4px;">Shajra Khandan-e-Saadat</h2>
-            <div class="story-sub" style="text-align:center;font-style:italic;">from Qazi Syed Naimatullah — Nov 2020</div>
-            <div class="shajra-author-pill">Compiled by Afsar Ali Jafri · Delhi, 2 Dec 2020</div>
+            <h2 class="chapter-title" style="font-size:1.75rem;text-align:center;margin-bottom:4px;">${escapeHtml(t(L, 'prefaceTitle'))}</h2>
+            <div class="story-sub" style="text-align:center;font-style:italic;">${escapeHtml(t(L, 'prefaceSub'))}</div>
+            <div class="shajra-author-pill">${escapeHtml(t(L, 'compiledBy'))}</div>
 
             <div class="shajra-tabs" role="tablist" aria-label="Shajra Preface Sections">
               ${sections.map((s, idx) => `
@@ -312,7 +372,7 @@ function renderWelcome() {
 
             <div style="margin-top:12px;">
               <button type="button" class="tap-cta" data-shajra-sec="${nextSecIdx}">
-                ${secIdx < sections.length - 1 ? 'Read Next Section →' : 'Back to Section 1 ↺'}
+                ${escapeHtml(secIdx < sections.length - 1 ? t(L, 'readNextSec') : t(L, 'backSec1'))}
               </button>
             </div>
           </div>
@@ -324,18 +384,18 @@ function renderWelcome() {
           <div class="book-inner-frame">
             <div class="shajra-photo-frame">
               <img src="${ASSET_ROOT}shajra-p5-0.png" alt="Syed Rafiq Ali & Syed Zahoor Ali — Historical Photograph from Shajra Document" />
-              <div class="shajra-photo-caption">Syed Rafiq Ali &amp; Syed Zahoor Ali (Exact Photograph from Shajra Document)</div>
+              <div class="shajra-photo-caption">${escapeHtml(t(L, 'photoCaption'))}</div>
             </div>
 
             <div class="home-tree-gateway">
-              <h3 class="chapter-title" style="font-size:1.35rem;text-align:center;margin:0;">Enter the Interactive Family Tree</h3>
+              <h3 class="chapter-title" style="font-size:1.35rem;text-align:center;margin:0;">${escapeHtml(t(L, 'enterTree'))}</h3>
               <div class="home-branch-row">
-                <button type="button" class="journey-dot tab-origins" data-open-book="ORIGINS">Hazrat Ali to Syed Naimatullah</button>
-                <button type="button" class="journey-dot tab-trunk1" data-open-book="TRUNK_1"><span class="tab-top-flags">🇮🇶 → 🇮🇳</span><span>Qazi Syed Ibraheem to Qazi Syed Hafeez Ali</span></button>
-                <button type="button" class="journey-dot tab-trunk2" data-open-book="TRUNK_2">Qazi Syed Hafeez Ali to Qazi Syed Shair Ali</button>
-                <button type="button" class="journey-dot tab-a" data-open-book="A">Syed Sarfaraz Ali (A)</button>
-                <button type="button" class="journey-dot tab-b" data-open-book="B">Syed Asad Ali (B)</button>
-                <button type="button" class="journey-dot tab-c" data-open-book="C">Aleemun-nisa (C)</button>
+                <button type="button" class="journey-dot tab-origins" data-open-book="ORIGINS">${escapeHtml(tabDict.ORIGINS.label)}</button>
+                <button type="button" class="journey-dot tab-trunk1" data-open-book="TRUNK_1"><span class="tab-top-flags">🇮🇶 → 🇮🇳</span><span>${escapeHtml(tabDict.TRUNK_1.label)}</span></button>
+                <button type="button" class="journey-dot tab-trunk2" data-open-book="TRUNK_2">${escapeHtml(tabDict.TRUNK_2.label)}</button>
+                <button type="button" class="journey-dot tab-a" data-open-book="A">${escapeHtml(tabDict.A.label)}</button>
+                <button type="button" class="journey-dot tab-b" data-open-book="B">${escapeHtml(tabDict.B.label)}</button>
+                <button type="button" class="journey-dot tab-c" data-open-book="C">${escapeHtml(tabDict.C.label)}</button>
               </div>
             </div>
           </div>
@@ -352,15 +412,16 @@ function getDirectParent(p) {
 }
 
 function renderAncestorButtons(person) {
+  const L = state.lang;
   const a1 = getDirectParent(person);
   const a2 = getDirectParent(a1);
   const a3 = getDirectParent(a2);
   const isF = (x) => x && (x.gender === 'F' || x.gender === 'female');
   const isM = (x) => x && (x.gender === 'M' || x.gender === 'male');
   const items = [
-    a1 ? { person: a1, cls: 'gen1', label: isF(a1) ? 'Mother' : (isM(a1) ? 'Father' : 'Parent') } : null,
-    a2 ? { person: a2, cls: 'gen2', label: isF(a2) ? 'Grandmother' : (isM(a2) ? 'Grandfather' : 'Grandparent') } : null,
-    a3 ? { person: a3, cls: 'gen3', label: isF(a3) ? 'Great-Grandmother' : (isM(a3) ? 'Great-Grandfather' : 'Great-Grandparent') } : null
+    a1 ? { person: a1, cls: 'gen1', label: isF(a1) ? t(L, 'mother') : (isM(a1) ? t(L, 'father') : t(L, 'parentLabel')) } : null,
+    a2 ? { person: a2, cls: 'gen2', label: isF(a2) ? t(L, 'grandmother') : (isM(a2) ? t(L, 'grandfather') : t(L, 'grandparentLabel')) } : null,
+    a3 ? { person: a3, cls: 'gen3', label: t(L, 'greatGrandparent') } : null
   ].filter(Boolean);
 
   if (!items.length) return '';
@@ -369,7 +430,7 @@ function renderAncestorButtons(person) {
       ${items.map(it => `
         <button type="button" class="anc-pill ${it.cls}" data-jump-person="${escapeHtml(it.person.uid)}">
           <span class="anc-rel">${escapeHtml(it.label)} ·</span>
-          <span class="anc-name">${escapeHtml(it.person.name)}</span>
+          <span class="anc-name">${escapeHtml(displayPersonName(it.person))}</span>
         </button>
       `).join('')}
     </div>
@@ -378,7 +439,7 @@ function renderAncestorButtons(person) {
 
 function renderShareLinkButton(person) {
   if (!person || !person.slug) return '';
-  return `<button type="button" class="share-link-btn" data-copy-slug="${escapeHtml(person.slug)}">🔗 Copy Page Link</button>`;
+  return `<button type="button" class="share-link-btn" data-copy-slug="${escapeHtml(person.slug)}">🔗 ${escapeHtml(t(state.lang, 'copyLink'))}</button>`;
 }
 
 function getSiblings(person) {
@@ -483,32 +544,36 @@ function renderFamilyPage() {
   const nextId = idx >= 0 && idx + 1 < bookList.length ? bookList[idx + 1] : null;
 
   document.getElementById('storyProgress').textContent = idx >= 0
-    ? `Family ${idx + 1} of ${bookList.length}`
+    ? t(state.lang, 'familyCount')(idx + 1, bookList.length)
     : `${p1.originBranch}`;
 
+  const L = state.lang;
+  const n1 = displayPersonName(p1);
+  const n2 = p2 ? displayPersonName(p2) : '';
+  const andWord = L === 'ur' ? 'اور' : (L === 'hi' ? 'और' : 'and');
   const bothInTreeWithLineage = Boolean(p1 && p2 && p1.isCanonical && p2.isCanonical && p1.lineageId && p2.lineageId);
   const bothCanonical = Boolean(p1 && p2 && p1.isCanonical && p2.isCanonical);
-  let badgeText = 'Family Story';
+  let badgeText = t(L, 'family');
   let storyLead = '';
   if (bothInTreeWithLineage && m.marriageType === 'cross-branch') {
-    badgeText = 'Married in the same family · Their families came together';
-    storyLead = `Meet ${p1.name} and ${p2.name}. Both are in the Jafri family tree with lineage numbers — they came from two parts of the family and got married!`;
+    badgeText = t(L, 'marriedSameFamily');
+    storyLead = `${t(L, 'meetPrefix')} ${n1} ${andWord} ${n2}. ${t(L, 'bothInTree')}`;
   } else if (bothInTreeWithLineage && m.marriageType === 'same-bloodline') {
-    badgeText = 'Married in the same family';
-    storyLead = `Meet ${p1.name} and ${p2.name}. Both are in the Jafri family tree with lineage numbers and got married!`;
+    badgeText = t(L, 'marriedSameFamily');
+    storyLead = `${t(L, 'meetPrefix')} ${n1} ${andWord} ${n2}. ${t(L, 'bothInTreeSimple')}`;
   } else if (bothCanonical) {
-    badgeText = 'Married in the same family';
-    storyLead = `Meet ${p1.name} and ${p2.name}. Both are in the Jafri family tree and got married.`;
+    badgeText = t(L, 'marriedSameFamily');
+    storyLead = `${t(L, 'meetPrefix')} ${n1} ${andWord} ${n2}. ${t(L, 'bothInTreeSimple')}`;
   } else if (p2) {
     badgeText = allMarriagesForP1.length > 1
-      ? `Marriage ${m.marriageOrder} of ${allMarriagesForP1.length} · Married outside the family`
-      : 'Married outside the Jafri family';
+      ? `${t(L, 'marriageWord')} ${m.marriageOrder} ${t(L, 'ofWord')} ${allMarriagesForP1.length} · ${t(L, 'marriedOutsideFamily')}`
+      : t(L, 'marriedOutsideFamily');
     const ext = getExternalDetails(p2);
-    const detailBits = [ext.parents, ext.location ? `from ${ext.location}` : ''].filter(Boolean).join(' · ');
-    storyLead = `Meet ${p1.name} and ${p2.name}. ${p2.name}${detailBits ? ` (${detailBits})` : ''} is not in the Jafri family tree (married from outside the family).`;
+    const detailBits = [ext.parents, ext.location ? `${ext.location}` : ''].filter(Boolean).join(' · ');
+    storyLead = `${t(L, 'meetPrefix')} ${n1} ${andWord} ${n2}. ${n2}${detailBits ? ` (${detailBits})` : ''} ${t(L, 'notInTree')}`;
   } else {
-    badgeText = 'Parent & Children';
-    storyLead = `Meet ${p1.name}.`;
+    badgeText = t(L, 'parentAndChildren');
+    storyLead = `${t(L, 'meetPrefix')} ${n1}.`;
   }
 
   const parentJumpUid = p1.fatherUid || p1.motherUid || p1.canonicalParentUid;
@@ -526,14 +591,14 @@ function renderFamilyPage() {
     </div>
   ` : '';
 
-  const roleOf = (p) => p.gender === 'F' ? 'Mother / Wife' : (p.gender === 'M' ? 'Father / Husband' : 'Parent / Spouse');
-  const missingSpouseRole = p1.gender === 'M' ? 'Mother / Wife' : (p1.gender === 'F' ? 'Father / Husband' : 'Spouse');
+  const roleOf = (p) => p.gender === 'F' ? t(L, 'motherWife') : (p.gender === 'M' ? t(L, 'fatherHusband') : t(L, 'parentSpouse'));
+  const missingSpouseRole = p1.gender === 'M' ? t(L, 'motherWife') : (p1.gender === 'F' ? t(L, 'fatherHusband') : t(L, 'spouse'));
   const missingSpouseCard = `
     <article class="character-card unrecorded-spouse">
       <div style="font-size:2rem;line-height:1;margin:8px 0 6px;color:#8b5a1e;" aria-hidden="true">📜</div>
       <div class="role-label">${escapeHtml(missingSpouseRole)}</div>
-      <h3 class="char-name" style="font-size:1rem;color:#6b4423;">Not recorded in the family archive</h3>
-      <div class="char-parents">Original 58-page family record does not list this spouse’s name.</div>
+      <h3 class="char-name" style="font-size:1rem;color:#6b4423;">${escapeHtml(t(L, 'notRecorded'))}</h3>
+      <div class="char-parents">${escapeHtml(t(L, 'notRecordedDesc'))}</div>
     </article>
   `;
   const coupleStageHtml = p2 ? `
@@ -541,7 +606,7 @@ function renderFamilyPage() {
       ${renderPersonTile(p1, roleOf(p1))}
       <div class="marriage-heart">
         <div class="heart-medallion" aria-hidden="true">♥</div>
-        <div class="married-caption">Married</div>
+        <div class="married-caption">${escapeHtml(t(L, 'married'))}</div>
       </div>
       ${renderPersonTile(p2, roleOf(p2))}
     </div>
@@ -550,7 +615,7 @@ function renderFamilyPage() {
       ${renderPersonTile(p1, roleOf(p1))}
       <div class="marriage-heart">
         <div class="heart-medallion" aria-hidden="true">♥</div>
-        <div class="married-caption">Family</div>
+        <div class="married-caption">${escapeHtml(t(L, 'family'))}</div>
       </div>
       ${missingSpouseCard}
     </div>
@@ -558,7 +623,7 @@ function renderFamilyPage() {
 
   const childrenHtml = kids.length ? `
     <h3 class="chapter-title" style="font-size:1.35rem;text-align:center;margin:4px 0 8px;">
-      Their ${kids.length === 1 ? 'Child' : `Children (${kids.length} Brothers &amp; Sisters)`}
+      ${escapeHtml(kids.length === 1 ? t(L, 'theirChild') : t(L, 'theirChildren')(kids.length))}
     </h3>
     <div class="children-stack">
       ${kids.map((k, i) => {
@@ -568,27 +633,28 @@ function renderFamilyPage() {
           ? state.model.individuals[kFirst.partner1Uid === k.uid ? kFirst.partner2Uid : kFirst.partner1Uid]
           : null;
         const totalKChildren = kMarriages.reduce((sum, mid) => sum + state.model.marriages[mid].childrenUids.length, 0);
+        const kFirstWord = firstDisplayWord(k);
         return `
           <article class="child-row-card" data-jump-person="${escapeHtml(k.uid)}">
             <div class="child-avatar">${getCharacterSvg(k)}</div>
             <div class="child-info">
               <h4 class="char-name">${formatNameWithLineage(k)}</h4>
-              ${k.ur ? `<div class="char-urdu urdu urdu-block" style="font-size:1.05rem;margin-bottom:2px;" lang="ur">${escapeHtml(k.ur)}</div>` : ''}
+              ${state.lang !== 'ur' && k.ur ? `<div class="char-urdu urdu urdu-block" style="font-size:1.05rem;margin-bottom:2px;" lang="ur">${escapeHtml(k.ur)}</div>` : ''}
               ${renderHistoryBadge(k)}
               ${renderPakistanBadge(k)}
-              ${kSpouse ? `<div style="font-size:0.78rem;color:#6b4423;margin-top:2px;">${kSpouse.isCanonical ? 'Married in same family' : 'Married outside family'}: ${escapeHtml(kSpouse.name)}${kSpouse.lineageId ? ` · ${escapeHtml(kSpouse.lineageId)}` : ''}${!kSpouse.isCanonical && kSpouse.parentsText ? ` (${escapeHtml(kSpouse.parentsText)})` : ''}</div>` : ''}
+              ${kSpouse ? `<div style="font-size:0.78rem;color:#6b4423;margin-top:2px;">${escapeHtml(kSpouse.isCanonical ? t(L, 'marriedInSameShort') : t(L, 'marriedOutShort'))}: ${escapeHtml(displayPersonName(kSpouse))}${kSpouse.lineageId ? ` · ${escapeHtml(kSpouse.lineageId)}` : ''}${!kSpouse.isCanonical && kSpouse.parentsText ? ` (${escapeHtml(kSpouse.parentsText)})` : ''}</div>` : ''}
               <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:5px;">
                 <button type="button" class="tap-cta" data-jump-person="${escapeHtml(k.uid)}">
-                  ${kMarriages.length ? `Meet ${escapeHtml(k.name.split(' ')[0])}’s family` : `View ${escapeHtml(k.name.split(' ')[0])}`}
+                  ${escapeHtml(kMarriages.length ? t(L, 'meetFamilyBtn')(kFirstWord) : t(L, 'viewBtn')(kFirstWord))}
                 </button>
-                ${totalKChildren > 0 ? `<span class="branch-pill" style="margin-top:0;">${totalKChildren} ${totalKChildren === 1 ? 'child' : 'children'}</span>` : ''}
+                ${totalKChildren > 0 ? `<span class="branch-pill" style="margin-top:0;">${totalKChildren} ${escapeHtml(totalKChildren === 1 ? t(L, 'childSingular') : t(L, 'childPlural'))}</span>` : ''}
               </div>
             </div>
           </article>
         `;
       }).join('')}
     </div>
-  ` : `<p class="story-sub" style="text-align:center;margin:16px 0;">No children are recorded for this couple in the family archive.</p>`;
+  ` : `<p class="story-sub" style="text-align:center;margin:16px 0;">${escapeHtml(t(L, 'noChildrenRecorded'))}</p>`;
 
   const chronicleNote = HISTORICAL_NOTES[p1.uid] || (p2 && HISTORICAL_NOTES[p2.uid]) || null;
   const chronicleHtml = chronicleNote ? `
@@ -610,7 +676,7 @@ function renderFamilyPage() {
 
             <div class="chapter-head" style="margin-bottom:12px;">
               <div class="chapter-eyebrow">${escapeHtml(badgeText)}</div>
-              <h2 class="chapter-title" style="font-size:1.55rem;">Meet ${escapeHtml(p1.name)}${p2 ? ` &amp; ${escapeHtml(p2.name)}` : ''}</h2>
+              <h2 class="chapter-title" style="font-size:1.55rem;">${escapeHtml(t(L, 'meetPrefix'))} ${escapeHtml(n1)}${p2 ? ` &amp; ${escapeHtml(n2)}` : ''}</h2>
               <p class="story-lead" style="font-size:0.96rem;">${escapeHtml(storyLead)}</p>
             </div>
 
@@ -626,7 +692,7 @@ function renderFamilyPage() {
           ${renderCornerFiligree('tr')}
           ${renderCornerFiligree('br')}
           <div class="book-inner-frame">
-            <div class="chapter-eyebrow">The Next Generation</div>
+            <div class="chapter-eyebrow">${escapeHtml(t(L, 'nextGen'))}</div>
             ${childrenHtml}
           </div>
         </section>
@@ -636,13 +702,17 @@ function renderFamilyPage() {
 }
 
 function renderBookTabs() {
-  document.getElementById('bookTabs').innerHTML = BOOKS.map(b => `
-    <button type="button" class="journey-dot ${b.cls || ''} ${state.activeBook === b.id ? 'active' : ''}" data-open-book="${b.id}">
-      ${b.topFlags ? `<span class="tab-top-flags">${escapeHtml(b.topFlags)}</span>` : ''}
-      <span class="tab-label-desktop">${escapeHtml(b.label)}</span>
-      <span class="tab-label-mobile">${b.topFlags ? `${escapeHtml(b.topFlags.replace(/\s+/g, ''))} ` : ''}${escapeHtml(b.mobileLabel || b.label)}</span>
-    </button>
-  `).join('');
+  const tabDict = t(state.lang, 'tabs');
+  document.getElementById('bookTabs').innerHTML = BOOKS.map(b => {
+    const td = tabDict[b.id] || { label: b.label, mobile: b.mobileLabel || b.label };
+    return `
+      <button type="button" class="journey-dot ${b.cls || ''} ${state.activeBook === b.id ? 'active' : ''}" data-open-book="${b.id}">
+        ${b.topFlags ? `<span class="tab-top-flags">${escapeHtml(b.topFlags)}</span>` : ''}
+        <span class="tab-label-desktop">${escapeHtml(td.label)}</span>
+        <span class="tab-label-mobile">${b.topFlags ? `${escapeHtml(b.topFlags.replace(/\s+/g, ''))} ` : ''}${escapeHtml(td.mobile)}</span>
+      </button>
+    `;
+  }).join('');
 }
 
 function openBook(bookId, opts = { pushUrl: true }) {
@@ -1169,7 +1239,8 @@ async function init() {
   rebuildDerivedState(additions);
   renderAdminBar();
 
-  document.body.classList.add('hide-urdu');
+  state.lang = await detectInitialLang();
+  applyLanguageChrome();
   renderBookTabs();
 
   const urlPerson = new URLSearchParams(location.search).get('person');
@@ -1212,12 +1283,17 @@ async function init() {
       renderAdminBar();
       return;
     }
+    const langBtn = e.target.closest('[data-set-lang]');
+    if (langBtn) {
+      setLanguage(langBtn.dataset.setLang, true);
+      return;
+    }
     const copyBtn = e.target.closest('[data-copy-slug]');
     if (copyBtn) {
       const url = new URL(`${BASE_PATH}p/${copyBtn.dataset.copySlug}/`, location.href).href;
       navigator.clipboard?.writeText(url).catch(() => {});
-      copyBtn.textContent = '✓ Link Copied!';
-      setTimeout(() => { copyBtn.textContent = '🔗 Copy Page Link'; }, 1800);
+      copyBtn.textContent = `✓ ${t(state.lang, 'copiedLink')}`;
+      setTimeout(() => { copyBtn.textContent = `🔗 ${t(state.lang, 'copyLink')}`; }, 1800);
       return;
     }
     const shajraBtn = e.target.closest('[data-shajra-sec]');
@@ -1247,14 +1323,6 @@ async function init() {
     }
   });
 
-  document.getElementById('btnToggleUrdu').addEventListener('click', (e) => {
-    state.showUrdu = !state.showUrdu;
-    document.body.classList.toggle('hide-urdu', !state.showUrdu);
-    e.target.classList.toggle('on', state.showUrdu);
-    e.target.setAttribute('aria-pressed', String(state.showUrdu));
-    e.target.textContent = `Urdu Names: ${state.showUrdu ? 'ON' : 'OFF'}`;
-  });
-
   // Search across all canonical + external individuals
   const sInp = document.getElementById('storySearch');
   const sDrop = document.getElementById('storySearchResults');
@@ -1265,14 +1333,15 @@ async function init() {
       p.name.toLowerCase().includes(q)
       || (p.ur && p.ur.includes(q))
       || (p.lineageId && p.lineageId.toLowerCase().includes(q))
+      || autoHindiName(p.name).includes(q)
     ).slice(0, 20);
 
     sDrop.innerHTML = hits.map(p => `
       <button type="button" class="search-item" data-search-uid="${escapeHtml(p.uid)}">
-        <strong>${state.pakistanUids.has(p.uid) ? '🇵🇰 ' : ''}${escapeHtml(p.name)}</strong>${p.lineageId ? ` <span class="lineage-num">· ${escapeHtml(p.lineageId)}</span>` : ''}
+        <strong>${state.pakistanUids.has(p.uid) ? '🇵🇰 ' : ''}${escapeHtml(displayPersonName(p))}</strong>${p.lineageId ? ` <span class="lineage-num">· ${escapeHtml(p.lineageId)}</span>` : ''}
         <div style="font-size:0.74rem;color:#6b4423;margin-top:2px;">${escapeHtml(getSearchSubtitle(p))}</div>
       </button>
-    `).join('') || `<div class="search-item">No matching person</div>`;
+    `).join('') || `<div class="search-item">${escapeHtml(t(state.lang, 'noMatch'))}</div>`;
     sDrop.hidden = false;
   });
 
@@ -1293,6 +1362,7 @@ function scheduleWhatsAppPopup() {
     if (sessionStorage.getItem('jafri_wa_popup_seen') === '1') return;
     sessionStorage.setItem('jafri_wa_popup_seen', '1');
 
+    const L = state.lang;
     const msg = encodeURIComponent('Assalam-o-Alaikum, I would like to share a family photo / update for Shajra Khandan-e-Saadat.');
     const waUrl = `https://wa.me/918777786086?text=${msg}`;
 
@@ -1305,15 +1375,15 @@ function scheduleWhatsAppPopup() {
         <div class="wa-logo-ring">
           <img src="${ASSET_ROOT}logo.png" alt="Shajra Khandan-e-Saadat Logo" />
         </div>
-        <h3>Help Us Grow Our Family Tree!</h3>
-        <p>Do you have your family photos or want to get anything updated? Please send us a message on WhatsApp.</p>
+        <h3>${escapeHtml(t(L, 'waTitle'))}</h3>
+        <p>${escapeHtml(t(L, 'waBody'))}</p>
         <a href="${waUrl}" target="_blank" rel="noopener" class="wa-cta-btn" data-close-wa="1">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.12c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.95-.31-1.63-.61-2.86-1.24-4.73-4.12-4.87-4.31-.14-.19-1.16-1.55-1.16-2.95s.73-2.09.99-2.38c.26-.28.57-.35.76-.35.19 0 .38 0 .54.01.17.01.4-.07.63.48.24.57.81 1.98.88 2.12.07.14.12.31.02.5-.1.19-.14.31-.28.48-.14.17-.3.37-.43.5-.14.14-.29.29-.12.57.17.28.74 1.22 1.59 1.98 1.09.97 2.01 1.28 2.29 1.42.28.14.45.12.62-.07.17-.19.71-.83.9-1.12.19-.28.38-.24.64-.14.26.1 1.67.79 1.95.93.28.14.47.21.54.33.07.12.07.69-.17 1.37z"/>
           </svg>
-          <span>Send on WhatsApp</span>
+          <span>${escapeHtml(t(L, 'waCta'))}</span>
         </a>
-        <button type="button" class="wa-later-btn" data-close-wa="1">Maybe Later</button>
+        <button type="button" class="wa-later-btn" data-close-wa="1">${escapeHtml(t(L, 'waLater'))}</button>
       </div>
     `;
     document.body.appendChild(wrap);

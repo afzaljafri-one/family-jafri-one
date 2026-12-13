@@ -142,6 +142,81 @@ body.hide-urdu .urdu-block {
 
 .pill-toggle.on { background: var(--gold); color: var(--ink); }
 
+/* Prominent 3-Language Switcher (EN | हिंदी | اردو) */
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 250, 240, 0.14);
+  border: 2px solid #f7e3ab;
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+}
+
+.lang-opt {
+  border: none;
+  background: transparent;
+  color: #f7e3ab;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.lang-opt:hover {
+  background: rgba(247, 227, 171, 0.2);
+}
+
+.lang-opt.active {
+  background: linear-gradient(180deg, #f7e3ab 0%, #d4a345 100%);
+  color: #09172e;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+/* Hindi & Urdu mode typography */
+body.lang-hi,
+body.lang-hi .book-title,
+body.lang-hi .chapter-title,
+body.lang-hi .char-name {
+  font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+}
+
+body.lang-ur .storybook-stage,
+body.lang-ur .book-title,
+body.lang-ur .chapter-title,
+body.lang-ur .char-name,
+body.lang-ur .story-lead,
+body.lang-ur .story-sub,
+body.lang-ur .journey-dot,
+body.lang-ur .search-input,
+body.lang-ur .wa-modal {
+  font-family: 'Noto Naskh Arabic', 'Geeza Pro', serif;
+}
+
+body.lang-ur .storybook-stage,
+body.lang-ur .wa-modal {
+  direction: rtl;
+}
+
+body.lang-ur .char-name,
+body.lang-ur .story-lead,
+body.lang-ur .story-sub,
+body.lang-ur .chapter-title,
+body.lang-ur .search-input {
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+body.lang-ur .lineage-num {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
 /* Book Tabs Bar */
 .journey-bar {
   max-width: 1140px;
@@ -1251,6 +1326,14 @@ body.hide-urdu .urdu-block {
     padding: 8px 11px;
     font-size: 0.72rem;
     white-space: nowrap;
+  }
+  .lang-switcher {
+    border-width: 1.5px;
+    padding: 2px;
+  }
+  .lang-opt {
+    padding: 6px 8px;
+    font-size: 0.7rem;
   }
 
   /* Compact 2-row centered branch/section tabs with zero overflow */

@@ -3,7 +3,7 @@ import path from 'path';
 
 const ROOT = '/Users/afzaljafri/.gemini/antigravity/scratch/family-jafri-one';
 const MODEL_PATH = path.join(ROOT, 'storybook-model.json');
-const ASSET_VER = '20261213g';
+const ASSET_VER = '20261213h';
 
 const model = JSON.parse(fs.readFileSync(MODEL_PATH, 'utf8'));
 
@@ -120,7 +120,7 @@ for (const p of canonicalList) {
   <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png?v=${ASSET_VER}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../styles.css?v=${ASSET_VER}" />
   <script>
     window.__BASE_PATH__ = '../../';
@@ -152,9 +152,11 @@ for (const p of canonicalList) {
     </div>
 
     <div class="header-controls">
-      <button type="button" id="btnToggleUrdu" class="pill-toggle" aria-pressed="false">
-        Urdu Names: OFF
-      </button>
+      <div id="langSwitcher" class="lang-switcher" role="group" aria-label="Choose Language">
+        <button type="button" class="lang-opt active" data-set-lang="en">EN</button>
+        <button type="button" class="lang-opt" data-set-lang="hi">हिंदी</button>
+        <button type="button" class="lang-opt" data-set-lang="ur">اردو</button>
+      </div>
     </div>
   </header>
 
