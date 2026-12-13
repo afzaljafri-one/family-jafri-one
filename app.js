@@ -8,7 +8,7 @@ import {
   insertChild,
   uploadMemberPhoto
 } from './admin.js?v=20261213b';
-import { t, detectInitialLang, saveLang, autoHindiName } from './i18n.js?v=20261213p';
+import { t, detectInitialLang, saveLang, autoHindiName } from './i18n.js?v=20261213q';
 
 function gaEvent(name, params = {}) {
   try {
@@ -750,7 +750,7 @@ function openBook(bookId, opts = { pushUrl: true }) {
     state.activeMarriageId = null;
     state.activeFocusUid = null;
     if (opts.pushUrl && typeof history !== 'undefined') {
-      const homeUrl = new URL(BASE_PATH, location.href).pathname;
+      const homeUrl = new URL(ASSET_ROOT, location.href).pathname;
       if (location.pathname !== homeUrl) history.pushState({ bookId: 'WELCOME' }, '', homeUrl);
       document.title = 'Shajra Khandan-e-Saadat (The Jafri Family Tree)';
     }
@@ -792,7 +792,7 @@ function jumpToPerson(uid, opts = { pushUrl: true }) {
     state.activeMarriageId = null;
   }
   if (opts.pushUrl && p.slug && typeof history !== 'undefined') {
-    const targetPath = new URL(`${BASE_PATH}p/${p.slug}/`, location.href).pathname;
+    const targetPath = new URL(`${ASSET_ROOT}p/${p.slug}/`, location.href).pathname;
     if (location.pathname !== targetPath) {
       history.pushState({ uid: p.uid }, '', targetPath);
       gaPageView(targetPath, `${p.name}${p.lineageId ? ` · ${p.lineageId}` : ''} — Shajra Khandan-e-Saadat`);
@@ -1326,7 +1326,7 @@ async function init() {
     }
     const copyBtn = e.target.closest('[data-copy-slug]');
     if (copyBtn) {
-      const url = new URL(`${BASE_PATH}p/${copyBtn.dataset.copySlug}/`, location.href).href;
+      const url = new URL(`${ASSET_ROOT}p/${copyBtn.dataset.copySlug}/`, location.href).href;
       navigator.clipboard?.writeText(url).catch(() => {});
       copyBtn.textContent = `✓ ${t(state.lang, 'copiedLink')}`;
       setTimeout(() => { copyBtn.textContent = `🔗 ${t(state.lang, 'copyLink')}`; }, 1800);
