@@ -8,7 +8,7 @@ import {
   insertChild,
   uploadMemberPhoto
 } from './admin.js?v=20261213b';
-import { t, detectInitialLang, saveLang, autoHindiName } from './i18n.js?v=20261213h';
+import { t, detectInitialLang, saveLang, autoHindiName } from './i18n.js?v=20261213j';
 
 const BASE_PATH = (typeof window !== 'undefined' && window.__BASE_PATH__) ? window.__BASE_PATH__ : './';
 const ASSET_ROOT = (typeof location !== 'undefined' && (location.protocol === 'https:' || location.protocol === 'http:')) ? '/' : BASE_PATH;
@@ -77,6 +77,15 @@ function applyLanguageChrome() {
 
   const admBtn = document.getElementById('btnAdminAuth');
   if (admBtn) admBtn.textContent = t(lang, 'adminLogin');
+
+  const waDesk = document.querySelector('.wa-text-desktop');
+  if (waDesk) waDesk.textContent = t(lang, 'waBarText');
+  const waMob = document.querySelector('.wa-text-mobile');
+  if (waMob) waMob.textContent = t(lang, 'waBarTextMobile');
+  const waBtnD = document.querySelector('.wa-btn-desktop');
+  if (waBtnD) waBtnD.textContent = t(lang, 'waBarBtn');
+  const waBtnM = document.querySelector('.wa-btn-mobile');
+  if (waBtnM) waBtnM.textContent = t(lang, 'waBarBtnMobile');
 
   document.querySelectorAll('[data-set-lang]').forEach(btn => {
     const active = btn.dataset.setLang === lang;
@@ -1283,6 +1292,11 @@ async function init() {
       renderAdminBar();
       return;
     }
+    const waFlowBtn = e.target.closest('[data-open-wa-flow]');
+    if (waFlowBtn) {
+      openWhatsAppFlowModal();
+      return;
+    }
     const langBtn = e.target.closest('[data-set-lang]');
     if (langBtn) {
       setLanguage(langBtn.dataset.setLang, true);
@@ -1351,6 +1365,142 @@ async function init() {
     sDrop.hidden = true;
     jumpToPerson(item.dataset.searchUid);
   });
+}
+
+function buildWhatsAppMessage(updateType, person) {
+  const nameLine = person.lineageId ? `${person.name} · ${person.lineageId}` : person.name;
+  const famLine = getSearchSubtitle(person);
+  if (updateType === 'name') {
+    return `Assalam-o-Alaikum,\nI would like to request a *Name Update*:\n• *Person:* ${nameLine}\n• *Family:* ${famLine}\n• *Corrected Name / Details:* `;
+  }
+  if (updateType === 'child') {
+    return `Assalam-o-Alaikum,\nI would like to request a *Child Update*:\n• *Parent:* ${nameLine}\n• *Family:* ${famLine}\n• *Child Name / Birth Date / Details:* `;
+  }
+  if (updateType === 'spouse') {
+    return `Assalam-o-Alaikum,\nI would like to request a *Spouse Update*:\n• *Member:* ${nameLine}\n• *Family:* ${famLine}\n• *Spouse Name / Parents / City:* `;
+  }
+  return `Assalam-o-Alaikum,\nI would like to request a *Photo Update*:\n• *Person:* ${nameLine}\n• *Family:* ${famLine}\n• I am attaching the photo below.`;
+}
+
+function openWhatsAppFlowModal() {
+  document.getElementById('waFlowBackdrop')?.remove();
+  const L = state.lang;
+  const TYPES = [
+    { id: 'name', emoji: '✏️', label: t(L, 'waTypeName') },
+    { id: 'child', emoji: '👶', label: t(L, 'waTypeChild') },
+    { id: 'spouse', emoji: '💍', label: t(L, 'waTypeSpouse') },
+    { id: 'photo', emoji: '📸', label: t(L, 'waTypePhoto') }
+  ];
+
+  let step = 1;
+  let chosenType = null;
+  let chosenPerson = null;
+
+  const wrap = document.createElement('div');
+  wrap.className = 'admin-modal-backdrop';
+  wrap.id = 'waFlowBackdrop';
+
+  const waIconSvg = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.12c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.95-.31-1.63-.61-2.86-1.24-4.73-4.12-4.87-4.31-.14-.19-1.16-1.55-1.16-2.95s.73-2.09.99-2.38c.26-.28.57-.35.76-.35.19 0 .38 0 .54.01.17.01.4-.07.63.48.24.57.81 1.98.88 2.12.07.14.12.31.02.5-.1.19-.14.31-.28.48-.14.17-.3.37-.43.5-.14.14-.29.29-.12.57.17.28.74 1.22 1.59 1.98 1.09.97 2.01 1.28 2.29 1.42.28.14.45.12.62-.07.17-.19.71-.83.9-1.12.19-.28.38-.24.64-.14.26.1 1.67.79 1.95.93.28.14.47.21.54.33.07.12.07.69-.17 1.37z"/></svg>`;
+
+  const renderModal = () => {
+    if (step === 1) {
+      wrap.innerHTML = `
+        <div class="wa-flow-modal" role="dialog" aria-modal="true" aria-label="WhatsApp Update Request">
+          <button type="button" class="wa-close-btn" data-close-waflow="1" aria-label="Close">&times;</button>
+          <div class="wa-flow-top">
+            <span class="wa-flow-step-lbl">${escapeHtml(t(L, 'waStepLabel')(1))}</span>
+          </div>
+          <div class="wa-flow-progress"><span class="on"></span><span></span></div>
+          <h3 class="wa-flow-title">${escapeHtml(t(L, 'waStep1Title'))}</h3>
+          <div class="wa-type-grid">
+            ${TYPES.map(tp => `
+              <button type="button" class="wa-type-card" data-wa-type="${tp.id}">
+                <span class="wa-type-emoji" aria-hidden="true">${tp.emoji}</span>
+                <span>${escapeHtml(tp.label)}</span>
+              </button>
+            `).join('')}
+          </div>
+          <p class="wa-flow-hint">${escapeHtml(t(L, 'waStep1Hint'))}</p>
+        </div>
+      `;
+    } else {
+      const tp = TYPES.find(x => x.id === chosenType) || TYPES[0];
+      const msgText = chosenPerson ? buildWhatsAppMessage(chosenType, chosenPerson) : '';
+      const waUrl = chosenPerson ? `https://wa.me/918777786086?text=${encodeURIComponent(msgText)}` : '#';
+      wrap.innerHTML = `
+        <div class="wa-flow-modal" role="dialog" aria-modal="true" aria-label="Select Family Member">
+          <button type="button" class="wa-close-btn" data-close-waflow="1" aria-label="Close">&times;</button>
+          <div class="wa-flow-top">
+            <button type="button" class="wa-flow-back" data-wa-back="1">${escapeHtml(t(L, 'waBack'))}</button>
+            <span class="wa-flow-step-lbl">${escapeHtml(t(L, 'waStepLabel')(2))}</span>
+          </div>
+          <div class="wa-flow-progress"><span class="on"></span><span class="on"></span></div>
+          <div class="wa-selected-type-pill">${tp.emoji} ${escapeHtml(tp.label)}</div>
+          <div class="wa-picker-wrap">
+            <input type="search" id="waFlowSearch" class="wa-picker-input" autocomplete="off" placeholder="${escapeHtml(t(L, 'waPickPlaceholder'))}" value="${chosenPerson ? escapeHtml(displayPersonName(chosenPerson)) : ''}" />
+            <div id="waFlowDrop" class="wa-picker-drop" hidden></div>
+          </div>
+          ${chosenPerson ? `
+            <div class="wa-msg-preview">
+              <span class="wa-msg-preview-lbl">${escapeHtml(t(L, 'waPreviewLabel'))}</span>
+              ${escapeHtml(msgText)}
+            </div>
+          ` : ''}
+          <a href="${waUrl}" target="_blank" rel="noopener" class="wa-cta-btn ${chosenPerson ? '' : 'disabled'}" style="width:100%;" ${chosenPerson ? 'data-close-waflow="1"' : 'aria-disabled="true"'}>
+            ${waIconSvg}
+            <span>${escapeHtml(t(L, 'waCta'))}</span>
+          </a>
+        </div>
+      `;
+      const inp = wrap.querySelector('#waFlowSearch');
+      const drop = wrap.querySelector('#waFlowDrop');
+      inp?.addEventListener('input', () => {
+        const q = inp.value.trim().toLowerCase();
+        if (!q) { drop.hidden = true; return; }
+        const hits = Object.values(state.model.individuals).filter(p =>
+          p.name.toLowerCase().includes(q)
+          || (p.ur && p.ur.includes(q))
+          || (p.lineageId && p.lineageId.toLowerCase().includes(q))
+          || autoHindiName(p.name).includes(q)
+        ).slice(0, 15);
+        drop.innerHTML = hits.map(p => `
+          <button type="button" class="search-item" data-wa-pick="${escapeHtml(p.uid)}">
+            <strong>${state.pakistanUids.has(p.uid) ? '🇵🇰 ' : ''}${escapeHtml(displayPersonName(p))}</strong>${p.lineageId ? ` <span class="lineage-num">· ${escapeHtml(p.lineageId)}</span>` : ''}
+            <div style="font-size:0.74rem;color:#6b4423;margin-top:2px;">${escapeHtml(getSearchSubtitle(p))}</div>
+          </button>
+        `).join('') || `<div class="search-item">${escapeHtml(t(L, 'noMatch'))}</div>`;
+        drop.hidden = false;
+      });
+      setTimeout(() => inp?.focus(), 60);
+    }
+  };
+
+  wrap.addEventListener('click', (e) => {
+    if (e.target === wrap || e.target.closest('[data-close-waflow]')) {
+      wrap.remove();
+      return;
+    }
+    const typeBtn = e.target.closest('[data-wa-type]');
+    if (typeBtn) {
+      chosenType = typeBtn.dataset.waType;
+      step = 2;
+      renderModal();
+      return;
+    }
+    if (e.target.closest('[data-wa-back]')) {
+      step = 1;
+      renderModal();
+      return;
+    }
+    const pickBtn = e.target.closest('[data-wa-pick]');
+    if (pickBtn) {
+      chosenPerson = state.model.individuals[pickBtn.dataset.waPick] || null;
+      renderModal();
+    }
+  });
+
+  renderModal();
+  document.body.appendChild(wrap);
 }
 
 function scheduleWhatsAppPopup() {
