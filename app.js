@@ -8,7 +8,7 @@ import {
   insertChild,
   uploadMemberPhoto
 } from './admin.js?v=20261213t';
-import { t, detectInitialLang, saveLang, autoHindiName } from './i18n.js?v=20261213u';
+import { t, detectInitialLang, saveLang, autoHindiName } from './i18n.js?v=20261213v';
 
 function gaEvent(name, params = {}) {
   try {
@@ -79,8 +79,15 @@ function applyLanguageChrome() {
   state.showUrdu = lang === 'ur';
   document.body.classList.toggle('hide-urdu', lang !== 'ur');
 
-  const titleEl = document.querySelector('.book-title');
-  if (titleEl) titleEl.textContent = t(lang, 'siteTitle');
+  const titleMain = document.querySelector('.book-title-main');
+  const titleSub = document.querySelector('.book-title-sub');
+  if (titleMain && titleSub) {
+    titleMain.textContent = t(lang, 'siteTitleMain');
+    titleSub.textContent = t(lang, 'siteTitleSub');
+  } else {
+    const titleEl = document.querySelector('.book-title');
+    if (titleEl) titleEl.textContent = t(lang, 'siteTitle');
+  }
 
   const sInp = document.getElementById('storySearch');
   if (sInp) {
@@ -94,10 +101,8 @@ function applyLanguageChrome() {
   const admBtn = document.getElementById('btnAdminAuth');
   if (admBtn) admBtn.textContent = t(lang, 'adminLogin');
 
-  const waDesk = document.querySelector('.wa-text-desktop');
-  if (waDesk) waDesk.textContent = t(lang, 'waBarText');
-  const waMob = document.querySelector('.wa-text-mobile');
-  if (waMob) waMob.textContent = t(lang, 'waBarTextMobile');
+  const waInline = document.querySelector('.wa-inline-txt');
+  if (waInline) waInline.textContent = t(lang, 'waInlineShort');
   const waBtnD = document.querySelector('.wa-btn-desktop');
   if (waBtnD) waBtnD.textContent = t(lang, 'waBarBtn');
   const waBtnM = document.querySelector('.wa-btn-mobile');

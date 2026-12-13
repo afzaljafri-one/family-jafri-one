@@ -13,6 +13,9 @@ export const LANG_OPTIONS = [
 export const UI_STRINGS = {
   en: {
     siteTitle: 'Shajra Khandan-e-Saadat (The Jafri Family Tree)',
+    siteTitleMain: 'Shajra Khandan-e-Saadat',
+    siteTitleSub: '(The Jafri Family Tree)',
+    waInlineShort: 'Photo or child/spouse update?',
     searchPlaceholder: 'Search Your Name...',
     searchAria: 'Search Your Name in the family tree',
     noMatch: 'No matching person',
@@ -105,6 +108,9 @@ export const UI_STRINGS = {
   },
   hi: {
     siteTitle: 'शजरा ख़ानदान-ए-सादात (जाफ़री परिवार वृक्ष)',
+    siteTitleMain: 'शजरा ख़ानदान-ए-सादात',
+    siteTitleSub: '(जाफ़री परिवार वृक्ष)',
+    waInlineShort: 'फ़ोटो या विवरण अपडेट?',
     searchPlaceholder: 'अपना नाम खोजें...',
     searchAria: 'परिवार वृक्ष में अपना नाम खोजें',
     noMatch: 'कोई मिलान नहीं मिला',
@@ -197,6 +203,9 @@ export const UI_STRINGS = {
   },
   ur: {
     siteTitle: 'شجرہ خاندانِ سادات (جعفری فیملی ٹری)',
+    siteTitleMain: 'شجرہ خاندانِ سادات',
+    siteTitleSub: '(جعفری فیملی ٹری)',
+    waInlineShort: 'تصویر یا تفصیل اپ ڈیٹ؟',
     searchPlaceholder: 'اپنا نام تلاش کریں...',
     searchAria: 'شجرہ نسب میں اپنا نام تلاش کریں',
     noMatch: 'کوئی نام نہیں ملا',
