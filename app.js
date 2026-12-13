@@ -1,3 +1,5 @@
+const BASE_PATH = (typeof window !== 'undefined' && window.__BASE_PATH__) ? window.__BASE_PATH__ : './';
+
 const state = {
   model: null,
   shajraPages: [],
@@ -256,12 +258,12 @@ function renderWelcome() {
     {
       label: '4. اردو معروضات',
       html: `
-        <img class="shajra-urdu-scan" src="./shajra-p8-0.png" alt="Urdu Preface Page 8 (Part 1)" />
-        <img class="shajra-urdu-scan" src="./shajra-p8-1.png" alt="Urdu Preface Page 8 (Part 2)" />
-        <img class="shajra-urdu-scan" src="./shajra-p8-2.png" alt="Urdu Preface Page 8 (Part 3)" />
-        <img class="shajra-urdu-scan" src="./shajra-p9-0.png" alt="Urdu Preface Page 9 (Part 1)" />
-        <img class="shajra-urdu-scan" src="./shajra-p9-1.png" alt="Urdu Preface Page 9 (Part 2)" />
-        <img class="shajra-urdu-scan" src="./shajra-p10-0.png" alt="Urdu Preface Page 10" />
+        <img class="shajra-urdu-scan" src="${BASE_PATH}shajra-p8-0.png" alt="Urdu Preface Page 8 (Part 1)" />
+        <img class="shajra-urdu-scan" src="${BASE_PATH}shajra-p8-1.png" alt="Urdu Preface Page 8 (Part 2)" />
+        <img class="shajra-urdu-scan" src="${BASE_PATH}shajra-p8-2.png" alt="Urdu Preface Page 8 (Part 3)" />
+        <img class="shajra-urdu-scan" src="${BASE_PATH}shajra-p9-0.png" alt="Urdu Preface Page 9 (Part 1)" />
+        <img class="shajra-urdu-scan" src="${BASE_PATH}shajra-p9-1.png" alt="Urdu Preface Page 9 (Part 2)" />
+        <img class="shajra-urdu-scan" src="${BASE_PATH}shajra-p10-0.png" alt="Urdu Preface Page 10" />
       `
     }
   ];
@@ -304,7 +306,7 @@ function renderWelcome() {
           ${renderCornerFiligree('br')}
           <div class="book-inner-frame">
             <div class="shajra-photo-frame">
-              <img src="./shajra-p5-0.png" alt="Syed Rafiq Ali & Syed Zahoor Ali — Historical Photograph from Shajra Document" />
+              <img src="${BASE_PATH}shajra-p5-0.png" alt="Syed Rafiq Ali & Syed Zahoor Ali — Historical Photograph from Shajra Document" />
               <div class="shajra-photo-caption">Syed Rafiq Ali &amp; Syed Zahoor Ali (Exact Photograph from Shajra Document)</div>
             </div>
 
@@ -357,6 +359,30 @@ function renderAncestorButtons(person) {
   `;
 }
 
+function renderShareLinkButton(person) {
+  if (!person || !person.slug) return '';
+  return `<button type="button" class="share-link-btn" data-copy-slug="${escapeHtml(person.slug)}">🔗 Copy Page Link</button>`;
+}
+
+function getSiblings(person) {
+  if (!person) return [];
+  const par = getDirectParent(person);
+  if (!par) return [];
+  const seen = new Set([person.uid]);
+  const sibs = [];
+  for (const mid of (state.marriagesByPerson.get(par.uid) || [])) {
+    const m = state.model.marriages[mid];
+    if (!m) continue;
+    for (const cid of m.childrenUids) {
+      if (!seen.has(cid) && state.model.individuals[cid]) {
+        seen.add(cid);
+        sibs.push(state.model.individuals[cid]);
+      }
+    }
+  }
+  return sibs;
+}
+
 function renderFamilyPage() {
   const m = state.model.marriages[state.activeMarriageId];
   if (!m) {
@@ -365,6 +391,28 @@ function renderFamilyPage() {
     if (!p) { renderWelcome(); return; }
     document.getElementById('storyProgress').textContent = `${p.originBranch}`;
     const isPkPage = state.pakistanUids.has(p.uid);
+    const sibs = getSiblings(p);
+    const sibHtml = sibs.length ? `
+      <h3 class="chapter-title" style="font-size:1.25rem;text-align:center;margin:14px 0 8px;">
+        Brothers &amp; Sisters (${sibs.length})
+      </h3>
+      <div class="children-stack">
+        ${sibs.map(s => `
+          <article class="child-row-card" data-jump-person="${escapeHtml(s.uid)}">
+            <div class="child-avatar">${getCharacterSvg(s)}</div>
+            <div class="child-info">
+              <h4 class="char-name">${formatNameWithLineage(s)}</h4>
+              ${s.ur ? `<div class="char-urdu urdu urdu-block" style="font-size:1.05rem;margin-bottom:2px;" lang="ur">${escapeHtml(s.ur)}</div>` : ''}
+              ${renderHistoryBadge(s)}
+              ${renderPakistanBadge(s)}
+              <div style="margin-top:5px;">
+                <button type="button" class="tap-cta" data-jump-person="${escapeHtml(s.uid)}">View ${escapeHtml(s.name.split(' ')[0])}</button>
+              </div>
+            </div>
+          </article>
+        `).join('')}
+      </div>
+    ` : '';
     document.getElementById('storybookPage').innerHTML = `
       <div class="illuminated-book-shell ${isPkPage ? 'pakistan-theme' : ''}">
         <div class="illuminated-spread">
@@ -381,6 +429,7 @@ function renderFamilyPage() {
               <div class="single-stage">
                 ${renderPersonTile(p, 'Family Member')}
               </div>
+              ${renderShareLinkButton(p)}
             </div>
           </section>
 
@@ -388,11 +437,11 @@ function renderFamilyPage() {
             ${renderCornerFiligree('tr')}
             ${renderCornerFiligree('br')}
             <div class="book-inner-frame">
-              <div class="chapter-eyebrow">The Next Generation</div>
-              <h3 class="chapter-title" style="font-size:1.4rem;text-align:center;">Family Archive Note</h3>
-              <p class="story-sub" style="text-align:center;margin:18px 0;">
+              <div class="chapter-eyebrow">Family Details</div>
+              <p class="story-sub" style="text-align:center;margin:10px 0;">
                 No marriage or children are recorded for ${escapeHtml(p.name)} in the family archive.
               </p>
+              ${sibHtml}
             </div>
           </section>
         </div>
@@ -551,6 +600,7 @@ function renderFamilyPage() {
             ${multiMarriageSwitcher}
             ${unverifiedWarn}
             ${coupleStageHtml}
+            ${renderShareLinkButton(p1)}
             ${chronicleHtml}
           </div>
         </section>
@@ -577,12 +627,17 @@ function renderBookTabs() {
   `).join('');
 }
 
-function openBook(bookId) {
+function openBook(bookId, opts = { pushUrl: true }) {
   state.activeBook = bookId;
   renderBookTabs();
   if (bookId === 'WELCOME') {
     state.activeMarriageId = null;
     state.activeFocusUid = null;
+    if (opts.pushUrl && typeof history !== 'undefined') {
+      const homeUrl = new URL(BASE_PATH, location.href).pathname;
+      if (location.pathname !== homeUrl) history.pushState({ bookId: 'WELCOME' }, '', homeUrl);
+      document.title = 'Shajra Khandan-e-Saadat (The Jafri Family Tree)';
+    }
     renderWelcome();
     return;
   }
@@ -598,7 +653,7 @@ function openBook(bookId) {
   renderFamilyPage();
 }
 
-function jumpToPerson(uid) {
+function jumpToPerson(uid, opts = { pushUrl: true }) {
   const p = state.model.individuals[uid];
   if (!p) return;
   // Switch book tab to match person's branch
@@ -619,6 +674,11 @@ function jumpToPerson(uid) {
     state.activeMarriageId = mids[0];
   } else {
     state.activeMarriageId = null;
+  }
+  if (opts.pushUrl && p.slug && typeof history !== 'undefined') {
+    const targetPath = new URL(`${BASE_PATH}p/${p.slug}/`, location.href).pathname;
+    if (location.pathname !== targetPath) history.pushState({ uid: p.uid }, '', targetPath);
+    document.title = `${p.name}${p.lineageId ? ` · ${p.lineageId}` : ''} — Shajra Khandan-e-Saadat`;
   }
   renderFamilyPage();
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -656,8 +716,8 @@ function buildBookOrders() {
 
 async function init() {
   const [resp, shajraResp] = await Promise.all([
-    fetch('./storybook-model.json'),
-    fetch('./shajra-preface.json')
+    fetch(`${BASE_PATH}storybook-model.json`),
+    fetch(`${BASE_PATH}shajra-preface.json`)
   ]);
   state.model = await resp.json();
   state.shajraPages = await shajraResp.json();
@@ -694,9 +754,38 @@ async function init() {
 
   document.body.classList.add('hide-urdu');
   renderBookTabs();
-  renderWelcome();
+
+  const urlPerson = new URLSearchParams(location.search).get('person');
+  const initialUid = (typeof window !== 'undefined' && window.__INITIAL_PERSON_UID__) || urlPerson;
+  if (initialUid && state.model.individuals[initialUid]) {
+    jumpToPerson(initialUid, { pushUrl: false });
+  } else {
+    renderWelcome();
+  }
+
+  window.addEventListener('popstate', (ev) => {
+    const stUid = ev.state?.uid;
+    if (stUid && state.model.individuals[stUid]) {
+      jumpToPerson(stUid, { pushUrl: false });
+    } else {
+      const m = location.pathname.match(/\/p\/([^/]+)\/?$/);
+      if (m) {
+        const hit = Object.values(state.model.individuals).find(x => x.slug === m[1]);
+        if (hit) { jumpToPerson(hit.uid, { pushUrl: false }); return; }
+      }
+      openBook('WELCOME', { pushUrl: false });
+    }
+  });
 
   document.body.addEventListener('click', (e) => {
+    const copyBtn = e.target.closest('[data-copy-slug]');
+    if (copyBtn) {
+      const url = new URL(`${BASE_PATH}p/${copyBtn.dataset.copySlug}/`, location.href).href;
+      navigator.clipboard?.writeText(url).catch(() => {});
+      copyBtn.textContent = '✓ Link Copied!';
+      setTimeout(() => { copyBtn.textContent = '🔗 Copy Page Link'; }, 1800);
+      return;
+    }
     const shajraBtn = e.target.closest('[data-shajra-sec]');
     if (shajraBtn) {
       state.shajraSection = Number(shajraBtn.dataset.shajraSec) || 0;
