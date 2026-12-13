@@ -53,12 +53,12 @@ body.hide-urdu .urdu-block {
 .storybook-header {
   background: linear-gradient(90deg, var(--burgundy-deep), var(--burgundy));
   border-bottom: 2.5px solid var(--gold);
-  padding: 12px 24px;
+  padding: 8px 22px;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   box-shadow: 0 4px 16px rgba(59, 9, 14, 0.18);
 }
 
@@ -1138,23 +1138,23 @@ body.lang-ur .lineage-num {
 
 .member-photo-avatar {
   width: 96px;
-  height: 96px;
+  height: 112px;
   border-radius: 14px;
-  object-fit: contain;
-  object-position: center center;
-  padding: 3px;
+  object-fit: cover;
+  object-position: center 20%;
   border: 2.5px solid var(--gold);
-  background: linear-gradient(145deg, #fffdf7 0%, #f5e9ce 100%);
+  background: #faf0da;
   box-shadow: 0 0 0 3px rgba(212, 163, 69, 0.28), 0 6px 16px rgba(9, 23, 46, 0.18);
   display: inline-block;
   margin-bottom: 4px;
 }
 
 .child-row-card .child-avatar .member-photo-avatar {
-  width: 64px;
-  height: 64px;
+  width: 62px;
+  height: 72px;
   border-radius: 12px;
-  padding: 2px;
+  object-fit: cover;
+  object-position: center 20%;
   margin-bottom: 0;
   box-shadow: 0 0 0 2px rgba(212, 163, 69, 0.24), 0 4px 10px rgba(9, 23, 46, 0.14);
 }
@@ -1313,19 +1313,19 @@ body.lang-ur .lineage-num {
 /* Header Slim WhatsApp Callout Bar */
 .wa-callout-wrap {
   max-width: 1140px;
-  margin: 12px auto 0;
+  margin: 6px auto 0;
   padding: 0 20px;
 }
 .wa-callout-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   background: linear-gradient(180deg, #fffdf8 0%, #faf3e4 100%);
   border: 1.5px solid var(--border-gold);
   border-left: 5px solid #25d366;
-  border-radius: 14px;
-  padding: 10px 16px;
+  border-radius: 12px;
+  padding: 6px 14px;
   box-shadow: 0 4px 14px rgba(9, 23, 46, 0.08);
 }
 body.lang-ur .wa-callout-bar {
@@ -1712,8 +1712,7 @@ body.lang-ur .wa-flow-top { padding-right: 0; padding-left: 28px; }
   }
   .book-leaf .character-card .member-photo-avatar {
     width: 78px;
-    height: 78px;
-    padding: 2px;
+    height: 90px;
   }
   .book-leaf .character-card .role-label {
     font-size: 0.58rem;
@@ -1761,9 +1760,8 @@ body.lang-ur .wa-flow-top { padding-right: 0; padding-left: 28px; }
     height: 46px;
   }
   .child-row-card .child-avatar .member-photo-avatar {
-    width: 56px;
-    height: 56px;
-    padding: 2px;
+    width: 54px;
+    height: 64px;
   }
   .child-row-card .char-name {
     font-size: 0.94rem;
