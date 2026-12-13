@@ -177,6 +177,9 @@ body.hide-urdu .urdu-block {
   letter-spacing: 0.05em;
   margin-bottom: 2px;
 }
+.tab-label-mobile { display: none; }
+.tab-label-desktop { display: inline; }
+
 .journey-dot:hover { transform: translateY(-1px); filter: brightness(1.08); }
 
 .journey-dot.tab-welcome { background: linear-gradient(180deg, #16325e 0%, #09172e 100%); }
@@ -304,7 +307,6 @@ body.hide-urdu .urdu-block {
 .child-row-card .tap-cta { margin-top: 6px; padding: 5px 13px; font-size: 0.74rem; }
 
 @media (max-width: 600px) {
-  .ancestors-bar { grid-template-columns: 1fr; }
   .child-row-card { grid-template-columns: 52px 1fr; padding: 10px 11px; }
 }
 
@@ -1205,16 +1207,253 @@ body.hide-urdu .urdu-block {
 }
 
 @media (max-width: 768px) {
-  .storybook-header { padding: 10px 12px; }
-  .book-title { font-size: 1.1rem; }
-  .search-wrap { max-width: none; flex: 1 1 100%; }
-  .journey-bar { padding: 0 12px; }
-  .storybook-stage { padding: 0 12px; margin: 12px auto 68px; }
-  .book-page { padding: 18px 14px; border-radius: 18px; }
-  .chapter-title { font-size: 1.4rem; }
-  .couple-stage { grid-template-columns: 1fr; gap: 10px; }
-  .marriage-heart { flex-direction: row; justify-content: center; }
-  .heart-medallion { width: 40px; height: 40px; font-size: 1.05rem; }
+  .storybook-header {
+    padding: 10px 12px 12px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 9px 8px;
+    align-items: center;
+  }
+  .brand-area {
+    grid-column: 1 / -1;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+  }
+  .book-emblem {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    flex-shrink: 0;
+  }
+  .book-title {
+    font-size: 1.02rem;
+    line-height: 1.2;
+    text-align: center;
+  }
+  .search-wrap {
+    max-width: none;
+    flex: none;
+    min-width: 0;
+  }
+  .search-input {
+    padding: 8px 12px 8px 32px;
+    font-size: 0.82rem;
+  }
+  .search-icon {
+    left: 11px;
+    font-size: 0.8rem;
+  }
+  .header-controls {
+    flex-wrap: nowrap;
+  }
+  .pill-toggle {
+    padding: 8px 11px;
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+
+  /* Compact 2-row centered branch/section tabs with zero overflow */
+  .journey-bar {
+    margin: 10px auto 0;
+    padding: 0 8px;
+    gap: 6px;
+  }
+  .journey-dots {
+    width: 100%;
+    gap: 5px;
+  }
+  .tab-top-flags,
+  .tab-label-desktop {
+    display: none;
+  }
+  .tab-label-mobile {
+    display: inline;
+  }
+  .journey-dot {
+    padding: 6px 10px;
+    font-size: 0.72rem;
+    border-width: 1.5px;
+    line-height: 1.2;
+    flex-direction: row;
+    white-space: nowrap;
+  }
+  .journey-dot.active {
+    transform: none;
+    outline-width: 2px;
+    border-width: 1.5px;
+  }
+  .chapter-counter {
+    font-size: 0.72rem;
+  }
+
+  /* Edge-to-edge clean ivory card on mobile (remove heavy outer leather frame) */
+  .storybook-stage {
+    padding: 0 8px;
+    margin: 8px auto 24px;
+  }
+  .illuminated-book-shell {
+    padding: 0;
+    border: none;
+    background: none;
+    box-shadow: none;
+    border-radius: 16px;
+  }
+  .illuminated-book-shell.pakistan-theme {
+    background: linear-gradient(135deg, #ffffff 0%, #01411C 18%, #015926 100%);
+    padding: 4px;
+    border-radius: 16px;
+  }
+  .illuminated-spread {
+    border-radius: 14px;
+    border: 1.5px solid var(--gold);
+    box-shadow: 0 6px 20px rgba(9, 23, 46, 0.12);
+  }
+  .book-leaf {
+    padding: 12px 10px;
+  }
+  .corner-filigree {
+    width: 28px;
+    height: 28px;
+    opacity: 0.5;
+  }
+  .book-inner-frame {
+    padding: 12px 10px;
+    border-radius: 10px;
+  }
+  .book-page { padding: 16px 12px; border-radius: 16px; }
+  .chapter-title { font-size: 1.28rem !important; }
+  .story-lead { font-size: 0.88rem !important; }
+  .story-sub { font-size: 0.8rem; }
+
+  /* 3-generation ancestor chips side-by-side inside the screen */
+  .ancestors-bar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    margin-bottom: 10px;
+  }
+  .anc-pill {
+    border-radius: 10px;
+    padding: 7px 4px;
+    min-width: 0;
+  }
+  .anc-pill .anc-rel {
+    font-size: 0.6rem;
+    margin-bottom: 2px;
+  }
+  .anc-pill .anc-name {
+    font-size: 0.68rem;
+    white-space: normal;
+    line-height: 1.18;
+    overflow-wrap: anywhere;
+  }
+
+  /* Compact side-by-side couple cards on phones */
+  .couple-stage {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 6px;
+    align-items: stretch;
+  }
+  .book-leaf .character-card {
+    padding: 10px 6px;
+    border-radius: 12px;
+  }
+  .book-leaf .character-card svg,
+  .book-leaf .character-card .member-photo-avatar {
+    width: 50px;
+    height: 50px;
+  }
+  .book-leaf .character-card .role-label {
+    font-size: 0.58rem;
+  }
+  .book-leaf .character-card .char-name {
+    font-size: 0.86rem;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  .lineage-num {
+    font-size: 0.66rem;
+    white-space: normal;
+  }
+  .branch-pill {
+    font-size: 0.62rem;
+    padding: 3px 7px;
+  }
+  .char-parents {
+    font-size: 0.68rem;
+  }
+  .marriage-heart {
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+  }
+  .book-leaf .heart-medallion,
+  .heart-medallion {
+    width: 28px;
+    height: 28px;
+    font-size: 0.82rem;
+    border-width: 1.5px;
+  }
+  .married-caption {
+    font-size: 0.62rem;
+  }
+
+  /* Compact children rows */
+  .child-row-card {
+    grid-template-columns: 48px minmax(0, 1fr);
+    padding: 9px 10px;
+    gap: 9px;
+  }
+  .child-row-card .child-avatar svg,
+  .child-row-card .child-avatar .member-photo-avatar {
+    width: 46px;
+    height: 46px;
+  }
+  .child-row-card .char-name {
+    font-size: 0.94rem;
+  }
+
+  /* Home page preface tweaks */
+  .shajra-tabs {
+    gap: 4px;
+  }
+  .shajra-tab {
+    padding: 4px 9px;
+    font-size: 0.69rem;
+  }
+  .shajra-scroll-body {
+    max-height: 260px;
+    font-size: 0.82rem;
+    padding: 10px;
+  }
+
+  /* WhatsApp popup spacing on mobile */
+  .admin-modal-backdrop {
+    padding: 18px;
+  }
+  .wa-modal {
+    max-width: 340px;
+    padding: 24px 20px 20px;
+    border-radius: 18px;
+  }
+  .wa-logo-ring {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 12px;
+  }
+  .wa-modal h3 {
+    font-size: 1.32rem;
+  }
+  .wa-modal p {
+    font-size: 0.88rem;
+    margin-bottom: 16px;
+  }
+  .wa-cta-btn {
+    width: 100%;
+    padding: 12px 18px;
+    font-size: 0.92rem;
+  }
+
   .page-nav { flex-direction: column; }
   .nav-btn { width: 100%; text-align: center; }
 }

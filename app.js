@@ -10,6 +10,7 @@ import {
 } from './admin.js?v=20261213b';
 
 const BASE_PATH = (typeof window !== 'undefined' && window.__BASE_PATH__) ? window.__BASE_PATH__ : './';
+const ASSET_ROOT = (typeof location !== 'undefined' && (location.protocol === 'https:' || location.protocol === 'http:')) ? '/' : BASE_PATH;
 
 const state = {
   model: null,
@@ -27,13 +28,13 @@ const state = {
 };
 
 const BOOKS = [
-  { id: 'WELCOME', cls: 'tab-welcome', label: 'Home (Shajra Preface)', rootUid: null, desc: 'Shajra Khandan-e-Saadat' },
-  { id: 'ORIGINS', cls: 'tab-origins', label: 'Hazrat Ali to Syed Naimatullah', rootUid: 'G1', desc: 'Generations 1–30' },
-  { id: 'TRUNK_1', cls: 'tab-trunk1', topFlags: '🇮🇶 → 🇮🇳', label: 'Qazi Syed Ibraheem to Qazi Syed Hafeez Ali', rootUid: 'K_31', desc: 'Generations 31–35' },
-  { id: 'TRUNK_2', cls: 'tab-trunk2', label: 'Qazi Syed Hafeez Ali to Qazi Syed Shair Ali', rootUid: 'K_35', desc: 'Generations 35–38' },
-  { id: 'A', cls: 'tab-a', label: 'Syed Sarfaraz Ali (A)', rootUid: 'K_39.1', desc: 'Branch A · 235 People' },
-  { id: 'B', cls: 'tab-b', label: 'Syed Asad Ali (B)', rootUid: 'K_39.2', desc: 'Branch B · 189 People' },
-  { id: 'C', cls: 'tab-c', label: 'Aleemun-nisa (C)', rootUid: 'K_39.3', desc: 'Branch C · 1 Person' }
+  { id: 'WELCOME', cls: 'tab-welcome', label: 'Home (Shajra Preface)', mobileLabel: 'Home', rootUid: null, desc: 'Shajra Khandan-e-Saadat' },
+  { id: 'ORIGINS', cls: 'tab-origins', label: 'Hazrat Ali to Syed Naimatullah', mobileLabel: 'Origins', rootUid: 'G1', desc: 'Generations 1–30' },
+  { id: 'TRUNK_1', cls: 'tab-trunk1', topFlags: '🇮🇶 → 🇮🇳', label: 'Qazi Syed Ibraheem to Qazi Syed Hafeez Ali', mobileLabel: 'Ibraheem–Hafeez', rootUid: 'K_31', desc: 'Generations 31–35' },
+  { id: 'TRUNK_2', cls: 'tab-trunk2', label: 'Qazi Syed Hafeez Ali to Qazi Syed Shair Ali', mobileLabel: 'Hafeez–Shair', rootUid: 'K_35', desc: 'Generations 35–38' },
+  { id: 'A', cls: 'tab-a', label: 'Syed Sarfaraz Ali (A)', mobileLabel: 'Branch A', rootUid: 'K_39.1', desc: 'Branch A · 235 People' },
+  { id: 'B', cls: 'tab-b', label: 'Syed Asad Ali (B)', mobileLabel: 'Branch B', rootUid: 'K_39.2', desc: 'Branch B · 189 People' },
+  { id: 'C', cls: 'tab-c', label: 'Aleemun-nisa (C)', mobileLabel: 'Branch C', rootUid: 'K_39.3', desc: 'Branch C · 1 Person' }
 ];
 
 function escapeHtml(s) {
@@ -274,12 +275,12 @@ function renderWelcome() {
     {
       label: '4. اردو معروضات',
       html: `
-        <img class="shajra-urdu-scan" src="${BASE_PATH}shajra-p8-0.png" alt="Urdu Preface Page 8 (Part 1)" />
-        <img class="shajra-urdu-scan" src="${BASE_PATH}shajra-p8-1.png" alt="Urdu Preface Page 8 (Part 2)" />
-        <img class="shajra-urdu-scan" src="${BASE_PATH}shajra-p8-2.png" alt="Urdu Preface Page 8 (Part 3)" />
-        <img class="shajra-urdu-scan" src="${BASE_PATH}shajra-p9-0.png" alt="Urdu Preface Page 9 (Part 1)" />
-        <img class="shajra-urdu-scan" src="${BASE_PATH}shajra-p9-1.png" alt="Urdu Preface Page 9 (Part 2)" />
-        <img class="shajra-urdu-scan" src="${BASE_PATH}shajra-p10-0.png" alt="Urdu Preface Page 10" />
+        <img class="shajra-urdu-scan" src="${ASSET_ROOT}shajra-p8-0.png" alt="Urdu Preface Page 8 (Part 1)" />
+        <img class="shajra-urdu-scan" src="${ASSET_ROOT}shajra-p8-1.png" alt="Urdu Preface Page 8 (Part 2)" />
+        <img class="shajra-urdu-scan" src="${ASSET_ROOT}shajra-p8-2.png" alt="Urdu Preface Page 8 (Part 3)" />
+        <img class="shajra-urdu-scan" src="${ASSET_ROOT}shajra-p9-0.png" alt="Urdu Preface Page 9 (Part 1)" />
+        <img class="shajra-urdu-scan" src="${ASSET_ROOT}shajra-p9-1.png" alt="Urdu Preface Page 9 (Part 2)" />
+        <img class="shajra-urdu-scan" src="${ASSET_ROOT}shajra-p10-0.png" alt="Urdu Preface Page 10" />
       `
     }
   ];
@@ -322,7 +323,7 @@ function renderWelcome() {
           ${renderCornerFiligree('br')}
           <div class="book-inner-frame">
             <div class="shajra-photo-frame">
-              <img src="${BASE_PATH}shajra-p5-0.png" alt="Syed Rafiq Ali & Syed Zahoor Ali — Historical Photograph from Shajra Document" />
+              <img src="${ASSET_ROOT}shajra-p5-0.png" alt="Syed Rafiq Ali & Syed Zahoor Ali — Historical Photograph from Shajra Document" />
               <div class="shajra-photo-caption">Syed Rafiq Ali &amp; Syed Zahoor Ali (Exact Photograph from Shajra Document)</div>
             </div>
 
@@ -638,7 +639,8 @@ function renderBookTabs() {
   document.getElementById('bookTabs').innerHTML = BOOKS.map(b => `
     <button type="button" class="journey-dot ${b.cls || ''} ${state.activeBook === b.id ? 'active' : ''}" data-open-book="${b.id}">
       ${b.topFlags ? `<span class="tab-top-flags">${escapeHtml(b.topFlags)}</span>` : ''}
-      <span>${escapeHtml(b.label)}</span>
+      <span class="tab-label-desktop">${escapeHtml(b.label)}</span>
+      <span class="tab-label-mobile">${b.topFlags ? `${escapeHtml(b.topFlags.replace(/\s+/g, ''))} ` : ''}${escapeHtml(b.mobileLabel || b.label)}</span>
     </button>
   `).join('');
 }
@@ -1301,7 +1303,7 @@ function scheduleWhatsAppPopup() {
       <div class="wa-modal" role="dialog" aria-modal="true" aria-label="Share family photos on WhatsApp">
         <button type="button" class="wa-close-btn" data-close-wa="1" aria-label="Close">&times;</button>
         <div class="wa-logo-ring">
-          <img src="${BASE_PATH}logo.png" alt="Shajra Khandan-e-Saadat Logo" />
+          <img src="${ASSET_ROOT}logo.png" alt="Shajra Khandan-e-Saadat Logo" />
         </div>
         <h3>Help Us Grow Our Family Tree!</h3>
         <p>Do you have your family photos or want to get anything updated? Please send us a message on WhatsApp.</p>
