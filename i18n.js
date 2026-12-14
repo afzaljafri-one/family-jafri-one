@@ -97,7 +97,7 @@ export const UI_STRINGS = {
     subGirl: 'Girl (Female)',
     subDobLbl: 'Birth Date / Year (Optional)',
     subPhotoLbl: 'Choose Photo (JPG, PNG, WebP) *',
-    subByLbl: 'Your Name (So Admin knows who sent it) *',
+    subByLbl: 'Your Name *',
     subContactLbl: 'Your WhatsApp / Phone (Optional)',
     subBtn: 'Submit for Admin Approval',
     submitting: 'Submitting...',

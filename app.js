@@ -1558,7 +1558,7 @@ function openPublicSubmitModal() {
 
           ${extraFields}
 
-          <div class="admin-field" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div class="admin-field" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end;">
             <div>
               <label>${escapeHtml(t(L, 'subByLbl'))}</label>
               <input type="text" id="pubSubmitter" placeholder="Your Name" required />
