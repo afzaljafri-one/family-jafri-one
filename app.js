@@ -6,9 +6,13 @@ import {
   fetchLiveAdditions,
   insertSpouse,
   insertChild,
-  uploadMemberPhoto
-} from './admin.js?v=20261213t';
-import { t, detectInitialLang, saveLang, autoHindiName } from './i18n.js?v=20261213v';
+  uploadMemberPhoto,
+  submitPublicRequest,
+  fetchPendingRequests,
+  approvePendingRequest,
+  rejectPendingRequest
+} from './admin.js?v=20261214a';
+import { t, detectInitialLang, saveLang, autoHindiName } from './i18n.js?v=20261214a';
 
 function gaEvent(name, params = {}) {
   try {
@@ -33,6 +37,8 @@ const state = {
   model: null,
   baseModelRaw: null,
   adminSession: null,
+  pendingCount: 0,
+  lastUpdatedAt: null,
   shajraPages: [],
   shajraSection: 0,
   activeBook: 'WELCOME',
@@ -99,7 +105,9 @@ function applyLanguageChrome() {
   if (footSpan) footSpan.textContent = t(lang, 'footerText');
 
   const admBtn = document.getElementById('btnAdminAuth');
-  if (admBtn) admBtn.textContent = t(lang, 'adminLogin');
+  if (admBtn) admBtn.textContent = state.adminSession ? `🔐 Admin: ${displayAdminId(state.adminSession.email)}` : t(lang, 'adminLogin');
+
+  renderLastUpdatedBadge();
 
   const waInline = document.querySelector('.wa-inline-txt');
   if (waInline) waInline.textContent = t(lang, 'waInlineShort');
@@ -1010,6 +1018,18 @@ function rebuildDerivedState(additions = { spouses: [], children: [], photos: []
     }
   }
 
+  // Merge approved name overrides (latest per member)
+  for (const row of (additions.nameOverrides || [])) {
+    const ind = state.model.individuals[row.member_uid];
+    if (ind && row.new_name) {
+      ind.name = row.new_name;
+      ind.ur = row.new_urdu || autoUrduName(row.new_name);
+    }
+  }
+
+  state.lastUpdatedAt = additions.lastUpdatedAt || null;
+  renderLastUpdatedBadge();
+
   buildBookOrders();
 
   // Compute Zia Ali Jafri (K_41.5.A4) + all descendants + flagged sheet heads
@@ -1030,23 +1050,49 @@ function rebuildDerivedState(additions = { spouses: [], children: [], photos: []
   }
 }
 
+function renderLastUpdatedBadge() {
+  const el = document.getElementById('lastUpdatedBadge');
+  if (!el) return;
+  const dt = state.lastUpdatedAt ? new Date(state.lastUpdatedAt) : new Date('2026-12-14T19:15:00+05:30');
+  const formatted = dt.toLocaleString('en-IN', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true
+  });
+  el.textContent = `🕒 ${t(state.lang, 'lastUpdatedPrefix')} ${formatted}`;
+}
+
+async function refreshPendingCount() {
+  if (!state.adminSession) { state.pendingCount = 0; return; }
+  try {
+    const rows = await fetchPendingRequests(state.adminSession);
+    state.pendingCount = rows.length;
+    renderAdminBar();
+  } catch {}
+}
+
 function renderAdminBar() {
   const root = document.getElementById('adminRoot');
   const authBtn = document.getElementById('btnAdminAuth');
   if (!root) return;
   if (!state.adminSession) {
     root.innerHTML = '';
-    if (authBtn) authBtn.textContent = '🔐 Admin Login';
+    if (authBtn) authBtn.textContent = t(state.lang, 'adminLogin');
     return;
   }
   const shortId = displayAdminId(state.adminSession.email);
   if (authBtn) authBtn.textContent = `🔐 Admin: ${shortId}`;
+  const pendCls = state.pendingCount > 0 ? 'admin-act-btn pending-alert' : 'admin-act-btn';
   root.innerHTML = `
     <div class="admin-bar">
       <div style="font-size:0.8rem;font-weight:700;">
         🔐 Admin Mode (${escapeHtml(shortId)}) · <span style="color:#f7e3ab;">Additions &amp; Photos Only</span>
       </div>
       <div class="admin-bar-actions">
+        <button type="button" class="${pendCls}" data-open-queue="1">📥 Pending (${state.pendingCount})</button>
         <button type="button" class="admin-act-btn" data-admin-modal="spouse">💍 Add Spouse</button>
         <button type="button" class="admin-act-btn" data-admin-modal="child">👶 Add Child / Newborn</button>
         <button type="button" class="admin-act-btn" data-admin-modal="photo">📷 Upload Photo</button>
@@ -1113,6 +1159,7 @@ function openAdminModal(mode) {
         );
         wrap.remove();
         renderAdminBar();
+        refreshPendingCount();
       } catch (err) {
         msg.className = 'admin-msg err';
         msg.textContent = err.message;
@@ -1274,6 +1321,7 @@ async function init() {
 
   rebuildDerivedState(additions);
   renderAdminBar();
+  refreshPendingCount();
 
   state.lang = await detectInitialLang();
   applyLanguageChrome();
@@ -1312,6 +1360,11 @@ async function init() {
       openAdminModal(admModalBtn.dataset.adminModal);
       return;
     }
+    const queueBtn = e.target.closest('[data-open-queue]');
+    if (queueBtn) {
+      openPendingQueueModal();
+      return;
+    }
     const admLogoutBtn = e.target.closest('[data-admin-logout]');
     if (admLogoutBtn) {
       clearSession();
@@ -1321,7 +1374,7 @@ async function init() {
     }
     const waFlowBtn = e.target.closest('[data-open-wa-flow]');
     if (waFlowBtn) {
-      openWhatsAppFlowModal();
+      openPublicSubmitModal();
       return;
     }
     const langBtn = e.target.closest('[data-set-lang]');
@@ -1409,131 +1462,330 @@ function buildWhatsAppMessage(updateType, person) {
   return `Assalam-o-Alaikum,\nI would like to request a *Photo Update*:\n• *Person:* ${nameLine}\n• *Family:* ${famLine}\n• I am attaching the photo below.`;
 }
 
-function openWhatsAppFlowModal() {
-  gaEvent('whatsapp_flow_open', { language: state.lang });
+function openPublicSubmitModal() {
+  gaEvent('public_submit_open', { language: state.lang });
   document.getElementById('waFlowBackdrop')?.remove();
   const L = state.lang;
   const TYPES = [
+    { id: 'photo', emoji: '📸', label: t(L, 'waTypePhoto') },
     { id: 'name', emoji: '✏️', label: t(L, 'waTypeName') },
-    { id: 'child', emoji: '👶', label: t(L, 'waTypeChild') },
     { id: 'spouse', emoji: '💍', label: t(L, 'waTypeSpouse') },
-    { id: 'photo', emoji: '📸', label: t(L, 'waTypePhoto') }
+    { id: 'child', emoji: '👶', label: t(L, 'waTypeChild') }
   ];
 
-  let step = 1;
-  let chosenType = null;
+  let activeType = 'photo';
   let chosenPerson = null;
 
   const wrap = document.createElement('div');
   wrap.className = 'admin-modal-backdrop';
   wrap.id = 'waFlowBackdrop';
 
-  const waIconSvg = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.12c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.95-.31-1.63-.61-2.86-1.24-4.73-4.12-4.87-4.31-.14-.19-1.16-1.55-1.16-2.95s.73-2.09.99-2.38c.26-.28.57-.35.76-.35.19 0 .38 0 .54.01.17.01.4-.07.63.48.24.57.81 1.98.88 2.12.07.14.12.31.02.5-.1.19-.14.31-.28.48-.14.17-.3.37-.43.5-.14.14-.29.29-.12.57.17.28.74 1.22 1.59 1.98 1.09.97 2.01 1.28 2.29 1.42.28.14.45.12.62-.07.17-.19.71-.83.9-1.12.19-.28.38-.24.64-.14.26.1 1.67.79 1.95.93.28.14.47.21.54.33.07.12.07.69-.17 1.37z"/></svg>`;
-
   const renderModal = () => {
-    if (step === 1) {
-      wrap.innerHTML = `
-        <div class="wa-flow-modal" role="dialog" aria-modal="true" aria-label="WhatsApp Update Request">
-          <button type="button" class="wa-close-btn" data-close-waflow="1" aria-label="Close">&times;</button>
-          <div class="wa-flow-top">
-            <span class="wa-flow-step-lbl">${escapeHtml(t(L, 'waStepLabel')(1))}</span>
-          </div>
-          <div class="wa-flow-progress"><span class="on"></span><span></span></div>
-          <h3 class="wa-flow-title">${escapeHtml(t(L, 'waStep1Title'))}</h3>
-          <div class="wa-type-grid">
-            ${TYPES.map(tp => `
-              <button type="button" class="wa-type-card" data-wa-type="${tp.id}">
-                <span class="wa-type-emoji" aria-hidden="true">${tp.emoji}</span>
-                <span>${escapeHtml(tp.label)}</span>
-              </button>
-            `).join('')}
-          </div>
-          <p class="wa-flow-hint">${escapeHtml(t(L, 'waStep1Hint'))}</p>
+    let extraFields = '';
+    if (activeType === 'photo') {
+      extraFields = `
+        <div class="admin-field">
+          <label>${escapeHtml(t(L, 'subPhotoLbl'))}</label>
+          <input type="file" id="pubPhotoFile" accept="image/jpeg,image/png,image/webp" required />
         </div>
       `;
-    } else {
-      const tp = TYPES.find(x => x.id === chosenType) || TYPES[0];
-      const msgText = chosenPerson ? buildWhatsAppMessage(chosenType, chosenPerson) : '';
-      const waUrl = chosenPerson ? `https://wa.me/918777786086?text=${encodeURIComponent(msgText)}` : '#';
-      wrap.innerHTML = `
-        <div class="wa-flow-modal" role="dialog" aria-modal="true" aria-label="Select Family Member">
-          <button type="button" class="wa-close-btn" data-close-waflow="1" aria-label="Close">&times;</button>
-          <div class="wa-flow-top">
-            <button type="button" class="wa-flow-back" data-wa-back="1">${escapeHtml(t(L, 'waBack'))}</button>
-            <span class="wa-flow-step-lbl">${escapeHtml(t(L, 'waStepLabel')(2))}</span>
-          </div>
-          <div class="wa-flow-progress"><span class="on"></span><span class="on"></span></div>
-          <div class="wa-selected-type-pill">${tp.emoji} ${escapeHtml(tp.label)}</div>
-          <div class="wa-picker-wrap">
-            <input type="search" id="waFlowSearch" class="wa-picker-input" autocomplete="off" placeholder="${escapeHtml(t(L, 'waPickPlaceholder'))}" value="${chosenPerson ? escapeHtml(displayPersonName(chosenPerson)) : ''}" />
-            <div id="waFlowDrop" class="wa-picker-drop" hidden></div>
-          </div>
-          ${chosenPerson ? `
-            <div class="wa-msg-preview">
-              <span class="wa-msg-preview-lbl">${escapeHtml(t(L, 'waPreviewLabel'))}</span>
-              ${escapeHtml(msgText)}
-            </div>
-          ` : ''}
-          <a href="${waUrl}" target="_blank" rel="noopener" class="wa-cta-btn ${chosenPerson ? '' : 'disabled'}" style="width:100%;" ${chosenPerson ? 'data-close-waflow="1"' : 'aria-disabled="true"'}>
-            ${waIconSvg}
-            <span>${escapeHtml(t(L, 'waCta'))}</span>
-          </a>
+    } else if (activeType === 'name') {
+      extraFields = `
+        <div class="admin-field">
+          <label>${escapeHtml(t(L, 'subNewNameLbl'))}</label>
+          <input type="text" id="pubNewName" placeholder="e.g. Anabia Danish" required />
         </div>
       `;
-      const inp = wrap.querySelector('#waFlowSearch');
-      const drop = wrap.querySelector('#waFlowDrop');
-      inp?.addEventListener('input', () => {
-        const q = inp.value.trim().toLowerCase();
-        if (!q) { drop.hidden = true; return; }
-        const hits = Object.values(state.model.individuals).filter(p =>
-          p.name.toLowerCase().includes(q)
-          || (p.ur && p.ur.includes(q))
-          || (p.lineageId && p.lineageId.toLowerCase().includes(q))
-          || autoHindiName(p.name).includes(q)
-        ).slice(0, 15);
-        drop.innerHTML = hits.map(p => `
-          <button type="button" class="search-item" data-wa-pick="${escapeHtml(p.uid)}">
-            <strong>${state.pakistanUids.has(p.uid) ? '🇵🇰 ' : ''}${escapeHtml(displayPersonName(p))}</strong>${p.lineageId ? ` <span class="lineage-num">· ${escapeHtml(p.lineageId)}</span>` : ''}
-            <div style="font-size:0.74rem;color:#6b4423;margin-top:2px;">${escapeHtml(getSearchSubtitle(p))}</div>
-          </button>
-        `).join('') || `<div class="search-item">${escapeHtml(t(L, 'noMatch'))}</div>`;
-        drop.hidden = false;
-      });
-      setTimeout(() => inp?.focus(), 60);
+    } else if (activeType === 'spouse') {
+      extraFields = `
+        <div class="admin-field">
+          <label>${escapeHtml(t(L, 'subSpouseNameLbl'))}</label>
+          <input type="text" id="pubSpouseName" placeholder="e.g. Sadaf Ambar" required />
+        </div>
+        <div class="admin-field">
+          <label>${escapeHtml(t(L, 'subSpouseParLbl'))}</label>
+          <input type="text" id="pubSpouseParents" placeholder="e.g. Daughter of ..." />
+        </div>
+        <div class="admin-field">
+          <label>${escapeHtml(t(L, 'subSpouseLocLbl'))}</label>
+          <input type="text" id="pubSpouseLoc" placeholder="e.g. Delhi / Karachi" />
+        </div>
+      `;
+    } else if (activeType === 'child') {
+      extraFields = `
+        <div class="admin-field">
+          <label>${escapeHtml(t(L, 'subChildNameLbl'))}</label>
+          <input type="text" id="pubChildName" placeholder="e.g. Hamza Ali Jafri" required />
+        </div>
+        <div class="admin-field" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div>
+            <label>${escapeHtml(t(L, 'subGenderLbl'))}</label>
+            <select id="pubChildGender">
+              <option value="male">${escapeHtml(t(L, 'subBoy'))}</option>
+              <option value="female">${escapeHtml(t(L, 'subGirl'))}</option>
+            </select>
+          </div>
+          <div>
+            <label>${escapeHtml(t(L, 'subDobLbl'))}</label>
+            <input type="text" id="pubChildDob" placeholder="e.g. 14 Dec 2026" />
+          </div>
+        </div>
+      `;
     }
+
+    const waBackupUrl = 'https://wa.me/918777786086?text=' + encodeURIComponent('Assalam-o-Alaikum, I would like to share a family photo / update for Shajra Khandan-e-Saadat.');
+    wrap.innerHTML = `
+      <div class="wa-flow-modal" role="dialog" aria-modal="true" aria-label="${escapeHtml(t(L, 'subTitle'))}">
+        <button type="button" class="wa-close-btn" data-close-waflow="1" aria-label="Close">&times;</button>
+        <div style="margin-bottom:8px;">
+          <span class="sub-safe-pill">${escapeHtml(t(L, 'subBadge'))}</span>
+        </div>
+        <h3 class="wa-flow-title" style="text-align:left;margin-bottom:12px;">${escapeHtml(t(L, 'subTitle'))}</h3>
+        <div class="sub-tabs-4">
+          ${TYPES.map(tp => `
+            <button type="button" class="sub-tab-btn ${activeType === tp.id ? 'active' : ''}" data-pub-type="${tp.id}">
+              ${tp.emoji}<br/><span>${escapeHtml(tp.label.replace(/\s*(Update|अपडेट|اپ ڈیٹ)$/i, ''))}</span>
+            </button>
+          `).join('')}
+        </div>
+
+        <form id="pubSubmitForm">
+          <div class="admin-field">
+            <label>${escapeHtml(t(L, 'subMemberLbl'))}</label>
+            <input type="search" id="pubMemberSearch" autocomplete="off" placeholder="${escapeHtml(t(L, 'waPickPlaceholder'))}" value="${chosenPerson ? escapeHtml(displayPersonName(chosenPerson)) : ''}" required />
+            <div id="pubMemberDrop" class="wa-picker-drop" hidden></div>
+          </div>
+
+          ${extraFields}
+
+          <div class="admin-field" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div>
+              <label>${escapeHtml(t(L, 'subByLbl'))}</label>
+              <input type="text" id="pubSubmitter" placeholder="Your Name" required />
+            </div>
+            <div>
+              <label>${escapeHtml(t(L, 'subContactLbl'))}</label>
+              <input type="text" id="pubContact" placeholder="+91 / +92..." />
+            </div>
+          </div>
+
+          <div id="pubMsg" class="admin-msg"></div>
+          <button type="submit" id="pubSubmitBtn" class="nav-btn next" style="width:100%;">${escapeHtml(t(L, 'subBtn'))}</button>
+          <div class="sub-note-ok">${escapeHtml(t(L, 'subNote'))}</div>
+          <a href="${waBackupUrl}" target="_blank" rel="noopener" class="sub-wa-alt">${escapeHtml(t(L, 'subOrWa'))}</a>
+        </form>
+      </div>
+    `;
+
+    const inp = wrap.querySelector('#pubMemberSearch');
+    const drop = wrap.querySelector('#pubMemberDrop');
+    inp?.addEventListener('input', () => {
+      chosenPerson = null;
+      const q = inp.value.trim().toLowerCase();
+      if (!q) { drop.hidden = true; return; }
+      const hits = Object.values(state.model.individuals).filter(p =>
+        p.name.toLowerCase().includes(q)
+        || (p.ur && p.ur.includes(q))
+        || (p.lineageId && p.lineageId.toLowerCase().includes(q))
+        || autoHindiName(p.name).includes(q)
+      ).slice(0, 15);
+      drop.innerHTML = hits.map(p => `
+        <button type="button" class="search-item" data-pub-pick="${escapeHtml(p.uid)}">
+          <strong>${state.pakistanUids.has(p.uid) ? '🇵🇰 ' : ''}${escapeHtml(displayPersonName(p))}</strong>${p.lineageId ? ` <span class="lineage-num">· ${escapeHtml(p.lineageId)}</span>` : ''}
+          <div style="font-size:0.74rem;color:#6b4423;margin-top:2px;">${escapeHtml(getSearchSubtitle(p))}</div>
+        </button>
+      `).join('') || `<div class="search-item">${escapeHtml(t(L, 'noMatch'))}</div>`;
+      drop.hidden = false;
+    });
+
+    wrap.querySelector('#pubSubmitForm')?.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const msg = wrap.querySelector('#pubMsg');
+      const btn = wrap.querySelector('#pubSubmitBtn');
+      if (!chosenPerson) {
+        msg.className = 'admin-msg err';
+        msg.textContent = 'Please select a family member from the dropdown list.';
+        return;
+      }
+      const submittedBy = wrap.querySelector('#pubSubmitter').value.trim();
+      const submitterContact = wrap.querySelector('#pubContact').value.trim();
+      if (!submittedBy) {
+        msg.className = 'admin-msg err';
+        msg.textContent = 'Please enter your name.';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = t(L, 'submitting');
+      msg.textContent = '';
+
+      try {
+        let payload = {};
+        let file = null;
+        if (activeType === 'photo') {
+          file = wrap.querySelector('#pubPhotoFile')?.files?.[0];
+          if (!file) throw new Error('Please choose a photo file.');
+        } else if (activeType === 'name') {
+          const nn = wrap.querySelector('#pubNewName')?.value.trim();
+          if (!nn) throw new Error('Please enter the corrected name.');
+          payload = { old_name: chosenPerson.name, new_name: nn, new_urdu: autoUrduName(nn) };
+        } else if (activeType === 'spouse') {
+          const sn = wrap.querySelector('#pubSpouseName')?.value.trim();
+          if (!sn) throw new Error('Please enter spouse name.');
+          payload = {
+            spouse_name: sn,
+            spouse_parents: wrap.querySelector('#pubSpouseParents')?.value.trim() || null,
+            spouse_location: wrap.querySelector('#pubSpouseLoc')?.value.trim() || null
+          };
+        } else if (activeType === 'child') {
+          const cn = wrap.querySelector('#pubChildName')?.value.trim();
+          if (!cn) throw new Error('Please enter child name.');
+          payload = {
+            child_name: cn,
+            child_urdu: autoUrduName(cn),
+            gender: wrap.querySelector('#pubChildGender')?.value || 'male',
+            birth_date: wrap.querySelector('#pubChildDob')?.value.trim() || null
+          };
+        }
+
+        await submitPublicRequest({
+          requestType: activeType,
+          targetUid: chosenPerson.uid,
+          targetName: chosenPerson.name,
+          payload,
+          file,
+          submittedBy,
+          submitterContact
+        });
+        gaEvent('public_submit_sent', { request_type: activeType });
+        msg.className = 'admin-msg ok';
+        msg.textContent = t(L, 'subSuccess');
+        btn.style.display = 'none';
+        setTimeout(() => wrap.remove(), 2200);
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = t(L, 'subBtn');
+        msg.className = 'admin-msg err';
+        msg.textContent = err.message || 'Could not submit request.';
+      }
+    });
   };
 
   wrap.addEventListener('click', (e) => {
-    const sendLink = e.target.closest('a.wa-cta-btn:not(.disabled)');
-    if (sendLink && chosenPerson) {
-      gaEvent('whatsapp_send_click', { update_type: chosenType || 'photo', language: state.lang });
-    }
     if (e.target === wrap || e.target.closest('[data-close-waflow]')) {
       wrap.remove();
       return;
     }
-    const typeBtn = e.target.closest('[data-wa-type]');
-    if (typeBtn) {
-      chosenType = typeBtn.dataset.waType;
-      gaEvent('whatsapp_type_selected', { update_type: chosenType });
-      step = 2;
+    const tpBtn = e.target.closest('[data-pub-type]');
+    if (tpBtn) {
+      activeType = tpBtn.dataset.pubType;
       renderModal();
       return;
     }
-    if (e.target.closest('[data-wa-back]')) {
-      step = 1;
-      renderModal();
-      return;
-    }
-    const pickBtn = e.target.closest('[data-wa-pick]');
+    const pickBtn = e.target.closest('[data-pub-pick]');
     if (pickBtn) {
-      chosenPerson = state.model.individuals[pickBtn.dataset.waPick] || null;
-      renderModal();
+      chosenPerson = state.model.individuals[pickBtn.dataset.pubPick] || null;
+      const drop = wrap.querySelector('#pubMemberDrop');
+      const inp = wrap.querySelector('#pubMemberSearch');
+      if (drop) drop.hidden = true;
+      if (inp && chosenPerson) inp.value = displayPersonName(chosenPerson);
     }
   });
 
   renderModal();
   document.body.appendChild(wrap);
+}
+
+async function openPendingQueueModal() {
+  if (!state.adminSession) return;
+  document.getElementById('pendingQueueBackdrop')?.remove();
+  const wrap = document.createElement('div');
+  wrap.className = 'admin-modal-backdrop';
+  wrap.id = 'pendingQueueBackdrop';
+  wrap.innerHTML = `<div class="admin-modal" style="max-width:540px;"><h3>📥 Pending Approvals</h3><p style="font-size:0.84rem;">Loading pending requests...</p></div>`;
+  document.body.appendChild(wrap);
+
+  const renderList = async () => {
+    const rows = await fetchPendingRequests(state.adminSession).catch(() => []);
+    state.pendingCount = rows.length;
+    renderAdminBar();
+    const cardsHtml = rows.length ? rows.map(r => {
+      const p = r.payload || {};
+      const when = new Date(r.created_at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true });
+      let detail = '';
+      if (r.request_type === 'photo') {
+        detail = `${r.photo_url ? `<img class="queue-thumb" src="${escapeHtml(r.photo_url)}" alt="Pending photo" />` : ''}<div><strong>For:</strong> ${escapeHtml(r.target_name)}</div>`;
+      } else if (r.request_type === 'name') {
+        detail = `<div><strong>Member:</strong> ${escapeHtml(r.target_name)} → <strong style="color:#15803d;">${escapeHtml(p.new_name || '')}</strong></div>`;
+      } else if (r.request_type === 'spouse') {
+        detail = `<div><strong>Member:</strong> ${escapeHtml(r.target_name)}<br/><strong>New Spouse:</strong> ${escapeHtml(p.spouse_name || '')} ${p.spouse_location ? `(${escapeHtml(p.spouse_location)})` : ''}</div>`;
+      } else if (r.request_type === 'child') {
+        detail = `<div><strong>Parent:</strong> ${escapeHtml(r.target_name)}<br/><strong>New Child:</strong> ${escapeHtml(p.child_name || '')} (${escapeHtml(p.gender || 'male')}${p.birth_date ? ` · ${escapeHtml(p.birth_date)}` : ''})</div>`;
+      }
+      return `
+        <div class="queue-card" data-req-id="${escapeHtml(r.id)}">
+          <div class="queue-head">
+            <span class="queue-type-badge">${escapeHtml(r.request_type.toUpperCase())}</span>
+            <span class="queue-meta">By ${escapeHtml(r.submitted_by || 'Visitor')}${r.submitter_contact ? ` (${escapeHtml(r.submitter_contact)})` : ''} · ${escapeHtml(when)}</span>
+          </div>
+          <div class="queue-body">${detail}</div>
+          <div class="queue-actions">
+            <button type="button" class="btn-approve" data-approve-id="${escapeHtml(r.id)}">✅ Approve &amp; Publish</button>
+            <button type="button" class="btn-reject" data-reject-id="${escapeHtml(r.id)}">✕ Reject</button>
+          </div>
+        </div>
+      `;
+    }).join('') : `<p style="font-size:0.86rem;color:#4b5d75;text-align:center;margin:18px 0;">All caught up — no pending requests!</p>`;
+
+    wrap.innerHTML = `
+      <div class="admin-modal" style="max-width:540px;position:relative;">
+        <button type="button" class="wa-close-btn" data-close-q="1" aria-label="Close">&times;</button>
+        <h3>📥 Pending Approvals (${rows.length})</h3>
+        <div id="queueMsg" class="admin-msg"></div>
+        <div class="queue-list">${cardsHtml}</div>
+      </div>
+    `;
+    wrap._rows = rows;
+  };
+
+  wrap.addEventListener('click', async (e) => {
+    if (e.target === wrap || e.target.closest('[data-close-q]')) {
+      wrap.remove();
+      return;
+    }
+    const appBtn = e.target.closest('[data-approve-id]');
+    const rejBtn = e.target.closest('[data-reject-id]');
+    if (!appBtn && !rejBtn) return;
+    const id = (appBtn || rejBtn).dataset.approveId || (appBtn || rejBtn).dataset.rejectId;
+    const req = (wrap._rows || []).find(x => String(x.id) === String(id));
+    if (!req) return;
+    const msg = wrap.querySelector('#queueMsg');
+    (appBtn || rejBtn).disabled = true;
+    try {
+      if (appBtn) {
+        await approvePendingRequest(state.adminSession, req);
+        const additions = await fetchLiveAdditions();
+        rebuildDerivedState(additions);
+        if (state.activeBook === 'WELCOME') renderWelcome();
+        else renderFamilyPage();
+        msg.className = 'admin-msg ok';
+        msg.textContent = 'Approved & published live!';
+      } else {
+        await rejectPendingRequest(state.adminSession, req);
+        msg.className = 'admin-msg ok';
+        msg.textContent = 'Request rejected.';
+      }
+      await renderList();
+    } catch (err) {
+      if (msg) {
+        msg.className = 'admin-msg err';
+        msg.textContent = err.message || 'Action failed';
+      }
+      (appBtn || rejBtn).disabled = false;
+    }
+  });
+
+  await renderList();
 }
 
 function scheduleWhatsAppPopup() {

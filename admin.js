@@ -119,16 +119,21 @@ async function logAdminLogin(session) {
 
 export async function fetchLiveAdditions() {
   const headers = { apikey: SUPABASE_ANON_KEY };
-  const [spousesR, childrenR, photosR] = await Promise.all([
+  const [spousesR, childrenR, photosR, namesR] = await Promise.all([
     fetch(`${SUPABASE_URL}/rest/v1/added_spouses?select=*&order=created_at.asc`, { headers }),
     fetch(`${SUPABASE_URL}/rest/v1/added_children?select=*&order=created_at.asc`, { headers }),
-    fetch(`${SUPABASE_URL}/rest/v1/member_photos?select=*&order=created_at.asc`, { headers })
+    fetch(`${SUPABASE_URL}/rest/v1/member_photos?select=*&order=created_at.asc`, { headers }),
+    fetch(`${SUPABASE_URL}/rest/v1/name_overrides?select=*&order=created_at.asc`, { headers }).catch(() => ({ ok: false }))
   ]);
-  return {
-    spouses: spousesR.ok ? await spousesR.json() : [],
-    children: childrenR.ok ? await childrenR.json() : [],
-    photos: photosR.ok ? await photosR.json() : []
-  };
+  const spouses = spousesR.ok ? await spousesR.json() : [];
+  const children = childrenR.ok ? await childrenR.json() : [];
+  const photos = photosR.ok ? await photosR.json() : [];
+  const nameOverrides = namesR.ok ? await namesR.json() : [];
+  const allTimes = [...spouses, ...children, ...photos, ...nameOverrides]
+    .map(r => Date.parse(r.created_at))
+    .filter(n => Number.isFinite(n));
+  const lastUpdatedAt = allTimes.length ? new Date(Math.max(...allTimes)).toISOString() : null;
+  return { spouses, children, photos, nameOverrides, lastUpdatedAt };
 }
 
 export async function insertSpouse(session, payload) {
@@ -255,4 +260,163 @@ export async function uploadMemberPhoto(session, memberUid, file) {
     throw new Error(err.message || 'Could not link photo to member');
   }
   return publicUrl;
+}
+
+export async function submitPublicRequest({ requestType, targetUid, targetName, payload, file, submittedBy, submitterContact }) {
+  let photoUrl = null;
+  if (requestType === 'photo') {
+    if (!file || !/^image\/(jpeg|png|webp)$/i.test(file.type)) {
+      throw new Error('Please choose a JPG, PNG, or WebP image.');
+    }
+    const blob = await resizeImageToJpegBlob(file, 480);
+    const safeUid = String(targetUid || 'member').replace(/[^a-zA-Z0-9._-]/g, '_');
+    const filePath = `pending/${safeUid}_${Date.now()}.jpg`;
+    const upResp = await fetch(`${SUPABASE_URL}/storage/v1/object/family-photos/${filePath}`, {
+      method: 'POST',
+      headers: {
+        apikey: SUPABASE_ANON_KEY,
+        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+        'Content-Type': 'image/jpeg'
+      },
+      body: blob
+    });
+    if (!upResp.ok) {
+      const err = await upResp.json().catch(() => ({}));
+      throw new Error(err.message || 'Could not upload photo for review');
+    }
+    photoUrl = `${SUPABASE_URL}/storage/v1/object/public/family-photos/${filePath}`;
+  }
+
+  const resp = await fetch(`${SUPABASE_URL}/rest/v1/pending_requests`, {
+    method: 'POST',
+    headers: {
+      apikey: SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+      'Content-Type': 'application/json',
+      Prefer: 'return=minimal'
+    },
+    body: JSON.stringify({
+      request_type: requestType,
+      target_uid: targetUid,
+      target_name: targetName,
+      payload: payload || {},
+      photo_url: photoUrl,
+      submitted_by: (submittedBy || '').trim() || 'Family Visitor',
+      submitter_contact: (submitterContact || '').trim() || null,
+      status: 'pending'
+    })
+  });
+  if (!resp.ok) {
+    const err = await resp.json().catch(() => ({}));
+    throw new Error(err.message || 'Could not submit request');
+  }
+
+  if (ALERT_EMAIL) {
+    fetch(`https://formsubmit.co/ajax/${encodeURIComponent(ALERT_EMAIL)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        _subject: `Shajra Approval Needed: ${requestType.toUpperCase()} for ${targetName}`,
+        request_type: requestType,
+        for_member: targetName,
+        submitted_by: (submittedBy || '').trim() || 'Family Visitor',
+        contact: (submitterContact || '').trim() || 'Not provided',
+        review_at: 'https://family.jafri.one/'
+      })
+    }).catch(() => {});
+  }
+}
+
+export async function fetchPendingRequests(session) {
+  session = await ensureValidSession(session);
+  const resp = await fetch(`${SUPABASE_URL}/rest/v1/pending_requests?status=eq.pending&order=created_at.desc`, {
+    headers: {
+      apikey: SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${session.access_token}`
+    }
+  });
+  if (!resp.ok) return [];
+  return resp.json();
+}
+
+export async function approvePendingRequest(session, req) {
+  session = await ensureValidSession(session);
+  const headers = {
+    apikey: SUPABASE_ANON_KEY,
+    Authorization: `Bearer ${session.access_token}`,
+    'Content-Type': 'application/json',
+    Prefer: 'return=minimal'
+  };
+  const p = req.payload || {};
+
+  if (req.request_type === 'photo' && req.photo_url) {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/member_photos`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        member_uid: req.target_uid,
+        photo_url: req.photo_url,
+        uploaded_by: `${session.email} (approved from ${req.submitted_by || 'visitor'})`
+      })
+    });
+    if (!r.ok) throw new Error((await r.json().catch(() => ({}))).message || 'Failed to publish photo');
+  } else if (req.request_type === 'name') {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/name_overrides`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        member_uid: req.target_uid,
+        new_name: String(p.new_name || '').trim(),
+        new_urdu: p.new_urdu || null,
+        approved_by: session.email
+      })
+    });
+    if (!r.ok) throw new Error((await r.json().catch(() => ({}))).message || 'Failed to publish name change');
+  } else if (req.request_type === 'spouse') {
+    await insertSpouse(session, {
+      member_uid: req.target_uid,
+      spouse_name: p.spouse_name,
+      spouse_gender: p.spouse_gender || null,
+      spouse_parents: p.spouse_parents || null,
+      spouse_location: p.spouse_location || null
+    });
+  } else if (req.request_type === 'child') {
+    await insertChild(session, {
+      parent_uid: req.target_uid,
+      child_name: p.child_name,
+      child_urdu: p.child_urdu || null,
+      gender: p.gender || 'male',
+      birth_date: p.birth_date || null
+    });
+  }
+
+  const upd = await fetch(`${SUPABASE_URL}/rest/v1/pending_requests?id=eq.${encodeURIComponent(req.id)}`, {
+    method: 'PATCH',
+    headers,
+    body: JSON.stringify({
+      status: 'approved',
+      reviewed_at: new Date().toISOString(),
+      reviewed_by: session.email
+    })
+  });
+  if (!upd.ok) throw new Error((await upd.json().catch(() => ({}))).message || 'Published, but failed to mark request approved');
+}
+
+export async function rejectPendingRequest(session, req) {
+  session = await ensureValidSession(session);
+  const upd = await fetch(`${SUPABASE_URL}/rest/v1/pending_requests?id=eq.${encodeURIComponent(req.id)}`, {
+    method: 'PATCH',
+    headers: {
+      apikey: SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${session.access_token}`,
+      'Content-Type': 'application/json',
+      Prefer: 'return=minimal'
+    },
+    body: JSON.stringify({
+      status: 'rejected',
+      reviewed_at: new Date().toISOString(),
+      reviewed_by: session.email
+    })
+  });
+  if (!upd.ok) throw new Error((await upd.json().catch(() => ({}))).message || 'Could not reject request');
 }
