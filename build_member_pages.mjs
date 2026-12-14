@@ -3,7 +3,7 @@ import path from 'path';
 
 const ROOT = '/Users/afzaljafri/.gemini/antigravity/scratch/family-jafri-one';
 const MODEL_PATH = path.join(ROOT, 'storybook-model.json');
-const ASSET_VER = '20261214a';
+const ASSET_VER = '20261215a';
 
 const model = JSON.parse(fs.readFileSync(MODEL_PATH, 'utf8'));
 
@@ -68,7 +68,7 @@ for (const p of canonicalList) {
   const dir = path.join(pOutRoot, p.slug);
   fs.mkdirSync(dir, { recursive: true });
 
-  const fullTitle = `${p.name}${p.lineageId ? ` · ${p.lineageId}` : ''} — Shajra Khandan-e-Saadat (The Jafri Family Tree)`;
+  const fullTitle = `${p.name} — Shajra Khandan-e-Saadat`;
   const father = p.fatherUid ? model.individuals[p.fatherUid] : null;
   const mother = p.motherUid ? model.individuals[p.motherUid] : null;
   const canonParent = p.canonicalParentUid ? model.individuals[p.canonicalParentUid] : null;
@@ -187,10 +187,10 @@ for (const p of canonicalList) {
         <img src="../../logo.png?v=${ASSET_VER}" alt="Shajra Khandan-e-Saadat Logo" width="40" height="40" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:10px;" />
       </div>
       <div>
-        <h1 class="book-title">
+        <div class="book-title">
           <span class="book-title-main">Shajra Khandan-e-Saadat</span>
           <span class="book-title-sub">(The Jafri Family Tree)</span>
-        </h1>
+        </div>
       </div>
     </div>
 
@@ -234,11 +234,13 @@ for (const p of canonicalList) {
   <div id="adminRoot"></div>
   <main id="storybookPage" class="storybook-stage" aria-live="polite">
     <article class="book-page">
-      <h2>${escapeHtml(p.name)}${p.lineageId ? ` · ${escapeHtml(p.lineageId)}` : ''}</h2>
+      <h1>${escapeHtml(p.name)}${p.lineageId ? ` · ${escapeHtml(p.lineageId)}` : ''}</h1>
       ${p.ur ? `<p class="urdu" lang="ur">${escapeHtml(p.ur)}</p>` : ''}
-      <p>${escapeHtml(desc)}</p>
-      ${parentLinksHtml ? `<p>Parents: ${parentLinksHtml}</p>` : ''}
-      ${childLinksHtml ? `<ul>${childLinksHtml}</ul>` : ''}
+      <p><strong>${escapeHtml(p.name)}</strong> is a documented member of the Jafri family (${escapeHtml(p.originBranch || 'Shajra Khandan-e-Saadat')}${p.generation ? `, Generation ${escapeHtml(p.generation)}` : ''}${p.lineageId ? `, Lineage ID ${escapeHtml(p.lineageId)}` : ''}).</p>
+      ${parentLinksHtml ? `<p><strong>Parents:</strong> ${parentLinksHtml}</p>` : ''}
+      ${spouses.length ? `<p><strong>Spouse:</strong> ${escapeHtml(spouses.join(', '))}</p>` : ''}
+      ${childLinksHtml ? `<p><strong>Children:</strong></p><ul>${childLinksHtml}</ul>` : ''}
+      ${p.notes ? `<p>${escapeHtml(p.notes)}</p>` : ''}
       <p><a href="../../">Return to Shajra Khandan-e-Saadat Home</a></p>
     </article>
   </main>
