@@ -4903,7 +4903,7 @@
       "uid": "N_165",
       "isCanonical": true,
       "lineageId": "",
-      "name": "Adnan",
+      "name": "Adnan Ahmad",
       "ur": "",
       "gender": "male",
       "generation": 43,
@@ -4918,13 +4918,13 @@
       ],
       "verificationStatus": "Family-reported",
       "notes": "m. Saba Naaz Siddiqui",
-      "slug": "adnan"
+      "slug": "adnan-ahmad"
     },
     "N_166": {
       "uid": "N_166",
       "isCanonical": true,
       "lineageId": "",
-      "name": "Falak",
+      "name": "Falak Ahmad",
       "ur": "",
       "gender": "female",
       "generation": 44,
@@ -4939,13 +4939,13 @@
       ],
       "verificationStatus": "Family-reported",
       "notes": "",
-      "slug": "falak"
+      "slug": "falak-ahmad"
     },
     "N_167": {
       "uid": "N_167",
       "isCanonical": true,
       "lineageId": "",
-      "name": "Zahraan",
+      "name": "Zahraan Ahmad",
       "ur": "",
       "gender": "male",
       "generation": 44,
@@ -4960,13 +4960,13 @@
       ],
       "verificationStatus": "Family-reported",
       "notes": "",
-      "slug": "zahraan"
+      "slug": "zahraan-ahmad"
     },
     "N_168": {
       "uid": "N_168",
       "isCanonical": true,
       "lineageId": "",
-      "name": "Danish",
+      "name": "Danish Ahmad",
       "ur": "",
       "gender": "male",
       "generation": 43,
@@ -4981,7 +4981,7 @@
       ],
       "verificationStatus": "Family-reported",
       "notes": "m. Aisha Shamim",
-      "slug": "danish"
+      "slug": "danish-ahmad"
     },
     "N_169": {
       "uid": "N_169",
@@ -5008,7 +5008,7 @@
       "uid": "N_170",
       "isCanonical": true,
       "lineageId": "",
-      "name": "Ali",
+      "name": "Ali Ahmad",
       "ur": "",
       "gender": "male",
       "generation": 44,
@@ -5023,7 +5023,7 @@
       ],
       "verificationStatus": "Family-reported",
       "notes": "",
-      "slug": "ali"
+      "slug": "ali-ahmad"
     },
     "K_shakeela": {
       "uid": "K_shakeela",
