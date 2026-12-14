@@ -3,7 +3,7 @@ import path from 'path';
 
 const ROOT = '/Users/afzaljafri/.gemini/antigravity/scratch/family-jafri-one';
 const MODEL_PATH = path.join(ROOT, 'storybook-model.json');
-const ASSET_VER = '20261215a';
+const ASSET_VER = '20261215b';
 
 const model = JSON.parse(fs.readFileSync(MODEL_PATH, 'utf8'));
 
@@ -135,6 +135,16 @@ for (const p of canonicalList) {
     }));
   }
 
+  const breadcrumbLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://family.jafri.one/' },
+      { '@type': 'ListItem', position: 2, name: 'A–Z Directory', item: 'https://family.jafri.one/directory/' },
+      { '@type': 'ListItem', position: 3, name: p.name, item: canonUrl }
+    ]
+  };
+
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -166,6 +176,7 @@ for (const p of canonicalList) {
   <meta name="twitter:description" content="${escapeHtml(desc)}" />
   <meta name="twitter:image" content="https://family.jafri.one/og-preview.jpg" />
   <script type="application/ld+json">${JSON.stringify(personLd).replace(/</g, '\\u003c')}</script>
+  <script type="application/ld+json">${JSON.stringify(breadcrumbLd).replace(/</g, '\\u003c')}</script>
   <link rel="icon" type="image/x-icon" href="../../favicon.ico?v=${ASSET_VER}" />
   <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png?v=${ASSET_VER}" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../favicon-192x192.png?v=${ASSET_VER}" />
@@ -259,10 +270,108 @@ for (const p of canonicalList) {
   fs.writeFileSync(path.join(dir, 'index.html'), html);
 }
 
+// Generate /directory/index.html (Complete A–Z Directory for visitors & search crawlers)
+const sortedMembers = [...canonicalList].sort((a, b) =>
+  a.name.replace(/^\d+\.\s*/, '').localeCompare(b.name.replace(/^\d+\.\s*/, ''))
+);
+const byLetter = new Map();
+for (const m of sortedMembers) {
+  const ch = (m.name.replace(/^\d+\.\s*/, '').trim()[0] || '#').toUpperCase();
+  const letter = /[A-Z]/.test(ch) ? ch : '#';
+  if (!byLetter.has(letter)) byLetter.set(letter, []);
+  byLetter.get(letter).push(m);
+}
+const letters = [...byLetter.keys()].sort();
+const dirDir = path.join(ROOT, 'directory');
+fs.mkdirSync(dirDir, { recursive: true });
+const dirHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A–Z Family Directory (466 Members) — Shajra Khandan-e-Saadat</title>
+  <meta name="description" content="Complete A–Z directory of all 466 documented members of Shajra Khandan-e-Saadat (The Jafri Family Tree) with direct links to every profile." />
+  <link rel="canonical" href="https://family.jafri.one/directory/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="A–Z Family Directory (466 Members) — Shajra Khandan-e-Saadat" />
+  <meta property="og:description" content="Browse all 466 documented Jafri family members alphabetically." />
+  <meta property="og:url" content="https://family.jafri.one/directory/" />
+  <meta property="og:image" content="https://family.jafri.one/og-preview.jpg" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QC8R8PTHRX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-QC8R8PTHRX');
+  </script>
+  <link rel="icon" type="image/x-icon" href="../favicon.ico?v=${ASSET_VER}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=${ASSET_VER}" />
+  <style>
+    .dir-alpha { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 14px 0 18px; }
+    .dir-alpha a { padding: 5px 10px; border-radius: 8px; background: #09172e; color: #f7e3ab; text-decoration: none; font-size: 0.78rem; font-weight: 700; border: 1px solid #d4a345; }
+    .dir-sec { margin-top: 20px; }
+    .dir-sec h2 { font-family: 'Playfair Display', serif; color: #09172e; border-bottom: 2px solid #d4a345; padding-bottom: 4px; margin: 0 0 10px; font-size: 1.25rem; }
+    .dir-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; list-style: none; padding: 0; margin: 0; }
+    .dir-grid li a { display: block; padding: 8px 11px; border-radius: 10px; background: #ffffff; border: 1px solid #d2b478; color: #132238; text-decoration: none; font-size: 0.84rem; font-weight: 600; }
+    .dir-grid li a:hover { border-color: #09172e; background: #faf3e4; }
+    .dir-meta { display: block; font-size: 0.72rem; color: #6b4423; margin-top: 2px; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <header class="storybook-header">
+    <div class="brand-area">
+      <div class="book-emblem" style="padding:0;overflow:hidden;border:none;">
+        <img src="../logo.png?v=${ASSET_VER}" alt="Shajra Khandan-e-Saadat Logo" width="40" height="40" style="width:100%;height:100%;object-fit:contain;display:block;" />
+      </div>
+      <div>
+        <div class="book-title">
+          <span class="book-title-main">Shajra Khandan-e-Saadat</span>
+          <span class="book-title-sub">(The Jafri Family Tree)</span>
+        </div>
+      </div>
+    </div>
+    <div class="header-controls">
+      <a href="../" class="pill-link">← Back to Interactive Tree</a>
+    </div>
+  </header>
+
+  <main class="storybook-stage">
+    <article class="book-page">
+      <h1 class="chapter-title" style="text-align:center;">Complete A–Z Family Directory (${canonicalList.length} Members)</h1>
+      <p class="story-sub" style="text-align:center;">Select any family member below to open their complete lineage, parents, spouse, and children.</p>
+      <div class="dir-alpha">
+        ${letters.map(l => `<a href="#letter-${l}">${l}</a>`).join('')}
+      </div>
+      ${letters.map(l => `
+        <section id="letter-${l}" class="dir-sec">
+          <h2>${l}</h2>
+          <ul class="dir-grid">
+            ${byLetter.get(l).map(m => `
+              <li>
+                <a href="../p/${escapeHtml(m.slug)}/">
+                  ${escapeHtml(m.name)}
+                  <span class="dir-meta">${escapeHtml(m.originBranch || '')}${m.lineageId ? ` · ${escapeHtml(m.lineageId)}` : ''}</span>
+                </a>
+              </li>
+            `).join('')}
+          </ul>
+        </section>
+      `).join('')}
+    </article>
+  </main>
+</body>
+</html>
+`;
+fs.writeFileSync(path.join(dirDir, 'index.html'), dirHtml);
+
 // Generate sitemap.xml and robots.txt
 const today = new Date().toISOString().slice(0, 10);
 const urls = [
   `  <url><loc>https://family.jafri.one/</loc><lastmod>${today}</lastmod><priority>1.0</priority></url>`,
+  `  <url><loc>https://family.jafri.one/directory/</loc><lastmod>${today}</lastmod><priority>0.9</priority></url>`,
   ...canonicalList.map(p => `  <url><loc>https://family.jafri.one/p/${escapeHtml(p.slug)}/</loc><lastmod>${today}</lastmod><priority>0.8</priority></url>`)
 ];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
