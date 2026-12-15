@@ -379,6 +379,29 @@ body.lang-ur .lineage-num {
   white-space: nowrap;
 }
 .toc-flow-btn:hover { background: #d1fae5; }
+.toc-home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #fffbeb;
+  color: #78350f;
+  border: 1.5px solid #d4a345;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.toc-home-btn:hover { background: #fef3c7; transform: translateY(-1px); }
+.toc-home-btn.is-home {
+  background: #0f2342;
+  color: #fef08a;
+  border-color: #d4af37;
+}
+.brand-area { cursor: pointer; }
 .toc-drawer-backdrop {
   position: fixed;
   inset: 0;

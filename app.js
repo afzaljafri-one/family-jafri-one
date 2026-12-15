@@ -911,9 +911,14 @@ function renderBookTabs() {
     }
   }
 
+  const homeLbl = state.lang === 'ur' ? 'ہوم' : (state.lang === 'hi' ? 'होम' : 'Home');
   document.getElementById('bookTabs').innerHTML = `
     <div class="toc-strip-bar">
       <div class="toc-strip-left">
+        <button type="button" id="tocHomeBtn" class="toc-home-btn${state.activeBook === 'WELCOME' ? ' is-home' : ''}" aria-label="Go to Home (Shajra Preface)">
+          <span aria-hidden="true">🏠</span>
+          <span>${homeLbl}</span>
+        </button>
         <div class="toc-menu-wrap">
           <button type="button" id="toggleChaptersBtn" class="toc-toggle-btn${showHintNow ? ' toc-toggle-pulse' : ''}" aria-label="Open Menu for Chapters and Branches">
             <span aria-hidden="true">☰</span>
@@ -933,6 +938,23 @@ function renderBookTabs() {
       </a>
     </div>
   `;
+  const homeBtn = document.getElementById('tocHomeBtn');
+  if (homeBtn) {
+    homeBtn.addEventListener('click', () => {
+      openBook('WELCOME');
+    });
+  }
+  const brandArea = document.querySelector('.brand-area');
+  if (brandArea && !brandArea.dataset.homeWired) {
+    brandArea.dataset.homeWired = '1';
+    brandArea.setAttribute('role', 'button');
+    brandArea.setAttribute('tabindex', '0');
+    brandArea.setAttribute('title', 'Go to Home');
+    brandArea.addEventListener('click', () => openBook('WELCOME'));
+    brandArea.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openBook('WELCOME'); }
+    });
+  }
   const tog = document.getElementById('toggleChaptersBtn');
   const tip = document.getElementById('tocMenuTooltip');
   const dismissTooltip = () => {

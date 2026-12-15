@@ -177,10 +177,11 @@ for (const p of canonicalList) {
   <meta name="twitter:image" content="https://family.jafri.one/og-preview.jpg" />
   <script type="application/ld+json">${JSON.stringify(personLd).replace(/</g, '\\u003c')}</script>
   <script type="application/ld+json">${JSON.stringify(breadcrumbLd).replace(/</g, '\\u003c')}</script>
-  <link rel="icon" type="image/x-icon" href="../../favicon.ico?v=${ASSET_VER}" />
-  <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png?v=${ASSET_VER}" />
-  <link rel="icon" type="image/png" sizes="192x192" href="../../favicon-192x192.png?v=${ASSET_VER}" />
-  <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png?v=${ASSET_VER}" />
+  <link rel="shortcut icon" href="/favicon.ico?v=${ASSET_VER}" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=${ASSET_VER}" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=${ASSET_VER}" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png?v=${ASSET_VER}" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=${ASSET_VER}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
@@ -307,7 +308,11 @@ const dirHtml = `<!DOCTYPE html>
     gtag('js', new Date());
     gtag('config', 'G-QC8R8PTHRX');
   </script>
-  <link rel="icon" type="image/x-icon" href="../favicon.ico?v=${ASSET_VER}" />
+  <link rel="shortcut icon" href="/favicon.ico?v=${ASSET_VER}" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=${ASSET_VER}" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=${ASSET_VER}" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png?v=${ASSET_VER}" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=${ASSET_VER}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
