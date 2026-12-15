@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="canonical" href="https://family.jafri.one/flowchart/" />
+  <title>Interactive Family Flowchart (Left-to-Right Columns) — Shajra Khandan-e-Saadat</title>
+  <link rel="stylesheet" href="../styles.css?v=20261215b" />
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #fbf7ee; color: #1e293b; font-family: Inter, system-ui, sans-serif; }
+    .fc-shell { display: flex; flex-direction: column; height: 100vh; }
+    .fc-beta-bar { background: #92400e; color: #fef3c7; text-align: center; font-size: 12px; font-weight: 700; padding: 4px 12px; border-bottom: 1px solid #d97706; flex-shrink: 0; }
+    .fc-header { background: #0f2342; color: #fff; padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 2px solid #c89b3c; flex-shrink: 0; }
+    .fc-title { font-family: 'Playfair Display', Georgia, serif; font-size: 1.1rem; font-weight: 700; color: #f7e3a1; margin: 0; }
+    .fc-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .fc-search { padding: 6px 12px; border-radius: 999px; border: 1.5px solid #c89b3c; background: #fff; color: #0f2342; font-size: 13px; min-width: 210px; }
+    .fc-btn { padding: 5px 12px; border-radius: 999px; border: 1px solid #c89b3c; background: #16325c; color: #fef3c7; font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none; }
+    .fc-btn:hover { background: #c89b3c; color: #0f2342; }
+    .fc-filters { background: #f3ead6; padding: 8px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; border-bottom: 1px solid #e2d5b5; flex-shrink: 0; }
+    .fc-pill { padding: 4px 10px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; color: #0f2342; font-size: 11.5px; font-weight: 600; cursor: pointer; }
+    .fc-pill.active { background: #0f2342; color: #f7e3a1; border-color: #0f2342; }
+    .fc-stats { margin-left: auto; font-size: 12px; color: #475569; font-weight: 600; }
+
+    /* Horizontal Cascading Columns (No endless vertical scrolling!) */
+    .fc-columns-wrap { flex: 1; display: flex; overflow-x: auto; overflow-y: hidden; align-items: stretch; padding: 14px; gap: 14px; background-image: radial-gradient(#dfd2b7 1px, transparent 1px); background-size: 20px 20px; scroll-behavior: smooth; }
+    .fc-col { flex: 0 0 275px; display: flex; flex-direction: column; background: rgba(255,253,247,0.92); border: 1.5px solid #d6c7a9; border-radius: 12px; box-shadow: 0 4px 14px rgba(15,35,66,0.06); overflow: hidden; max-height: 100%; }
+    .fc-col-head { background: #0f2342; color: #f7e3a1; padding: 8px 12px; font-size: 11.5px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #c89b3c; flex-shrink: 0; }
+    .fc-col-body { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+
+    .fc-card { background: #fff; border: 2px solid #cbd5e1; border-radius: 10px; padding: 9px 11px; cursor: pointer; transition: all 0.15s; text-align: left; position: relative; }
+    .fc-card:hover { border-color: #c89b3c; transform: translateX(2px); }
+    .fc-card.selected { border-color: #0f2342; background: #fef9c3; box-shadow: 0 0 0 2px #c89b3c; }
+    .fc-card.branch-Origins { border-left: 5px solid #92400e; }
+    .fc-card.branch-A { border-left: 5px solid #991b1b; }
+    .fc-card.branch-B { border-left: 5px solid #065f46; }
+    .fc-card.branch-C { border-left: 5px solid #9a3412; }
+    .fc-card.branch-Sadiq, .fc-card.branch-Ahl { border-left: 5px solid #5b21b6; }
+    .fc-card.our-jafri-line { border: 2.5px solid #047857 !important; border-left: 6px solid #047857 !important; background: linear-gradient(180deg, #ecfdf5 0%, #fef9c3 100%) !important; box-shadow: 0 4px 12px rgba(4,120,87,0.18); }
+    .fc-our-badge { display: block; background: #047857; color: #fef08a; font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 6px; margin-bottom: 5px; letter-spacing: 0.03em; text-transform: uppercase; }
+
+    .fc-card-top { display: flex; justify-content: space-between; font-size: 10px; font-weight: 700; color: #64748b; text-transform: uppercase; }
+    .fc-card-name { font-size: 13px; font-weight: 700; color: #0f2342; margin: 3px 0 2px; line-height: 1.25; }
+    .fc-card-ur { font-size: 12px; color: #475569; direction: rtl; font-family: 'Noto Naskh Arabic', serif; }
+    .fc-card-spouse { font-size: 11px; color: #7c2d12; margin-top: 4px; padding-top: 4px; border-top: 1px dashed #e2e8f0; }
+    .fc-card-note { font-size: 10.5px; color: #475569; margin-top: 4px; line-height: 1.3; }
+    .fc-card-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; padding-top: 5px; border-top: 1px solid #f1f5f9; font-size: 11px; font-weight: 700; }
+    .fc-open-pill { color: #0f2342; background: #f3ead6; padding: 2px 8px; border-radius: 999px; }
+    .fc-card.selected .fc-open-pill { background: #0f2342; color: #f7e3a1; }
+    .fc-profile-link { color: #1d4ed8; text-decoration: none; font-size: 11px; }
+    .fc-profile-link:hover { text-decoration: underline; }
+    .fc-arrow-sep { flex: 0 0 auto; display: flex; align-items: center; color: #92400e; font-size: 20px; font-weight: 700; }
+
+    /* Search dropdown */
+    .fc-search-wrap { position: relative; }
+    .fc-search-drop { position: absolute; top: 100%; left: 0; right: 0; margin-top: 4px; background: #fff; border: 1.5px solid #c89b3c; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.18); max-height: 280px; overflow-y: auto; z-index: 60; }
+    .fc-search-item { padding: 8px 10px; font-size: 12px; color: #0f2342; border-bottom: 1px solid #f1f5f9; cursor: pointer; }
+    .fc-search-item:hover { background: #fef9c3; }
+  </style>
+</head>
+<body>
+  <div class="fc-shell">
+    <div class="fc-beta-bar">
+      🌳 FAMILY FLOWCHART (family.jafri.one/flowchart/) — Click any person to open their family in the next column to the RIGHT →
+    </div>
+    <header class="fc-header">
+      <h1 class="fc-title">🌳 Family Flowchart (Left → Right Columns · 733 Members)</h1>
+      <div class="fc-controls">
+        <div class="fc-search-wrap">
+          <input type="search" id="fcSearch" class="fc-search" placeholder="Search any of 733 members..." autocomplete="off" />
+          <div id="fcSearchDrop" class="fc-search-drop" hidden></div>
+        </div>
+        <a href="../" class="fc-btn">← Back to Storybook</a>
+      </div>
+    </header>
+    <div class="fc-filters" id="fcFilters">
+      <button type="button" class="fc-pill active" data-root="G_IBRAHEEM">Origins (Ibraheem → Naimatullah)</button>
+      <button type="button" class="fc-pill" data-root="G1">Hazrat Ali → Branches</button>
+      <button type="button" class="fc-pill" data-root="G1_ALI_COL">Hasanid &amp; Ahl al-Bayt</button>
+      <button type="button" class="fc-pill" data-root="G5_HUB">Ja'far al-Sadiq's Other Branches</button>
+      <button type="button" class="fc-pill" data-root="K_31">Trunk (Ibraheem–Shair Ali)</button>
+      <button type="button" class="fc-pill" data-root="K_39.1">Branch A (Sarfaraz Ali)</button>
+      <button type="button" class="fc-pill" data-root="K_39.2">Branch B (Asad Ali)</button>
+      <button type="button" class="fc-pill" data-root="K_39.3">Branch C (Aleemun-nisa)</button>
+      <span class="fc-stats" id="fcStats">Loading...</span>
+    </div>
+
+    <main class="fc-columns-wrap" id="fcColumnsWrap"></main>
+  </div>
+
+  <script>
+    let MODEL = null;
+    let childrenMap = new Map();
+    let spousesMap = new Map();
+    let parentMap = new Map();
+    let columns = []; // Array of { title, items: [uid], selectedUid }
+
+    function esc(s) {
+      return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function branchClass(b) {
+      if (!b) return '';
+      if (b.includes('Branch A')) return 'branch-A';
+      if (b.includes('Branch B')) return 'branch-B';
+      if (b.includes('Branch C')) return 'branch-C';
+      if (b.includes('Sadiq')) return 'branch-Sadiq';
+      if (b.includes('Ahl')) return 'branch-Ahl';
+      if (b.includes('Origins')) return 'branch-Origins';
+      return '';
+    }
+
+    function buildMaps() {
+      childrenMap = new Map();
+      spousesMap = new Map();
+      parentMap = new Map();
+      const seenChild = new Map();
+      for (const m of Object.values(MODEL.marriages)) {
+        const p1 = m.partner1Uid;
+        const p2 = m.partner2Uid;
+        if (p1 && p2) {
+          if (!spousesMap.has(p1)) spousesMap.set(p1, []);
+          spousesMap.get(p1).push(MODEL.individuals[p2]?.name || p2);
+        }
+        if (p1 && Array.isArray(m.childrenUids)) {
+          if (!childrenMap.has(p1)) childrenMap.set(p1, []);
+          if (!seenChild.has(p1)) seenChild.set(p1, new Set());
+          for (const cid of m.childrenUids) {
+            if (!seenChild.get(p1).has(cid)) {
+              seenChild.get(p1).add(cid);
+              childrenMap.get(p1).push(cid);
+              if (!parentMap.has(cid)) parentMap.set(cid, p1);
+            }
+          }
+        }
+      }
+      for (const ind of Object.values(MODEL.individuals)) {
+        if (!ind.isCanonical) continue;
+        const p = ind.canonicalParentUid || ind.fatherUid;
+        if (p && MODEL.individuals[p]) {
+          if (!parentMap.has(ind.uid)) parentMap.set(ind.uid, p);
+          if (!childrenMap.has(p)) childrenMap.set(p, []);
+          if (!seenChild.has(p)) seenChild.set(p, new Set());
+          if (!seenChild.get(p).has(ind.uid) && ind.uid !== 'G5_HUB' && ind.uid !== 'G1_ALI_COL' && ind.uid !== 'G6_KAZIM_COL') {
+            seenChild.get(p).add(ind.uid);
+            childrenMap.get(p).push(ind.uid);
+          }
+        }
+      }
+    }
+
+    function isOurJafriLine(p) {
+      if (!p || !p.isCanonical) return false;
+      if (['N_361', 'N_360', 'N_359'].includes(p.uid)) return false;
+      if (['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7', 'K_31', 'K_32', 'K_38'].includes(p.uid)) return true;
+      if (p.generation < 1) return false;
+      const n = p.notes || '';
+      if (n.includes('[Beta Research') || n.includes('[Beta Reference')) return false;
+      return true;
+    }
+
+    function getKids(uid) {
+      const list = (childrenMap.get(uid) || []).filter(c => MODEL.individuals[c]?.isCanonical);
+      if (uid === 'G5_HUB' && MODEL.individuals['G6'] && !list.includes('G6')) {
+        return ['G6', ...list];
+      }
+      return list;
+    }
+
+    function renderColumns() {
+      const wrap = document.getElementById('fcColumnsWrap');
+      wrap.innerHTML = columns.map((col, idx) => {
+        const cards = col.items.map(uid => {
+          const p = MODEL.individuals[uid];
+          if (!p) return '';
+          const kids = getKids(uid);
+          const spouses = spousesMap.get(uid) || [];
+          const isSel = col.selectedUid === uid;
+          const isOur = isOurJafriLine(p);
+          const ourBadge = uid === 'G6'
+            ? '<span class="fc-our-badge">★ CONNECTS TO OUR JAFRI FAMILY TREE (466 MEMBERS)</span>'
+            : (isOur ? '<span class="fc-our-badge">★ OUR DIRECT JAFRI FAMILY LINE</span>' : '');
+          const link = p.slug ? `../p/${encodeURIComponent(p.slug)}/` : '#';
+          return `
+            <div class="fc-card ${branchClass(p.originBranch)} ${isOur ? 'our-jafri-line' : ''} ${isSel ? 'selected' : ''}" data-col="${idx}" data-uid="${esc(uid)}">
+              ${ourBadge}
+              <div class="fc-card-top"><span>Gen ${esc(p.generation)}</span><span>${esc(p.lineageId || '')}</span></div>
+              <div class="fc-card-name">${esc(p.name)}</div>
+              ${(() => {
+                const n = p.notes || '', v = p.verificationStatus || '';
+                if (!n.includes('[Beta') && !v.startsWith('Grade ') && !v.startsWith('Verified (')) return '';
+                const m = n.match(/Source:\s*([^.\n]+(?:\.[^.\n]+)?)/i);
+                const lbl = m ? 'Source: ' + m[1].replace(/https?:\/\/en\.wikipedia\.org\/wiki\//i, 'Wikipedia: ').trim() : ('Source: ' + v.replace(/^Verified\s*\((.+)\)$/i, '$1'));
+                return `<div style="font-size:10px;color:#64748b;margin:1px 0 3px;line-height:1.25;">📚 ${esc(lbl)}</div>`;
+              })()}
+              ${p.ur ? `<div class="fc-card-ur">${esc(p.ur)}</div>` : ''}
+              ${spouses.length ? `<div class="fc-card-spouse">♥ ${esc(spouses.join(' · '))}</div>` : ''}
+              ${p.notes ? `<div class="fc-card-note">${esc(p.notes)}</div>` : ''}
+              <div class="fc-card-foot">
+                <a href="${link}" target="_blank" rel="noopener" class="fc-profile-link" onclick="event.stopPropagation()">Profile ↗</a>
+                ${kids.length ? `<span class="fc-open-pill">${kids.length} child${kids.length > 1 ? 'ren' : ''} →</span>` : `<span style="color:#94a3b8;">End of branch</span>`}
+              </div>
+            </div>
+          `;
+        }).join('');
+        return `
+          ${idx > 0 ? '<div class="fc-arrow-sep">→</div>' : ''}
+          <section class="fc-col">
+            <div class="fc-col-head"><span>${esc(col.title)}</span><span>${col.items.length}</span></div>
+            <div class="fc-col-body">${cards}</div>
+          </section>
+        `;
+      }).join('');
+      wrap.scrollLeft = wrap.scrollWidth;
+      document.getElementById('fcStats').textContent = `${columns.length} column${columns.length > 1 ? 's' : ''} open · Total: ${MODEL.meta.canonicalIndividuals}`;
+    }
+
+    function openFromRoot(rootUid) {
+      const p = MODEL.individuals[rootUid];
+      columns = [{ title: `Start: Gen ${p?.generation ?? ''}`, items: [rootUid], selectedUid: null }];
+      // Auto-expand first 2 single-child hops so user immediately sees 2-3 columns side-by-side
+      let curIdx = 0;
+      while (curIdx < 2) {
+        const curUid = columns[curIdx].items[0];
+        const kids = getKids(curUid);
+        if (!kids.length) break;
+        columns[curIdx].selectedUid = curUid;
+        columns.push({ title: `Children of ${MODEL.individuals[curUid].name.split('[')[0].trim()}`, items: kids, selectedUid: null });
+        if (kids.length > 1) break;
+        curIdx++;
+      }
+      renderColumns();
+    }
+
+    document.getElementById('fcColumnsWrap').addEventListener('click', (e) => {
+      const card = e.target.closest('.fc-card');
+      if (!card) return;
+      const colIdx = Number(card.dataset.col);
+      const uid = card.dataset.uid;
+      columns = columns.slice(0, colIdx + 1);
+      columns[colIdx].selectedUid = uid;
+      const kids = getKids(uid);
+      if (kids.length) {
+        const shortName = MODEL.individuals[uid].name.split('[')[0].trim();
+        columns.push({ title: `Children of ${shortName}`, items: kids, selectedUid: null });
+      }
+      renderColumns();
+    });
+
+    document.getElementById('fcFilters').addEventListener('click', (e) => {
+      const pill = e.target.closest('.fc-pill');
+      if (!pill) return;
+      document.querySelectorAll('.fc-pill').forEach(x => x.classList.remove('active'));
+      pill.classList.add('active');
+      openFromRoot(pill.dataset.root);
+    });
+
+    // Search -> jump directly to full ancestor chain in columns!
+    const searchInp = document.getElementById('fcSearch');
+    const searchDrop = document.getElementById('fcSearchDrop');
+    searchInp.addEventListener('input', () => {
+      const q = searchInp.value.trim().toLowerCase();
+      if (q.length < 2) { searchDrop.hidden = true; return; }
+      const matches = Object.values(MODEL.individuals)
+        .filter(p => p.isCanonical && ((p.name || '').toLowerCase().includes(q) || (p.ur || '').includes(q)))
+        .slice(0, 12);
+      if (!matches.length) { searchDrop.hidden = true; return; }
+      searchDrop.innerHTML = matches.map(p => `<div class="fc-search-item" data-jump="${esc(p.uid)}"><strong>${esc(p.name)}</strong> · Gen ${esc(p.generation)} (${esc(p.originBranch || '')})</div>`).join('');
+      searchDrop.hidden = false;
+    });
+
+    searchDrop.addEventListener('click', (e) => {
+      const item = e.target.closest('[data-jump]');
+      if (!item) return;
+      const targetUid = item.dataset.jump;
+      searchDrop.hidden = true;
+      // Build path from root down to targetUid
+      const path = [];
+      let cur = targetUid;
+      const guard = new Set();
+      while (cur && !guard.has(cur)) {
+        guard.add(cur);
+        path.unshift(cur);
+        cur = parentMap.get(cur);
+      }
+      // Show last 5 generations leading to targetUid so columns stay crisp
+      const slice = path.slice(-5);
+      columns = [];
+      for (let i = 0; i < slice.length; i++) {
+        const uid = slice[i];
+        const par = parentMap.get(uid);
+        const siblings = par ? getKids(par) : [uid];
+        const title = par ? `Children of ${MODEL.individuals[par].name.split('[')[0].trim()}` : `Gen ${MODEL.individuals[uid].generation}`;
+        columns.push({ title, items: siblings.length ? siblings : [uid], selectedUid: uid });
+      }
+      const kids = getKids(targetUid);
+      if (kids.length) {
+        columns.push({ title: `Children of ${MODEL.individuals[targetUid].name.split('[')[0].trim()}`, items: kids, selectedUid: null });
+      }
+      renderColumns();
+    });
+
+    fetch('../storybook-model.json')
+      .then(r => r.json())
+      .then(data => {
+        MODEL = data;
+        buildMaps();
+        openFromRoot('G_IBRAHEEM');
+      });
+  </script>
+</body>
+</html>
