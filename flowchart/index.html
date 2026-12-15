@@ -268,20 +268,21 @@
             : (isOur ? '<span class="fc-our-badge">★ OUR DIRECT JAFRI FAMILY LINE</span>' : '');
           const link = p.slug ? `../p/${encodeURIComponent(p.slug)}/` : '#';
           return `
-            <div class="fc-card ${branchClass(p.originBranch)} ${isOur ? 'our-jafri-line' : ''} ${isSel ? 'selected' : ''}" data-col="${idx}" data-uid="${esc(uid)}">
-              ${ourBadge}
-              <div class="fc-card-top"><span>Gen ${esc(p.generation)}</span><span>${esc(p.lineageId || '')}</span></div>
+            <div class="fc-card ${branchClass(p.originBranch)} ${isOur ? 'our-jafri-line' : ''} ${isSel ? 'selected' : ''}" data-col="${idx}" data-uid="${esc(uid)}" ${LANG === 'ur' ? 'dir="rtl"' : ''}>
+              ${LANG === 'ur' && isOur ? `<span class="fc-our-badge">★ ${uid === 'G6' ? 'ہمارے جعفری شجرے سے براہِ راست تعلق (466 افراد)' : 'ہمارا براہِ راست جعفری خاندانی سلسلہ'}</span>` : (LANG === 'hi' && isOur ? `<span class="fc-our-badge">★ ${uid === 'G6' ? 'हमारे जाफ़री वंश से सीधा जुड़ाव (466 सदस्य)' : 'हमारा सीधा जाफ़री पारिवारिक वंश'}</span>` : ourBadge)}
+              <div class="fc-card-top"><span>${LANG === 'ur' ? 'نسل ' : (LANG === 'hi' ? 'पीढ़ी ' : 'Gen ')}${esc(p.generation)}</span><span>${esc(p.lineageId || '')}</span></div>
               <div class="fc-card-name">${esc(LANG === 'ur' && p.ur ? p.ur : p.name)}</div>
               ${(() => {
+                if (LANG === 'ur') return '';
                 const n = p.notes || '', v = p.verificationStatus || '';
                 if (!n.includes('[Beta') && !v.startsWith('Grade ') && !v.startsWith('Verified (')) return '';
                 const m = n.match(/Source:\s*([^\n]+?)(?:\.\s|$)/i);
                 const lbl = m ? 'Source: ' + m[1].replace(/https?:\/\/en\.wikipedia\.org\/wiki\/([^\s]+)/i, 'Wikipedia ($1)').replace(/_/g, ' ').trim() : ('Source: ' + v.replace(/^Verified\s*\((.+)\)$/i, '$1'));
                 return `<div style="font-size:10px;color:#64748b;margin:1px 0 3px;line-height:1.25;">📚 ${esc(lbl)}</div>`;
               })()}
-              ${LANG !== 'ur' && p.ur ? `<div class="fc-card-ur">${esc(p.ur)}</div>` : (LANG === 'ur' ? `<div style="font-size:11px;color:#475569;">${esc(p.name)}</div>` : '')}
+              ${LANG !== 'ur' && p.ur ? `<div class="fc-card-ur">${esc(p.ur)}</div>` : ''}
               ${spouses.length ? `<div class="fc-card-spouse">♥ ${esc(spouses.join(' · '))}</div>` : ''}
-              ${cleanNote(p.notes) ? `<div class="fc-card-note">${esc(cleanNote(p.notes))}</div>` : ''}
+              ${LANG !== 'ur' && cleanNote(p.notes) ? `<div class="fc-card-note">${esc(cleanNote(p.notes))}</div>` : ''}
               <div class="fc-card-foot">
                 <a href="${link}" target="_blank" rel="noopener" class="fc-profile-link" onclick="event.stopPropagation()">${esc((FC_I18N[LANG] || FC_I18N.en).profile)}</a>
                 ${kids.length ? `<span class="fc-open-pill">${esc((FC_I18N[LANG] || FC_I18N.en).child(kids.length))}</span>` : `<span style="color:#94a3b8;">${esc((FC_I18N[LANG] || FC_I18N.en).end)}</span>`}
@@ -289,21 +290,40 @@
             </div>
           `;
         }).join('');
+        const colTitle = (() => {
+          if (col.parentUid && MODEL.individuals[col.parentUid]) {
+            const par = MODEL.individuals[col.parentUid];
+            const pName = (LANG === 'ur' && par.ur) ? par.ur : par.name;
+            if (LANG === 'ur') return `${pName} کی اولاد`;
+            if (LANG === 'hi') return `${pName} की संतान`;
+            return `Children of ${par.name}`;
+          }
+          if (col.rootUid && MODEL.individuals[col.rootUid]) {
+            const g = MODEL.individuals[col.rootUid].generation ?? '';
+            if (LANG === 'ur') return `آغاز: نسل ${g}`;
+            if (LANG === 'hi') return `शुरुआत: पीढ़ी ${g}`;
+            return `Start: Gen ${g}`;
+          }
+          return col.title || '';
+        })();
         return `
           ${idx > 0 ? '<div class="fc-arrow-sep">→</div>' : ''}
           <section class="fc-col">
-            <div class="fc-col-head"><span>${esc(col.title)}</span><span>${col.items.length}</span></div>
+            <div class="fc-col-head" ${LANG === 'ur' ? 'dir="rtl"' : ''}><span>${esc(colTitle)}</span><span>${col.items.length}</span></div>
             <div class="fc-col-body">${cards}</div>
           </section>
         `;
       }).join('');
       wrap.scrollLeft = wrap.scrollWidth;
-      document.getElementById('fcStats').textContent = `${columns.length} column${columns.length > 1 ? 's' : ''} open · Total: ${MODEL.meta.canonicalIndividuals}`;
+      const tot = MODEL.meta.canonicalIndividuals;
+      document.getElementById('fcStats').textContent = LANG === 'ur'
+        ? `${columns.length} کالم کھلے · کل: ${tot}`
+        : (LANG === 'hi' ? `${columns.length} कॉलम खुले · कुल: ${tot}` : `${columns.length} column${columns.length > 1 ? 's' : ''} open · Total: ${tot}`);
     }
 
     function openFromRoot(rootUid) {
       const p = MODEL.individuals[rootUid];
-      columns = [{ title: `Start: Gen ${p?.generation ?? ''}`, items: [rootUid], selectedUid: null }];
+      columns = [{ rootUid, title: `Start: Gen ${p?.generation ?? ''}`, items: [rootUid], selectedUid: null }];
       // Auto-expand first 2 single-child hops so user immediately sees 2-3 columns side-by-side
       let curIdx = 0;
       while (curIdx < 2) {
@@ -311,7 +331,7 @@
         const kids = getKids(curUid);
         if (!kids.length) break;
         columns[curIdx].selectedUid = curUid;
-        columns.push({ title: `Children of ${MODEL.individuals[curUid].name.split('[')[0].trim()}`, items: kids, selectedUid: null });
+        columns.push({ parentUid: curUid, title: `Children of ${MODEL.individuals[curUid].name.split('[')[0].trim()}`, items: kids, selectedUid: null });
         if (kids.length > 1) break;
         curIdx++;
       }
@@ -328,7 +348,7 @@
       const kids = getKids(uid);
       if (kids.length) {
         const shortName = MODEL.individuals[uid].name.split('[')[0].trim();
-        columns.push({ title: `Children of ${shortName}`, items: kids, selectedUid: null });
+        columns.push({ parentUid: uid, title: `Children of ${shortName}`, items: kids, selectedUid: null });
       }
       renderColumns();
     });
@@ -377,11 +397,11 @@
         const par = parentMap.get(uid);
         const siblings = par ? getKids(par) : [uid];
         const title = par ? `Children of ${MODEL.individuals[par].name.split('[')[0].trim()}` : `Gen ${MODEL.individuals[uid].generation}`;
-        columns.push({ title, items: siblings.length ? siblings : [uid], selectedUid: uid });
+        columns.push({ parentUid: par || undefined, rootUid: par ? undefined : uid, title, items: siblings.length ? siblings : [uid], selectedUid: uid });
       }
       const kids = getKids(targetUid);
       if (kids.length) {
-        columns.push({ title: `Children of ${MODEL.individuals[targetUid].name.split('[')[0].trim()}`, items: kids, selectedUid: null });
+        columns.push({ parentUid: targetUid, title: `Children of ${MODEL.individuals[targetUid].name.split('[')[0].trim()}`, items: kids, selectedUid: null });
       }
       renderColumns();
     });
