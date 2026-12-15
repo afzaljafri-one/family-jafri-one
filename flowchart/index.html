@@ -52,6 +52,9 @@
 
     /* Search dropdown */
     .fc-search-wrap { position: relative; }
+    .fc-lang-toggle { display: inline-flex; background: #091529; border: 1.5px solid #c89b3c; border-radius: 999px; padding: 2px; gap: 2px; }
+    .fc-lang-btn { background: transparent; border: none; color: #cbd5e1; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; cursor: pointer; }
+    .fc-lang-btn.active { background: #eab308; color: #0f2342; }
     .fc-search-drop { position: absolute; top: 100%; left: 0; right: 0; margin-top: 4px; background: #fff; border: 1.5px solid #c89b3c; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.18); max-height: 280px; overflow-y: auto; z-index: 60; }
     .fc-search-item { padding: 8px 10px; font-size: 12px; color: #0f2342; border-bottom: 1px solid #f1f5f9; cursor: pointer; }
     .fc-search-item:hover { background: #fef9c3; }
@@ -69,7 +72,12 @@
           <input type="search" id="fcSearch" class="fc-search" placeholder="Search any of 733 members..." autocomplete="off" />
           <div id="fcSearchDrop" class="fc-search-drop" hidden></div>
         </div>
-        <a href="../" class="fc-btn">← Back to Storybook</a>
+        <div class="fc-lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="fc-lang-btn active" data-fc-lang="en">EN</button>
+          <button type="button" class="fc-lang-btn" data-fc-lang="hi">हिंदी</button>
+          <button type="button" class="fc-lang-btn" data-fc-lang="ur">اردو</button>
+        </div>
+        <a href="../" class="fc-btn" id="fcBackBtn">← Back to Storybook</a>
       </div>
     </header>
     <div class="fc-filters" id="fcFilters">
@@ -93,6 +101,85 @@
     let spousesMap = new Map();
     let parentMap = new Map();
     let columns = []; // Array of { title, items: [uid], selectedUid }
+
+    let LANG = 'en';
+    try { LANG = localStorage.getItem('jafri_lang') || 'en'; } catch {}
+    const FC_I18N = {
+      en: {
+        banner: '🌳 FAMILY FLOWCHART (family.jafri.one/flowchart/) — Click any person to open their family in the next column to the RIGHT →',
+        title: '🌳 Family Flowchart (Left → Right Columns · 733 Members)',
+        search: 'Search any of 733 members...',
+        back: '← Back to Storybook',
+        profile: 'Profile ↗',
+        end: 'End of branch',
+        child: (n) => `${n} child${n > 1 ? 'ren' : ''} →`,
+        pills: {
+          G_IBRAHEEM: 'Origins (Ibraheem → Naimatullah)',
+          G1: 'Hazrat Ali → Branches',
+          G1_ALI_COL: 'Hasanid & Ahl al-Bayt',
+          G5_HUB: "Ja'far al-Sadiq's Other Branches",
+          K_31: 'Trunk (Ibraheem–Shair Ali)',
+          'K_39.1': 'Branch A (Sarfaraz Ali)',
+          'K_39.2': 'Branch B (Asad Ali)',
+          'K_39.3': 'Branch C (Aleemun-nisa)'
+        }
+      },
+      hi: {
+        banner: '🌳 पारिवारिक फ़्लोचार्ट — किसी भी व्यक्ति पर क्लिक करें और दाईं ओर अगले कॉलम में उनका परिवार देखें →',
+        title: '🌳 पारिवारिक फ़्लोचार्ट (बाएँ से दाएँ कॉलम · 733 सदस्य)',
+        search: '733 सदस्यों में से किसी को खोजें...',
+        back: '← स्टोरीबुक पर लौटें',
+        profile: 'प्रोफ़ाइल ↗',
+        end: 'शाखा समाप्त',
+        child: (n) => `${n} संतान →`,
+        pills: {
+          G_IBRAHEEM: 'मूल वंश (इब्राहीम → नैमतुल्लाह)',
+          G1: 'हज़रत अली → शाखाएँ',
+          G1_ALI_COL: 'हसनी और अहले बैत',
+          G5_HUB: 'जाफ़र सादिक़ की अन्य शाखाएँ',
+          K_31: 'मुख्य वंश (इब्राहीम–शेर अली)',
+          'K_39.1': 'शाखा A (सरफ़राज़ अली)',
+          'K_39.2': 'शाखा B (असद अली)',
+          'K_39.3': 'शाखा C (अलीमुन्निसा)'
+        }
+      },
+      ur: {
+        banner: '🌳 خاندانی فلو چارٹ — کسی بھی فرد پر کلک کریں اور دائیں جانب اگلے کالم میں ان کا خاندان دیکھیں →',
+        title: '🌳 خاندانی فلو چارٹ (733 افراد)',
+        search: '733 افراد میں تلاش کریں...',
+        back: '← اسٹوری بک پر واپس',
+        profile: 'پروفائل ↗',
+        end: 'شاخ اختتام',
+        child: (n) => `${n} اولاد ←`,
+        pills: {
+          G_IBRAHEEM: 'آغاز (ابراہیم ← نعمت اللہ)',
+          G1: 'حضرت علی ؓ ← شاخیں',
+          G1_ALI_COL: 'حسنی و اہلِ بیت',
+          G5_HUB: 'امام جعفر صادق کی دیگر شاخیں',
+          K_31: 'مرکزی سلسلہ (ابراہیم تا شیر علی)',
+          'K_39.1': 'شاخ A (سرفراز علی)',
+          'K_39.2': 'شاخ B (اسد علی)',
+          'K_39.3': 'شاخ C (علیم النساء)'
+        }
+      }
+    };
+
+    function cleanNote(note) {
+      return String(note || '').replace(/\[Beta[^\]]*\]:?\s*/gi, '').trim();
+    }
+
+    function applyFcLang() {
+      const dict = FC_I18N[LANG] || FC_I18N.en;
+      document.querySelector('.fc-beta-bar').textContent = dict.banner;
+      document.querySelector('.fc-title').textContent = dict.title;
+      document.getElementById('fcSearch').placeholder = dict.search;
+      document.getElementById('fcBackBtn').textContent = dict.back;
+      document.querySelectorAll('#fcFilters .fc-pill').forEach(btn => {
+        const r = btn.dataset.root;
+        if (dict.pills[r]) btn.textContent = dict.pills[r];
+      });
+      document.querySelectorAll('[data-fc-lang]').forEach(b => b.classList.toggle('active', b.dataset.fcLang === LANG));
+    }
 
     function esc(s) {
       return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -184,20 +271,20 @@
             <div class="fc-card ${branchClass(p.originBranch)} ${isOur ? 'our-jafri-line' : ''} ${isSel ? 'selected' : ''}" data-col="${idx}" data-uid="${esc(uid)}">
               ${ourBadge}
               <div class="fc-card-top"><span>Gen ${esc(p.generation)}</span><span>${esc(p.lineageId || '')}</span></div>
-              <div class="fc-card-name">${esc(p.name)}</div>
+              <div class="fc-card-name">${esc(LANG === 'ur' && p.ur ? p.ur : p.name)}</div>
               ${(() => {
                 const n = p.notes || '', v = p.verificationStatus || '';
                 if (!n.includes('[Beta') && !v.startsWith('Grade ') && !v.startsWith('Verified (')) return '';
-                const m = n.match(/Source:\s*([^.\n]+(?:\.[^.\n]+)?)/i);
-                const lbl = m ? 'Source: ' + m[1].replace(/https?:\/\/en\.wikipedia\.org\/wiki\//i, 'Wikipedia: ').trim() : ('Source: ' + v.replace(/^Verified\s*\((.+)\)$/i, '$1'));
+                const m = n.match(/Source:\s*([^\n]+?)(?:\.\s|$)/i);
+                const lbl = m ? 'Source: ' + m[1].replace(/https?:\/\/en\.wikipedia\.org\/wiki\/([^\s]+)/i, 'Wikipedia ($1)').replace(/_/g, ' ').trim() : ('Source: ' + v.replace(/^Verified\s*\((.+)\)$/i, '$1'));
                 return `<div style="font-size:10px;color:#64748b;margin:1px 0 3px;line-height:1.25;">📚 ${esc(lbl)}</div>`;
               })()}
-              ${p.ur ? `<div class="fc-card-ur">${esc(p.ur)}</div>` : ''}
+              ${LANG !== 'ur' && p.ur ? `<div class="fc-card-ur">${esc(p.ur)}</div>` : (LANG === 'ur' ? `<div style="font-size:11px;color:#475569;">${esc(p.name)}</div>` : '')}
               ${spouses.length ? `<div class="fc-card-spouse">♥ ${esc(spouses.join(' · '))}</div>` : ''}
-              ${p.notes ? `<div class="fc-card-note">${esc(p.notes)}</div>` : ''}
+              ${cleanNote(p.notes) ? `<div class="fc-card-note">${esc(cleanNote(p.notes))}</div>` : ''}
               <div class="fc-card-foot">
-                <a href="${link}" target="_blank" rel="noopener" class="fc-profile-link" onclick="event.stopPropagation()">Profile ↗</a>
-                ${kids.length ? `<span class="fc-open-pill">${kids.length} child${kids.length > 1 ? 'ren' : ''} →</span>` : `<span style="color:#94a3b8;">End of branch</span>`}
+                <a href="${link}" target="_blank" rel="noopener" class="fc-profile-link" onclick="event.stopPropagation()">${esc((FC_I18N[LANG] || FC_I18N.en).profile)}</a>
+                ${kids.length ? `<span class="fc-open-pill">${esc((FC_I18N[LANG] || FC_I18N.en).child(kids.length))}</span>` : `<span style="color:#94a3b8;">${esc((FC_I18N[LANG] || FC_I18N.en).end)}</span>`}
               </div>
             </div>
           `;
@@ -299,7 +386,17 @@
       renderColumns();
     });
 
-    fetch('../storybook-model.json')
+    document.querySelectorAll('[data-fc-lang]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        LANG = btn.dataset.fcLang;
+        try { localStorage.setItem('jafri_lang', LANG); } catch {}
+        applyFcLang();
+        if (MODEL) renderColumns();
+      });
+    });
+
+    applyFcLang();
+    fetch('../storybook-model.json?v=20261215t')
       .then(r => r.json())
       .then(data => {
         MODEL = data;

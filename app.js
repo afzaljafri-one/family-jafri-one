@@ -791,14 +791,16 @@ function renderFamilyPage() {
 
   const betaSources = [];
   if (p1.notes && p1.notes.includes('[Beta')) {
-    betaSources.push(`<strong>${escapeHtml(p1.name)}:</strong> ${p1.verificationStatus ? `<em>${escapeHtml(p1.verificationStatus)}</em> — ` : ''}${escapeHtml(p1.notes)}`);
+    const cleanP1Note = p1.notes.replace(/\[Beta[^\]]*\]:?\s*/gi, '').trim();
+    betaSources.push(`<strong>${escapeHtml(p1.name)}:</strong> ${p1.verificationStatus ? `<em>${escapeHtml(p1.verificationStatus)}</em> — ` : ''}${escapeHtml(cleanP1Note)}`);
   }
   if (p2 && p2.notes && p2.notes.includes('[Beta')) {
-    betaSources.push(`<strong>${escapeHtml(p2.name)}:</strong> ${p2.verificationStatus ? `<em>${escapeHtml(p2.verificationStatus)}</em> — ` : ''}${escapeHtml(p2.notes)}`);
+    const cleanP2Note = p2.notes.replace(/\[Beta[^\]]*\]:?\s*/gi, '').trim();
+    betaSources.push(`<strong>${escapeHtml(p2.name)}:</strong> ${p2.verificationStatus ? `<em>${escapeHtml(p2.verificationStatus)}</em> — ` : ''}${escapeHtml(cleanP2Note)}`);
   }
   const betaSourceHtml = betaSources.length ? `
     <div class="historical-chronicle-box" style="margin-top:12px;border-color:#d97706;background:#fffbeb;">
-      <div class="historical-chronicle-title" style="color:#92400e;">📚 Historical Sources &amp; Research Notes (Beta)</div>
+      <div class="historical-chronicle-title" style="color:#92400e;">📚 Historical Sources &amp; Research Notes</div>
       <div class="historical-chronicle-body" style="display:grid;gap:6px;">${betaSources.map(s => `<div>${s}</div>`).join('')}</div>
     </div>
   ` : '';
