@@ -106,7 +106,10 @@
     let columns = []; // Array of { title, items: [uid], selectedUid }
 
     let LANG = 'en';
-    try { LANG = localStorage.getItem('jafri_lang') || 'en'; } catch {}
+    try {
+      const urlLang = new URLSearchParams(location.search).get('lang');
+      LANG = (urlLang && ['en', 'hi', 'ur'].includes(urlLang)) ? urlLang : (localStorage.getItem('jafri_lang') || 'en');
+    } catch {}
     const FC_I18N = {
       en: {
         banner: '🌳 FAMILY FLOWCHART (family.jafri.one/flowchart/) — Click any person to open their family in the next column to the RIGHT →',
@@ -164,6 +167,31 @@
           'K_39.2': 'شاخ B (اسد علی)',
           'K_39.3': 'شاخ C (علیم النساء)'
         }
+      }
+    };
+
+    const FC_NOTES_I18N = {
+      ur: {
+        G_IBRAHEEM: 'حضرت ابراہیم علیہ السلام (خلیل اللہ، ابو الانبیاء)؛ شجرہ پیش لفظ سلائیڈ 3 اور ابنِ ہشام / ابن الکلبی میں صراحتاً مذکور۔ حضرت ہاجرہؑ سے حضرت اسماعیلؑ اور حضرت سارہؑ سے حضرت اسحاقؑ کے والد۔',
+        G_ISMAIL_AS: 'حضرت اسماعیل علیہ السلام؛ شجرہ پیش لفظ سلائیڈ 3 میں مذکور۔ حضرت ابراہیمؑ اور حضرت ہاجرہؑ کے فرزند، عرب اقوام اور عدنانی نسب کے مورثِ اعلیٰ جو نبی اکرم ﷺ تک پہنچتا ہے۔',
+        G_ADNAN: 'شمالی (عدنانی) عربوں کے مورثِ اعلیٰ؛ حضرت اسماعیلؑ اور عدنان کے درمیان پشتوں کی تعداد کلاسیکی مصادر میں مختلف بیان ہوئی ہے۔',
+        G1: 'امیرالمومنین حضرت علی ابن ابی طالب (رضی اللہ عنہ / علیہ السلام) — خلیفہ چہارم اور پہلے شیعہ امام؛ سیدہ فاطمۃ الزہراؑ سے حضرت حسنؑ و حسینؑ کے والد۔',
+        G2_HASAN: 'حضرت امام حسن مجتبیٰ (رضی اللہ عنہ / علیہ السلام) — حضرت علیؑ اور سیدہ فاطمۃ الزہراؑ کے بڑے صاحبزادے؛ حسنی سادات کے مورثِ اعلیٰ۔',
+        G5: 'حضرت امام جعفر الصادق (رحمۃ اللہ علیہ / علیہ السلام) — مدینہ منورہ کے عظیم عالم و امام؛ حضرت اسماعیلؑ، امام موسیٰ کاظمؑ اور دیگر شاخوں کے جد۔',
+        G6: 'شجرہ نسب کے مطابق ہمارے جعفری خاندانی سلسلے کی مرکزی کڑی جو امام جعفر صادقؒ سے آگے بڑھتی ہے۔',
+        K_31: 'قاضی سید ابراہیم — 1320ء کی دہائی میں نیشاپور/ہرات سے ہند تشریف لائے اور بچھراؤں (امروہہ) کے قریب عظم پور میں آباد ہوئے۔',
+        K_32: 'قاضی سید عنایت اللہ — عظم پور اور بچھراؤں (امروہہ) کے ساداتِ جعفری سلسلے کی اگلی کڑی۔'
+      },
+      hi: {
+        G_IBRAHEEM: 'हज़रत इब्राहीम अलैहिस्सलाम (ख़लीलुल्लाह, अबुल अंबिया); शजरा प्रस्तावना स्लाइड 3 व इब्न हिशाम में उल्लिखित। हज़रत हाजरा (AS) से हज़रत इस्माईल (AS) और हज़रत सारा (AS) से हज़रत इसहाक़ (AS) के पिता।',
+        G_ISMAIL_AS: 'हज़रत इस्माईल अलैहिस्सलाम; शजरा प्रस्तावना स्लाइड 3 में उल्लिखित। हज़रत इब्राहीम (AS) व हज़रत हाजरा (AS) के पुत्र, अरब वंश व अदनानी परंपरा के पूर्वज जो पैग़ंबर मुहम्मद (SAW) तक जाती है।',
+        G_ADNAN: 'उत्तरी (अदनानी) अरबों के पूर्वज; हज़रत इस्माईल (AS) और अदनान के बीच की पीढ़ियाँ प्राचीन स्रोतों में भिन्न मिलती हैं।',
+        G1: 'अमीरुल मोमिनीन हज़रत अली इब्न अबी तालिब (RA) — चतुर्थ ख़लीफ़ा और प्रथम इमाम; सैयदा फ़ातिमा ज़हरा (RA) से हज़रत हसन (RA) व हज़रत हुसैन (RA) के पिता।',
+        G2_HASAN: 'हज़रत इमाम हसन मुजतबा (RA) — हज़रत अली (RA) और सैयदा फ़ातिमा ज़हरा (RA) के ज्येष्ठ पुत्र; हसनी सादात के पूर्वज।',
+        G5: 'हज़रत इमाम जाफ़र अल-सादिक़ (RA) — मदीना के महान विद्वान व इमाम; इमाम इस्माईल, इमाम मूसा काज़िम व अन्य शाखाओं के पूर्वज।',
+        G6: 'हमारे जाफ़री पारिवारिक वंश की प्रमुख कड़ी जो इमाम जाफ़र सादिक़ (RA) से आगे बढ़ती है।',
+        K_31: 'क़ाज़ी सैयद इब्राहीम — 1320 के दशक में निशापुर/हेरात से भारत आए और बछराँव (अमरोहा) के पास अज़मपुर में बसे।',
+        K_32: 'क़ाज़ी सैयद इनायतुल्लाह — अज़मपुर व बछराँव (अमरोहा) के सादात-ए-जाफ़री वंश की अगली पीढ़ी।'
       }
     };
 
@@ -276,16 +304,22 @@
               <div class="fc-card-top"><span>${LANG === 'ur' ? 'نسل ' : (LANG === 'hi' ? 'पीढ़ी ' : 'Gen ')}${esc(p.generation)}</span><span>${esc(p.lineageId || '')}</span></div>
               <div class="fc-card-name">${esc(LANG === 'ur' && p.ur ? p.ur : p.name)}</div>
               ${(() => {
-                if (LANG === 'ur') return '';
                 const n = p.notes || '', v = p.verificationStatus || '';
                 if (!n.includes('[Beta') && !v.startsWith('Grade ') && !v.startsWith('Verified (')) return '';
                 const m = n.match(/Source:\s*([^\n]+?)(?:\.\s|$)/i);
                 const lbl = m ? 'Source: ' + m[1].replace(/https?:\/\/en\.wikipedia\.org\/wiki\/([^\s]+)/i, 'Wikipedia ($1)').replace(/_/g, ' ').trim() : ('Source: ' + v.replace(/^Verified\s*\((.+)\)$/i, '$1'));
-                return `<div style="font-size:10px;color:#64748b;margin:1px 0 3px;line-height:1.25;">📚 ${esc(lbl)}</div>`;
+                return `<div style="font-size:10px;color:#64748b;margin:1px 0 3px;line-height:1.25;" ${LANG === 'ur' ? 'dir="ltr"' : ''}>📚 ${esc(lbl)}</div>`;
               })()}
               ${LANG !== 'ur' && p.ur ? `<div class="fc-card-ur">${esc(p.ur)}</div>` : ''}
               ${spouses.length ? `<div class="fc-card-spouse">♥ ${esc(spouses.join(' · '))}</div>` : ''}
-              ${LANG !== 'ur' && cleanNote(p.notes) ? `<div class="fc-card-note">${esc(cleanNote(p.notes))}</div>` : ''}
+              ${(() => {
+                const trNote = (typeof FC_NOTES_I18N !== 'undefined' && FC_NOTES_I18N[LANG] && FC_NOTES_I18N[LANG][uid]) || '';
+                const fallbackNote = cleanNote(p.notes);
+                const noteText = trNote || fallbackNote;
+                if (!noteText) return '';
+                const needLtr = LANG === 'ur' && !trNote;
+                return `<div class="fc-card-note"${needLtr ? ' dir="ltr" style="text-align:left;"' : ''}>${esc(noteText)}</div>`;
+              })()}
               <div class="fc-card-foot">
                 <a href="${link}" target="_blank" rel="noopener" class="fc-profile-link" onclick="event.stopPropagation()">${esc((FC_I18N[LANG] || FC_I18N.en).profile)}</a>
                 ${kids.length ? `<span class="fc-open-pill">${esc((FC_I18N[LANG] || FC_I18N.en).child(kids.length))}</span>` : `<span style="color:#94a3b8;">${esc((FC_I18N[LANG] || FC_I18N.en).end)}</span>`}
