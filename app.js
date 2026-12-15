@@ -473,7 +473,7 @@ function renderWelcome() {
           ${renderCornerFiligree('br')}
           <div class="book-inner-frame">
             <div class="shajra-photo-frame">
-              <img src="${ASSET_ROOT}shajra-p5-0.png" alt="Syed Rafiq Ali & Syed Zahoor Ali — Historical Photograph from Shajra Document" />
+              <img src="${ASSET_ROOT}shajra-p5-0.webp" width="822" height="430" loading="eager" fetchpriority="high" style="width:100%;height:auto;aspect-ratio:822/430;" alt="Syed Rafiq Ali & Syed Zahoor Ali — Historical Photograph from Shajra Document" />
               <div class="shajra-photo-caption">${escapeHtml(t(L, 'photoCaption'))}</div>
             </div>
 
@@ -1504,7 +1504,7 @@ function openAdminModal(mode) {
 
 async function init() {
   const [resp, shajraResp, additions] = await Promise.all([
-    fetch(`${BASE_PATH}storybook-model.json?v=20261215q`),
+    fetch(`${BASE_PATH}storybook-model.json?v=20261215r`),
     fetch(`${BASE_PATH}shajra-preface.json`),
     fetchLiveAdditions().catch(() => ({ spouses: [], children: [], photos: [] }))
   ]);
@@ -2001,7 +2001,7 @@ function scheduleWhatsAppPopup() {
       <div class="wa-modal" role="dialog" aria-modal="true" aria-label="Share family photos on WhatsApp">
         <button type="button" class="wa-close-btn" data-close-wa="1" aria-label="Close">&times;</button>
         <div class="wa-logo-ring">
-          <img src="${ASSET_ROOT}logo.png?v=20261213i" alt="Shajra Khandan-e-Saadat Logo" />
+          <img src="${ASSET_ROOT}logo.webp?v=20261215r" width="40" height="40" alt="Shajra Khandan-e-Saadat Logo" />
         </div>
         <h3>${escapeHtml(t(L, 'waTitle'))}</h3>
         <p>${escapeHtml(t(L, 'waBody'))}</p>

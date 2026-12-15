@@ -505,7 +505,7 @@ body.lang-ur .lineage-num {
 .chapter-counter { font-size: 0.8rem; font-weight: 700; color: var(--burgundy); }
 
 /* Stage */
-.storybook-stage { max-width: 1140px; margin: 16px auto 28px; padding: 0 20px; }
+.storybook-stage { max-width: 1140px; margin: 16px auto 28px; padding: 0 20px; min-height: 760px; }
 
 .book-page {
   position: relative;

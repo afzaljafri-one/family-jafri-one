@@ -3,7 +3,7 @@ import path from 'path';
 
 const ROOT = '/Users/afzaljafri/.gemini/antigravity/scratch/family-jafri-one';
 const MODEL_PATH = path.join(ROOT, 'storybook-model.json');
-const ASSET_VER = '20261215q';
+const ASSET_VER = '20261215r';
 
 const model = JSON.parse(fs.readFileSync(MODEL_PATH, 'utf8'));
 
@@ -183,7 +183,7 @@ for (const p of canonicalList) {
   <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png?v=${ASSET_VER}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="../../styles.css?v=${ASSET_VER}" />
   <script>
     window.__BASE_PATH__ = '../../';
@@ -195,7 +195,7 @@ for (const p of canonicalList) {
   <header class="storybook-header">
     <div class="brand-area">
       <div class="book-emblem" aria-hidden="true" style="padding:0;overflow:hidden;border:none;">
-        <img src="../../logo.png?v=${ASSET_VER}" alt="Shajra Khandan-e-Saadat Logo" width="40" height="40" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:10px;" />
+        <img src="../../logo.webp?v=${ASSET_VER}" alt="Shajra Khandan-e-Saadat Logo" width="40" height="40" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:10px;" />
       </div>
       <div>
         <div class="book-title">
@@ -307,7 +307,7 @@ const dirHtml = `<!DOCTYPE html>
   <link rel="icon" type="image/x-icon" href="../favicon.ico?v=${ASSET_VER}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="../styles.css?v=${ASSET_VER}" />
   <style>
     .dir-alpha { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 14px 0 18px; }
@@ -324,7 +324,7 @@ const dirHtml = `<!DOCTYPE html>
   <header class="storybook-header">
     <div class="brand-area">
       <div class="book-emblem" style="padding:0;overflow:hidden;border:none;">
-        <img src="../logo.png?v=${ASSET_VER}" alt="Shajra Khandan-e-Saadat Logo" width="40" height="40" style="width:100%;height:100%;object-fit:contain;display:block;" />
+        <img src="../logo.webp?v=${ASSET_VER}" alt="Shajra Khandan-e-Saadat Logo" width="40" height="40" style="width:100%;height:100%;object-fit:contain;display:block;" />
       </div>
       <div>
         <div class="book-title">
