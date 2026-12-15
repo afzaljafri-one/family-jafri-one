@@ -1507,7 +1507,7 @@ function openAdminModal(mode) {
 async function init() {
   const additionsPromise = fetchLiveAdditions().catch(() => ({ spouses: [], children: [], photos: [] }));
   const [resp, shajraResp] = await Promise.all([
-    fetch(`${BASE_PATH}storybook-model.json?v=20261215s`),
+    fetch(`${BASE_PATH}storybook-model.json?v=20261215u`),
     fetch(`${BASE_PATH}shajra-preface.json`)
   ]);
   state.baseModelRaw = await resp.json();
@@ -2028,7 +2028,7 @@ function scheduleWhatsAppPopup() {
       <div class="wa-modal" role="dialog" aria-modal="true" aria-label="Share family photos on WhatsApp">
         <button type="button" class="wa-close-btn" data-close-wa="1" aria-label="Close">&times;</button>
         <div class="wa-logo-ring">
-          <img src="${ASSET_ROOT}logo.webp?v=20261215s" width="40" height="40" alt="Shajra Khandan-e-Saadat Logo" />
+          <img src="${ASSET_ROOT}logo.webp?v=20261215u" width="40" height="40" alt="Shajra Khandan-e-Saadat Logo" />
         </div>
         <h3>${escapeHtml(t(L, 'waTitle'))}</h3>
         <p>${escapeHtml(t(L, 'waBody'))}</p>
