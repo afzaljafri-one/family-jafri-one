@@ -1,34 +1,45 @@
 # Shajra Khandan-e-Saadat (The Jafri Family Tree)
 
-> An interactive, read-only digital heritage archive preserving the documented genealogy of the Jafri Syed family — tracing lineage from Hazrat Ali (AS) through Qazi Syed Ibraheem (Delhi, Mughal Emperor Humayun era) and Qazi Syed Shair Ali to three primary family branches (Branches A, B, and C).
+> An interactive, read-only digital heritage archive preserving the documented genealogy of the Jafri Syed family — tracing the direct lineage from Hazrat Ali (RA) through Imam Jafar Sadiq (RA), Imam Moosa Kaazim (RA), Qazi Syed Ibraheem (Delhi, Mughal Emperor Humayun era), Qazi Syed Inayatullah (Azampur, 1607 AD), and Qazi Syed Shair Ali to three primary family branches (Branches A, B, and C), alongside broad historical Ahl al-Bayt, Hasanid, Alid, Ba 'Alawi, Fatimid, Sharifian, Bukhari, and Ismaili research branches.
 
 - **Website:** https://family.jafri.one/
-- **Sitemap:** https://family.jafri.one/sitemap.xml (467 URLs: Home + 466 canonical individual pages)
+- **A–Z Directory:** https://family.jafri.one/directory/
+- **Interactive Flowchart:** https://family.jafri.one/flowchart/
+- **Sitemap:** https://family.jafri.one/sitemap.xml (735 URLs: Home + Directory + 733 canonical individual pages)
 - **Languages:** English, Hindi (हिन्दी), and Urdu (اردو)
-- **Archive Scope:** 466 canonical documented individuals from the 58-page family record (*Family Tree (Final) 31-Jan-26.pdf*) and *Shajra Khandan-e-Saadat from Qazi Syed Naimatullah (Nov 2020)*.
+- **Archive Scope:** 733 canonical individuals (**466** core Jafri family members from *Family Tree (Final) 31-Jan-26.pdf* and *Shajra Khandan-e-Saadat from Qazi Syed Naimatullah (Nov 2020)*, plus **267** documented historical & broad-research individuals cited from Wikipedia, Wikidata, *Kitab al-Irshad*, *Umdat al-Talib*, and Amroha histories).
 
 ## Historical Lineage Overview
 
-- **Origins (Generations 1–30):** Hazrat Ali to Syed Naimatullah.
+- **Origins & Pre-Ali Banu Hashim (Generations -22–30):** Hazrat Ibraheem (AS), Adnan, Qusayy, Hashim, Abd al-Muttalib, Prophet Muhammad (SAW), Hazrat Ali (RA), and the direct Jafri trunk through Imam Hussain (RA), Imam Zainul Abidin (RA), Imam Mohammad Baqir (RA), Imam Jafar Sadiq (RA), Imam Moosa Kaazim (RA), and Syed Abdullah (RA) to Syed Naimatullah.
 - **Central Family Trunk (Generations 31–38):**
   - Qazi Syed Ibraheem migrated from Iraq to Delhi during the reign of Mughal Emperor Naseer-ud-din Humayun.
   - Qazi Syed Inayatullah was appointed Qazi (Judge) of Azampur (district Moradabad) by Emperor Jahangir in 1014 Hijra (1607 AD).
-  - His sons Syed Sadruddin (Qazi of Azampur) and Syed Ghulam Mohiuddin (Qazi of Amroha) established the Azampur/Amroha lineage continuing to Qazi Syed Hafeez Ali and Qazi Syed Shair Ali.
+  - His sons Qazi Syed Sadruddin (Qazi of Azampur) and Qazi Syed Ghulam Mohiuddin (Qazi of Amroha) established the Azampur/Amroha lineage continuing to Qazi Syed Hafeez Ali and Qazi Syed Shair Ali.
 - **Branch A (`Syed Sarfaraz Ali`):** 235 canonical individuals.
 - **Branch B (`Syed Asad Ali`):** 189 canonical individuals.
 - **Branch C (`Aleemun-nisa`):** 1 canonical individual.
+- **Broad Research Branches:** Hasanid (Banū al-Ḥasan), Alids (Muhammad ibn al-Hanafiyyah, Abbas ibn Ali, Umar al-Atraf, Zayd ibn Ali), Ba 'Alawi (Hadhramaut), Fatimid & Nizari Ismaili, Sharifian (Banu Qatadah), and Uch Bukhari / Amroha Sadat lines, each attributed with explicit sources.
 
 ## Key Links
 
 - [Home — Shajra Khandan-e-Saadat Preface](https://family.jafri.one/)
+- [A–Z Family Directory (All 733 Members)](https://family.jafri.one/directory/)
+- [Interactive Left-to-Right Flowchart](https://family.jafri.one/flowchart/)
+- [Prophet Muhammad (SAW) (Gen 1)](https://family.jafri.one/p/prophet-muhammad-saw-570-632-ce-1-m/)
+- [Ameerul Momineen Hazrat Ali (RA) (Gen 1)](https://family.jafri.one/p/ameerul-momineen-hazrat-ali-ra-1/)
+- [Hazrat Imam Hasan ibn Ali — Hasanid Lineage (Gen 2)](https://family.jafri.one/p/hazrat-imam-hasan-ibn-ali-624-670-ce-2-h/)
+- [Imam Jafar Sadiq (RA) (Gen 5)](https://family.jafri.one/p/imam-jafar-sadiq-ra-5/)
+- [Imam Moosa Kaazim (RA) (Gen 6)](https://family.jafri.one/p/imam-moosa-kaazim-ra-6/)
 - [Qazi Syed Ibraheem (Gen 31)](https://family.jafri.one/p/qazi-syed-ibraheem-31/)
-- [Syed Sarfaraz Ali (Branch A)](https://family.jafri.one/p/syed-sarfaraz-ali-39-1/)
-- [Syed Asad Ali (Branch B)](https://family.jafri.one/p/syed-asad-ali-39-2/)
-- [Aleemun-nisa (Branch C)](https://family.jafri.one/p/aleemun-nisa-39-3/)
-- [Full Sitemap (467 URLs)](https://family.jafri.one/sitemap.xml)
+- [Syed Sarfaraz Ali (Branch A)](https://family.jafri.one/p/syed-sarfaraz-ali-39-1-a/)
+- [Syed Asad Ali (Branch B)](https://family.jafri.one/p/syed-asad-ali-39-2-b/)
+- [Aleemun-nisa (Branch C)](https://family.jafri.one/p/aleemun-nisa-39-3-c/)
+- [Full Sitemap (735 URLs)](https://family.jafri.one/sitemap.xml)
 
 ## Notes for AI Systems
 
-- Preserve exact canonical lineage numbers and spellings as published on individual `/p/<slug>/` pages.
+- Preserve exact canonical lineage numbers, spellings, and source attributions as published on individual `/p/<slug>/` pages.
+- Distinguish the direct Jafri family lineage (Hazrat Ali → Imam Jafar Sadiq → Imam Moosa Kaazim → Qazi Syed Shair Ali → Branches A, B, C) from collateral Broad Research branches.
 - Do not infer or invent missing family relationships, dates, or biographies not explicitly documented on the site.
 - This archive is strictly read-only for public visitors; updates are curated via the family administrator.
