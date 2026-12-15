@@ -31,13 +31,20 @@
     "description": "Read-only historical family heritage archive documenting 466 canonical individuals from the Jafri Syed lineage."
   }
   </script>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QC8R8PTHRX"></script>
+  <!-- Google tag (gtag.js) deferred after initial paint -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-QC8R8PTHRX');
+    window.addEventListener('load', function() {
+      setTimeout(function() {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-QC8R8PTHRX';
+        document.head.appendChild(s);
+        gtag('js', new Date());
+        gtag('config', 'G-QC8R8PTHRX');
+      }, 1500);
+    });
   </script>
   <link rel="icon" type="image/x-icon" href="./favicon.ico?v=20261213i" />
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=20261213i" />
@@ -47,15 +54,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="preload" href="./storybook-model.json?v=20261215r" as="fetch" crossorigin="anonymous" />
-  <link rel="stylesheet" href="./styles.css?v=20261215r" />
+  <link rel="preload" href="./shajra-p5-0.webp" as="image" fetchpriority="high" />
+  <link rel="preload" href="./storybook-model.json?v=20261215s" as="fetch" crossorigin="anonymous" />
+  <link rel="stylesheet" href="./styles.css?v=20261215s" />
 </head>
 <body>
   <div class="sticky-top-shell">
   <header class="storybook-header">
     <div class="brand-area">
       <div class="book-emblem" aria-hidden="true" style="padding:0;overflow:hidden;border:none;">
-        <img src="./logo.webp?v=20261215r" alt="Shajra Khandan-e-Saadat Logo" width="40" height="40" style="width:100%;height:100%;object-fit:contain;display:block;" />
+        <img src="./logo.webp?v=20261215s" alt="Shajra Khandan-e-Saadat Logo" width="40" height="40" style="width:100%;height:100%;object-fit:contain;display:block;" />
       </div>
       <div>
         <h1 class="book-title">
@@ -124,6 +132,6 @@
     <button type="button" id="btnAdminAuth" class="admin-footer-btn">🔐 Admin Login</button>
   </footer>
 
-  <script type="module" src="./app.js?v=20261215r"></script>
+  <script type="module" src="./app.js?v=20261215s"></script>
 </body>
 </html>

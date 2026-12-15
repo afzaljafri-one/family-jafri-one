@@ -1503,20 +1503,23 @@ function openAdminModal(mode) {
 }
 
 async function init() {
-  const [resp, shajraResp, additions] = await Promise.all([
-    fetch(`${BASE_PATH}storybook-model.json?v=20261215r`),
-    fetch(`${BASE_PATH}shajra-preface.json`),
-    fetchLiveAdditions().catch(() => ({ spouses: [], children: [], photos: [] }))
+  const additionsPromise = fetchLiveAdditions().catch(() => ({ spouses: [], children: [], photos: [] }));
+  const [resp, shajraResp] = await Promise.all([
+    fetch(`${BASE_PATH}storybook-model.json?v=20261215s`),
+    fetch(`${BASE_PATH}shajra-preface.json`)
   ]);
   state.baseModelRaw = await resp.json();
   state.shajraPages = await shajraResp.json();
   state.adminSession = getSavedSession();
 
-  rebuildDerivedState(additions);
+  rebuildDerivedState({ spouses: [], children: [], photos: [] });
   renderAdminBar();
-  refreshPendingCount();
 
-  state.lang = await detectInitialLang();
+  try {
+    state.lang = localStorage.getItem('jafri_lang') || 'en';
+  } catch {
+    state.lang = 'en';
+  }
   applyLanguageChrome();
   renderBookTabs();
 
@@ -1527,6 +1530,28 @@ async function init() {
   } else {
     renderWelcome();
   }
+
+  // Hydrate live Supabase additions & geo language detection in the background without blocking LCP
+  additionsPromise.then((additions) => {
+    const hasLive = (additions.spouses?.length || additions.children?.length || additions.photos?.length);
+    if (!hasLive) return;
+    rebuildDerivedState(additions);
+    if (state.activeBook === 'WELCOME') {
+      renderWelcome();
+    } else if (state.activeFocusUid && state.model.individuals[state.activeFocusUid]) {
+      jumpToPerson(state.activeFocusUid, { pushUrl: false });
+    }
+  });
+  refreshPendingCount();
+  detectInitialLang().then((detected) => {
+    if (detected && detected !== state.lang) {
+      state.lang = detected;
+      applyLanguageChrome();
+      renderBookTabs();
+      if (state.activeBook === 'WELCOME') renderWelcome();
+      else renderFamilyPage();
+    }
+  });
 
   window.addEventListener('popstate', (ev) => {
     const stUid = ev.state?.uid;
@@ -2001,7 +2026,7 @@ function scheduleWhatsAppPopup() {
       <div class="wa-modal" role="dialog" aria-modal="true" aria-label="Share family photos on WhatsApp">
         <button type="button" class="wa-close-btn" data-close-wa="1" aria-label="Close">&times;</button>
         <div class="wa-logo-ring">
-          <img src="${ASSET_ROOT}logo.webp?v=20261215r" width="40" height="40" alt="Shajra Khandan-e-Saadat Logo" />
+          <img src="${ASSET_ROOT}logo.webp?v=20261215s" width="40" height="40" alt="Shajra Khandan-e-Saadat Logo" />
         </div>
         <h3>${escapeHtml(t(L, 'waTitle'))}</h3>
         <p>${escapeHtml(t(L, 'waBody'))}</p>
