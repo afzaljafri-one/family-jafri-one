@@ -506,14 +506,15 @@
       const inp = wrap.querySelector('#fcWaName');
       const drop = wrap.querySelector('#fcWaDrop');
       const badge = wrap.querySelector('#fcWaLin');
-      const inds = MODEL?.individuals ? Object.values(MODEL.individuals) : [];
+      const JAFRI_TREE_BRANCHES = new Set(['Central Trunk', 'Branch A', 'Branch B', 'Branch C']);
+      const inds = MODEL?.individuals ? Object.values(MODEL.individuals).filter(p => JAFRI_TREE_BRANCHES.has(p.originBranch)) : [];
       inp?.addEventListener('input', () => {
         pickedLineage = ''; pickedUid = ''; if (badge) badge.textContent = '';
         const q = inp.value.trim().toLowerCase();
         if (!q || !inds.length) { drop.hidden = true; return; }
         const hits = inds.filter(p => p.name.toLowerCase().includes(q) || (p.ur && p.ur.includes(q)) || (p.lineageId && p.lineageId.toLowerCase().includes(q))).slice(0, 12);
         if (!hits.length) { drop.hidden = true; return; }
-        drop.innerHTML = hits.map(p => `<button type="button" class="search-item" data-pick="${esc(p.uid)}"><span>${esc(p.name)}</span><span style="font-size:0.72rem;color:#64748b;margin-left:6px;">${esc(p.lineageId || '')}</span></button>`).join('');
+        drop.innerHTML = hits.map(p => `<button type="button" class="search-item" data-pick="${esc(p.uid)}"><span>${esc(p.name)}</span><span style="font-size:0.72rem;color:#64748b;margin-left:6px;">${esc(p.lineageId || ('Gen ' + p.generation))} · ${esc(p.originBranch || '')}</span></button>`).join('');
         drop.hidden = false;
       });
       wrap.addEventListener('click', (ev) => {

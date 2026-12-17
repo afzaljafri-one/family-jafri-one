@@ -2157,7 +2157,10 @@ function openSmartWaPrompt() {
   const drop = wrap.querySelector('#waSenderDrop');
   const badge = wrap.querySelector('#waSenderLinBadge');
 
-  const inds = (state.model && state.model.individuals) ? Object.values(state.model.individuals) : [];
+  const JAFRI_TREE_BRANCHES = new Set(['Central Trunk', 'Branch A', 'Branch B', 'Branch C']);
+  const inds = (state.model && state.model.individuals)
+    ? Object.values(state.model.individuals).filter(p => JAFRI_TREE_BRANCHES.has(p.originBranch))
+    : [];
   inp?.addEventListener('input', () => {
     pickedLineage = '';
     pickedUid = '';
@@ -2174,7 +2177,7 @@ function openSmartWaPrompt() {
     drop.innerHTML = hits.map(p => `
       <button type="button" class="search-item" data-wa-pick="${escapeHtml(p.uid)}">
         <span>${escapeHtml(p.name)}</span>
-        <span style="font-size:0.72rem;color:#64748b;margin-left:6px;">${escapeHtml(p.lineageId || '')}</span>
+        <span style="font-size:0.72rem;color:#64748b;margin-left:6px;">${escapeHtml(p.lineageId || ('Gen ' + p.generation))} · ${escapeHtml(p.originBranch || '')}</span>
       </button>
     `).join('');
     drop.hidden = false;
