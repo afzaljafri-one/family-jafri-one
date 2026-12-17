@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=20261215f" />
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png?v=20261215f" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261215f" />
-  <link rel="stylesheet" href="../styles.css?v=20261217z" />
+  <link rel="stylesheet" href="../styles.css?v=20261217z2" />
   <style>
     html, body { margin: 0; height: 100%; overflow: hidden; background: #fbf7ee; color: #1e293b; font-family: Inter, system-ui, sans-serif; }
     .fc-shell { display: flex; flex-direction: column; height: 100vh; }
@@ -523,6 +523,25 @@
       const JAFRI_TREE_BRANCHES = new Set(['Central Trunk', 'Branch A', 'Branch B', 'Branch C']);
       const inds = MODEL?.individuals ? Object.values(MODEL.individuals).filter(p => JAFRI_TREE_BRANCHES.has(p.originBranch)) : [];
 
+      const VERIFY_LOCK_KEY = 'jafri_verify_lock_until';
+      const getLockMs = () => { try { const u = Number(localStorage.getItem(VERIFY_LOCK_KEY) || 0); return u > Date.now() ? u - Date.now() : 0; } catch { return 0; } };
+      const normTokens = (str) => {
+        const generic = new Set(['syed', 'sayyid', 'qazi', 'haji', 'hazrat', 'mirza', 'begum', 'bibi', 'khan', 'shah', 'died', 'ra', 'as', 'saw', 'ali', 'jafri', 'zaidi', 'rizvi', 'naqvi', 'mohammad', 'muhammad', 'mohd', 'md', 'khatoon', 'fatima', 'bano']);
+        const cleaned = String(str || '').toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9\s]/g, ' ').trim();
+        const all = cleaned.split(/\s+/).filter(Boolean);
+        return { cleaned, all, sig: all.filter(w => w.length >= 4 && !generic.has(w)) };
+      };
+      const matchesAnc = (typed, anc) => {
+        const raw = String(typed || '').trim();
+        if (raw.length < 4 || !anc) return false;
+        if (anc.ur && raw.includes(anc.ur.trim())) return true;
+        const inp = normTokens(raw), ans = normTokens(anc.name);
+        if (!inp.all.length || !ans.all.length) return false;
+        if (inp.cleaned === ans.cleaned) return true;
+        if (ans.sig.length > 0) return inp.all.filter(w => ans.sig.includes(w)).length >= 1 && inp.all.every(w => ans.all.includes(w));
+        return inp.all.length >= 2 && inp.all.every(w => ans.all.includes(w));
+      };
+
       const getParent = (p) => {
         if (!p) return null;
         const pid = p.fatherUid || p.motherUid || p.canonicalParentUid;
@@ -533,27 +552,44 @@
         const p = (pickedUid && MODEL?.individuals?.[pickedUid]) || (targetUid && MODEL?.individuals?.[targetUid]) || null;
         if (msgEl) msgEl.textContent = '';
         if (!p) { waChallenge = null; vMount.innerHTML = ''; return; }
+        const lockMs = getLockMs();
+        if (lockMs > 0) {
+          waChallenge = { passed: false };
+          vMount.innerHTML = `<div class="tree-verify-box"><div class="tree-verify-status err" style="margin-top:0;">🔒 Too many incorrect attempts. Please try again in ${Math.ceil(lockMs / 60000)} minute(s).</div></div>`;
+          return;
+        }
         const a1 = getParent(p), a2 = getParent(a1);
         if (!a1) { waChallenge = null; vMount.innerHTML = ''; return; }
         const useGrand = Boolean(a2 && Math.random() < 0.5);
-        const ans = useGrand ? a2 : a1;
+        const ans = useGrand ? a2 : a1, alt = useGrand ? a1 : a2;
         const rel = useGrand ? 'Grandparent' : 'Father / Parent';
-        const pool = inds.filter(x => x.uid !== ans.uid && x.uid !== p.uid && x.name !== ans.name);
-        const sameGen = pool.filter(x => Math.abs((x.generation || 0) - (ans.generation || 0)) <= 2);
-        const pick3 = (arr) => {
-          const out = [], c = arr.slice();
-          while (c.length && out.length < 3) {
-            const x = c.splice(Math.floor(Math.random() * c.length), 1)[0];
-            if (!out.some(o => o.name === x.name)) out.push(x);
+        const altRel = useGrand ? 'Father / Parent' : 'Grandparent';
+        waChallenge = { personName: p.name, answer: ans, rel, altAnswer: alt, altRel, attemptsLeft: 2, passed: false };
+        vMount.innerHTML = `<div class="tree-verify-box"><div class="tree-verify-q" id="fcVQ">🔒 Family Check: Type the ${esc(rel)}'s name of ${esc(p.name)}:</div><div class="tree-verify-input-row"><input type="text" id="fcVInp" autocomplete="off" placeholder="Type full or first name..." /><button type="button" id="fcVBtn" class="tree-verify-btn">Verify</button></div><div class="tree-verify-status" id="fcVStatus"></div></div>`;
+        const vInp = vMount.querySelector('#fcVInp'), vBtn = vMount.querySelector('#fcVBtn'), st = vMount.querySelector('#fcVStatus'), qEl = vMount.querySelector('#fcVQ');
+        const check = () => {
+          if (waChallenge.passed) return;
+          if (matchesAnc(vInp?.value || '', waChallenge.answer)) {
+            waChallenge.passed = true; vInp.disabled = true; vBtn.disabled = true;
+            st.className = 'tree-verify-status ok'; st.textContent = '✓ Verified';
+            return;
           }
-          return out;
+          waChallenge.attemptsLeft -= 1;
+          if (waChallenge.attemptsLeft <= 0) {
+            try { localStorage.setItem(VERIFY_LOCK_KEY, String(Date.now() + 15 * 60 * 1000)); } catch {}
+            vInp.disabled = true; vBtn.disabled = true;
+            st.className = 'tree-verify-status err'; st.textContent = '🔒 Too many incorrect attempts. Locked for 15 minutes.';
+            return;
+          }
+          if (waChallenge.altAnswer) {
+            waChallenge.answer = waChallenge.altAnswer; waChallenge.rel = waChallenge.altRel; waChallenge.altAnswer = null;
+            qEl.textContent = `🔒 Family Check: Type the ${waChallenge.rel}'s name of ${waChallenge.personName}:`;
+          }
+          vInp.value = ''; vInp.focus();
+          st.className = 'tree-verify-status err'; st.textContent = `✗ Incorrect — ${waChallenge.attemptsLeft} attempt remaining`;
         };
-        let dist = pick3(sameGen);
-        if (dist.length < 3) dist = dist.concat(pick3(pool.filter(x => !dist.some(d => d.name === x.name)))).slice(0, 3);
-        const opts = [ans, ...dist].map(x => ({ uid: x.uid, name: x.name }));
-        for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
-        waChallenge = { answerUid: ans.uid, passed: false };
-        vMount.innerHTML = `<div class="tree-verify-box"><div class="tree-verify-q">🔒 Family Check: Who is the ${esc(rel)} of ${esc(p.name)}?</div><div class="tree-verify-opts">${opts.map(o => `<button type="button" class="tree-verify-opt" data-v-uid="${esc(o.uid)}">${esc(o.name)}</button>`).join('')}</div><div class="tree-verify-status" id="fcVStatus"></div></div>`;
+        vBtn?.addEventListener('click', check);
+        vInp?.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); check(); } });
       };
       refreshChallenge();
 

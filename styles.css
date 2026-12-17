@@ -444,6 +444,32 @@ body.lang-ur .lineage-num {
 }
 .tree-verify-status.ok { color: #065f46; }
 .tree-verify-status.err { color: #b91c1c; }
+.tree-verify-input-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.tree-verify-input-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1.5px solid #d2b478;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  background: #fff;
+}
+.tree-verify-btn {
+  background: #0f2342;
+  color: #fef08a;
+  border: 1.5px solid #d4af37;
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tree-verify-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .toc-drawer-backdrop {
   position: fixed;
   inset: 0;

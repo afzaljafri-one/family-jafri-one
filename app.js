@@ -1705,6 +1705,38 @@ function buildWhatsAppMessage(updateType, person) {
 }
 
 const JAFRI_TREE_BRANCHES = new Set(['Central Trunk', 'Branch A', 'Branch B', 'Branch C']);
+const VERIFY_LOCK_KEY = 'jafri_verify_lock_until';
+
+function getVerifyLockRemainingMs() {
+  try {
+    const until = Number(localStorage.getItem(VERIFY_LOCK_KEY) || 0);
+    return until > Date.now() ? (until - Date.now()) : 0;
+  } catch { return 0; }
+}
+
+function normalizeVerifyTokens(str) {
+  const generic = new Set(['syed', 'sayyid', 'qazi', 'haji', 'hazrat', 'mirza', 'begum', 'bibi', 'khan', 'shah', 'died', 'ra', 'as', 'saw', 'ali', 'jafri', 'zaidi', 'rizvi', 'naqvi', 'mohammad', 'muhammad', 'mohd', 'md', 'khatoon', 'fatima', 'bano']);
+  const cleaned = String(str || '').toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9\s]/g, ' ').trim();
+  const all = cleaned.split(/\s+/).filter(Boolean);
+  const sig = all.filter(w => w.length >= 4 && !generic.has(w));
+  return { cleaned, all, sig };
+}
+
+function matchesAncestorName(typed, ancestor) {
+  if (!typed || !ancestor) return false;
+  const raw = String(typed).trim();
+  if (raw.length < 4) return false;
+  if (ancestor.ur && raw.includes(ancestor.ur.trim())) return true;
+  const inp = normalizeVerifyTokens(raw);
+  const ans = normalizeVerifyTokens(ancestor.name);
+  if (!inp.all.length || !ans.all.length) return false;
+  if (inp.cleaned === ans.cleaned) return true;
+  if (ans.sig.length > 0) {
+    const matchedSig = inp.all.filter(w => ans.sig.includes(w));
+    return matchedSig.length >= 1 && inp.all.every(w => ans.all.includes(w));
+  }
+  return inp.all.length >= 2 && inp.all.every(w => ans.all.includes(w));
+}
 
 function createTreeChallenge(person) {
   if (!person || !state.model?.individuals) return null;
@@ -1713,44 +1745,20 @@ function createTreeChallenge(person) {
   if (!a1) return null;
   const useGrand = Boolean(a2 && Math.random() < 0.5);
   const answer = useGrand ? a2 : a1;
+  const altAnswer = useGrand ? a1 : a2;
   const isFem = (x) => x && (x.gender === 'F' || x.gender === 'female');
   const L = state.lang;
-  const relLabel = useGrand
-    ? (isFem(answer) ? t(L, 'grandmother') : t(L, 'grandfather'))
-    : (isFem(answer) ? t(L, 'mother') : t(L, 'father'));
+  const relLabel = (ans, isG) => isG
+    ? (isFem(ans) ? t(L, 'grandmother') : t(L, 'grandfather'))
+    : (isFem(ans) ? t(L, 'mother') : t(L, 'father'));
 
-  const pool = Object.values(state.model.individuals).filter(x =>
-    x.uid !== answer.uid &&
-    x.uid !== person.uid &&
-    x.name !== answer.name &&
-    JAFRI_TREE_BRANCHES.has(x.originBranch)
-  );
-  const sameGen = pool.filter(x => Math.abs((x.generation || 0) - (answer.generation || 0)) <= 2);
-  const pickFrom = (arr) => {
-    const out = [];
-    const copy = arr.slice();
-    while (copy.length && out.length < 3) {
-      const idx = Math.floor(Math.random() * copy.length);
-      const cand = copy.splice(idx, 1)[0];
-      if (!out.some(o => o.name === cand.name)) out.push(cand);
-    }
-    return out;
-  };
-  let distractors = pickFrom(sameGen);
-  if (distractors.length < 3) {
-    const rest = pool.filter(x => !distractors.some(d => d.name === x.name));
-    distractors = distractors.concat(pickFrom(rest)).slice(0, 3);
-  }
-  const options = [answer, ...distractors].map(x => ({ uid: x.uid, name: x.name }));
-  for (let i = options.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [options[i], options[j]] = [options[j], options[i]];
-  }
   return {
     personName: person.name,
-    relLabel,
-    answerUid: answer.uid,
-    options,
+    relLabel: relLabel(answer, useGrand),
+    answer,
+    altRelLabel: altAnswer ? relLabel(altAnswer, !useGrand) : '',
+    altAnswer: altAnswer || null,
+    attemptsLeft: 2,
     passed: false
   };
 }
@@ -1762,41 +1770,90 @@ function mountTreeChallenge(mountEl, challenge) {
     return;
   }
   const L = state.lang;
+  const lockMs = getVerifyLockRemainingMs();
+  if (lockMs > 0) {
+    const mins = Math.ceil(lockMs / 60000);
+    mountEl.innerHTML = `
+      <div class="tree-verify-box">
+        <div class="tree-verify-status err" style="margin-top:0;">🔒 Too many incorrect attempts. Please try again in ${mins} minute(s).</div>
+      </div>
+    `;
+    return;
+  }
   const qText = L === 'ur'
-    ? `🔒 تصدیق: ${challenge.personName} کے ${challenge.relLabel} کون ہیں؟`
+    ? `🔒 تصدیق: ${challenge.personName} کے ${challenge.relLabel} کا نام لکھیں:`
     : (L === 'hi'
-      ? `🔒 सत्यापन: ${challenge.personName} के ${challenge.relLabel} कौन हैं?`
-      : `🔒 Family Check: Who is the ${challenge.relLabel} of ${challenge.personName}?`);
+      ? `🔒 सत्यापन: ${challenge.personName} के ${challenge.relLabel} का नाम लिखें:`
+      : `🔒 Family Check: Type the ${challenge.relLabel}'s name of ${challenge.personName}:`);
+  const btnLbl = L === 'ur' ? 'تصدیق کریں' : (L === 'hi' ? 'सत्यापित करें' : 'Verify');
   mountEl.innerHTML = `
     <div class="tree-verify-box">
-      <div class="tree-verify-q">${escapeHtml(qText)}</div>
-      <div class="tree-verify-opts">
-        ${challenge.options.map(o => `<button type="button" class="tree-verify-opt" data-verify-uid="${escapeHtml(o.uid)}">${escapeHtml(o.name)}</button>`).join('')}
+      <div class="tree-verify-q" id="treeVerifyQ">${escapeHtml(qText)}</div>
+      <div class="tree-verify-input-row">
+        <input type="text" id="treeVerifyInput" autocomplete="off" placeholder="Type full or first name..." />
+        <button type="button" id="treeVerifyBtn" class="tree-verify-btn">${escapeHtml(btnLbl)}</button>
       </div>
       <div class="tree-verify-status" id="treeVerifyStatus"></div>
     </div>
   `;
-  mountEl.querySelectorAll('[data-verify-uid]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const picked = btn.getAttribute('data-verify-uid');
-      const st = mountEl.querySelector('#treeVerifyStatus');
-      mountEl.querySelectorAll('[data-verify-uid]').forEach(b => b.classList.remove('selected', 'passed', 'wrong'));
-      if (picked === challenge.answerUid) {
-        challenge.passed = true;
-        btn.classList.add('passed');
-        if (st) {
-          st.className = 'tree-verify-status ok';
-          st.textContent = L === 'ur' ? '✓ تصدیق مکمل' : (L === 'hi' ? '✓ सत्यापन सफल' : '✓ Verified');
-        }
-      } else {
-        challenge.passed = false;
-        btn.classList.add('wrong');
-        if (st) {
-          st.className = 'tree-verify-status err';
-          st.textContent = L === 'ur' ? '✗ غلط جواب — براہِ کرم دوبارہ کوشش کریں' : (L === 'hi' ? '✗ गलत उत्तर — कृपया पुनः प्रयास करें' : '✗ Incorrect — please select the right ancestor');
-        }
+  const vInp = mountEl.querySelector('#treeVerifyInput');
+  const vBtn = mountEl.querySelector('#treeVerifyBtn');
+  const st = mountEl.querySelector('#treeVerifyStatus');
+  const qEl = mountEl.querySelector('#treeVerifyQ');
+
+  const checkAnswer = () => {
+    if (challenge.passed) return;
+    const val = (vInp?.value || '').trim();
+    if (matchesAncestorName(val, challenge.answer)) {
+      challenge.passed = true;
+      if (vInp) vInp.disabled = true;
+      if (vBtn) vBtn.disabled = true;
+      if (st) {
+        st.className = 'tree-verify-status ok';
+        st.textContent = L === 'ur' ? '✓ تصدیق مکمل' : (L === 'hi' ? '✓ सत्यापन सफल' : '✓ Verified');
       }
-    });
+      return;
+    }
+    challenge.attemptsLeft -= 1;
+    if (challenge.attemptsLeft <= 0) {
+      try { localStorage.setItem(VERIFY_LOCK_KEY, String(Date.now() + 15 * 60 * 1000)); } catch {}
+      if (vInp) vInp.disabled = true;
+      if (vBtn) vBtn.disabled = true;
+      if (st) {
+        st.className = 'tree-verify-status err';
+        st.textContent = '🔒 Too many incorrect attempts. Locked for 15 minutes.';
+      }
+      return;
+    }
+    if (challenge.altAnswer) {
+      challenge.answer = challenge.altAnswer;
+      challenge.relLabel = challenge.altRelLabel;
+      challenge.altAnswer = null;
+      if (qEl) {
+        qEl.textContent = L === 'ur'
+          ? `🔒 تصدیق: ${challenge.personName} کے ${challenge.relLabel} کا نام لکھیں:`
+          : (L === 'hi'
+            ? `🔒 सत्यापन: ${challenge.personName} के ${challenge.relLabel} का नाम लिखें:`
+            : `🔒 Family Check: Type the ${challenge.relLabel}'s name of ${challenge.personName}:`);
+      }
+    }
+    if (vInp) { vInp.value = ''; vInp.focus(); }
+    if (st) {
+      st.className = 'tree-verify-status err';
+      st.textContent = L === 'ur'
+        ? `✗ غلط نام — ${challenge.attemptsLeft} موقع باقی ہے`
+        : (L === 'hi'
+          ? `✗ गलत नाम — ${challenge.attemptsLeft} प्रयास शेष`
+          : `✗ Incorrect — ${challenge.attemptsLeft} attempt remaining`);
+    }
+  };
+
+  vBtn?.addEventListener('click', checkAnswer);
+  vInp?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      checkAnswer();
+    }
   });
 }
 
