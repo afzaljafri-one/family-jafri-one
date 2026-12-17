@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=20261215f" />
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png?v=20261215f" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261215f" />
-  <link rel="stylesheet" href="../styles.css?v=20261215u" />
+  <link rel="stylesheet" href="../styles.css?v=20261217z" />
   <style>
     html, body { margin: 0; height: 100%; overflow: hidden; background: #fbf7ee; color: #1e293b; font-family: Inter, system-ui, sans-serif; }
     .fc-shell { display: flex; flex-direction: column; height: 100vh; }
@@ -478,6 +478,7 @@
       let pickedLineage = saved.lineageId || '';
       let pickedUid = saved.uid || '';
       let targetLineage = (viewed && viewed.lineageId) || '';
+      let targetUid = (viewed && viewed.uid) || '';
       const buildUrl = (sName, sLin, tName, tLin) => {
         const lines = ['Assalam-o-Alaikum, I would like to share a family photo / update for Shajra Khandan-e-Saadat.'];
         if (sName) lines.push(sLin ? `From: ${sName} (Lineage: ${sLin})` : `From: ${sName}`);
@@ -505,8 +506,9 @@
               <div id="fcWaTargetDrop" class="wa-picker-drop" hidden></div>
               <div id="fcWaTargetLin" style="font-size:0.75rem;color:#065f46;margin-top:4px;font-weight:700;">${targetLineage ? `✓ Update For Lineage: ${esc(targetLineage)}` : ''}</div>
             </div>
+            <div id="fcWaVerifyMount"></div>
+            <div id="fcWaMsg" class="admin-msg"></div>
             <button type="submit" class="wa-cta-btn" style="width:100%;justify-content:center;border:none;cursor:pointer;margin-top:6px;"><span>Continue to WhatsApp →</span></button>
-            <div style="text-align:center;margin-top:8px;"><button type="button" id="fcWaSkip" style="background:none;border:none;color:#64748b;font-size:0.78rem;text-decoration:underline;cursor:pointer;">Skip &amp; Open WhatsApp</button></div>
           </form>
         </div>`;
       document.body.appendChild(wrap);
@@ -516,8 +518,45 @@
       const tInp = wrap.querySelector('#fcWaTarget');
       const tDrop = wrap.querySelector('#fcWaTargetDrop');
       const tBadge = wrap.querySelector('#fcWaTargetLin');
+      const vMount = wrap.querySelector('#fcWaVerifyMount');
+      const msgEl = wrap.querySelector('#fcWaMsg');
       const JAFRI_TREE_BRANCHES = new Set(['Central Trunk', 'Branch A', 'Branch B', 'Branch C']);
       const inds = MODEL?.individuals ? Object.values(MODEL.individuals).filter(p => JAFRI_TREE_BRANCHES.has(p.originBranch)) : [];
+
+      const getParent = (p) => {
+        if (!p) return null;
+        const pid = p.fatherUid || p.motherUid || p.canonicalParentUid;
+        return pid ? MODEL?.individuals?.[pid] || null : null;
+      };
+      let waChallenge = null;
+      const refreshChallenge = () => {
+        const p = (pickedUid && MODEL?.individuals?.[pickedUid]) || (targetUid && MODEL?.individuals?.[targetUid]) || null;
+        if (msgEl) msgEl.textContent = '';
+        if (!p) { waChallenge = null; vMount.innerHTML = ''; return; }
+        const a1 = getParent(p), a2 = getParent(a1);
+        if (!a1) { waChallenge = null; vMount.innerHTML = ''; return; }
+        const useGrand = Boolean(a2 && Math.random() < 0.5);
+        const ans = useGrand ? a2 : a1;
+        const rel = useGrand ? 'Grandparent' : 'Father / Parent';
+        const pool = inds.filter(x => x.uid !== ans.uid && x.uid !== p.uid && x.name !== ans.name);
+        const sameGen = pool.filter(x => Math.abs((x.generation || 0) - (ans.generation || 0)) <= 2);
+        const pick3 = (arr) => {
+          const out = [], c = arr.slice();
+          while (c.length && out.length < 3) {
+            const x = c.splice(Math.floor(Math.random() * c.length), 1)[0];
+            if (!out.some(o => o.name === x.name)) out.push(x);
+          }
+          return out;
+        };
+        let dist = pick3(sameGen);
+        if (dist.length < 3) dist = dist.concat(pick3(pool.filter(x => !dist.some(d => d.name === x.name)))).slice(0, 3);
+        const opts = [ans, ...dist].map(x => ({ uid: x.uid, name: x.name }));
+        for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
+        waChallenge = { answerUid: ans.uid, passed: false };
+        vMount.innerHTML = `<div class="tree-verify-box"><div class="tree-verify-q">🔒 Family Check: Who is the ${esc(rel)} of ${esc(p.name)}?</div><div class="tree-verify-opts">${opts.map(o => `<button type="button" class="tree-verify-opt" data-v-uid="${esc(o.uid)}">${esc(o.name)}</button>`).join('')}</div><div class="tree-verify-status" id="fcVStatus"></div></div>`;
+      };
+      refreshChallenge();
+
       const wire = (inputEl, dropEl, attr, onClear) => {
         inputEl?.addEventListener('input', () => {
           onClear();
@@ -529,26 +568,40 @@
           dropEl.hidden = false;
         });
       };
-      wire(inp, drop, 'data-pick', () => { pickedLineage = ''; pickedUid = ''; if (badge) badge.textContent = ''; });
-      wire(tInp, tDrop, 'data-target-pick', () => { targetLineage = ''; if (tBadge) tBadge.textContent = ''; });
+      wire(inp, drop, 'data-pick', () => { pickedLineage = ''; pickedUid = ''; if (badge) badge.textContent = ''; refreshChallenge(); });
+      wire(tInp, tDrop, 'data-target-pick', () => { targetLineage = ''; targetUid = ''; if (tBadge) tBadge.textContent = ''; refreshChallenge(); });
       wrap.addEventListener('click', (ev) => {
         if (ev.target === wrap || ev.target.closest('[data-close]')) { wrap.remove(); return; }
+        const vBtn = ev.target.closest('[data-v-uid]');
+        if (vBtn && waChallenge) {
+          const st = vMount.querySelector('#fcVStatus');
+          vMount.querySelectorAll('[data-v-uid]').forEach(b => b.classList.remove('passed', 'wrong'));
+          if (vBtn.getAttribute('data-v-uid') === waChallenge.answerUid) {
+            waChallenge.passed = true; vBtn.classList.add('passed');
+            if (st) { st.className = 'tree-verify-status ok'; st.textContent = '✓ Verified'; }
+          } else {
+            waChallenge.passed = false; vBtn.classList.add('wrong');
+            if (st) { st.className = 'tree-verify-status err'; st.textContent = '✗ Incorrect — please select the right ancestor'; }
+          }
+          return;
+        }
         const pk = ev.target.closest('[data-pick]');
         if (pk) {
           const p = MODEL?.individuals?.[pk.getAttribute('data-pick')];
-          if (p) { inp.value = p.name; pickedLineage = p.lineageId || ''; pickedUid = p.uid || ''; if (badge) badge.textContent = pickedLineage ? `✓ Auto-picked Lineage: ${pickedLineage}` : ''; drop.hidden = true; }
+          if (p) { inp.value = p.name; pickedLineage = p.lineageId || ''; pickedUid = p.uid || ''; if (badge) badge.textContent = pickedLineage ? `✓ Auto-picked Lineage: ${pickedLineage}` : ''; drop.hidden = true; refreshChallenge(); }
           return;
         }
         const tpk = ev.target.closest('[data-target-pick]');
         if (tpk) {
           const p = MODEL?.individuals?.[tpk.getAttribute('data-target-pick')];
-          if (p) { tInp.value = p.name; targetLineage = p.lineageId || ''; if (tBadge) tBadge.textContent = targetLineage ? `✓ Update For Lineage: ${targetLineage}` : ''; tDrop.hidden = true; }
+          if (p) { tInp.value = p.name; targetLineage = p.lineageId || ''; targetUid = p.uid || ''; if (tBadge) tBadge.textContent = targetLineage ? `✓ Update For Lineage: ${targetLineage}` : ''; tDrop.hidden = true; refreshChallenge(); }
           return;
         }
-        if (ev.target.closest('#fcWaSkip')) { const u = buildUrl('', '', (tInp?.value || '').trim(), targetLineage); wrap.remove(); window.open(u, '_blank', 'noopener'); }
       });
       wrap.querySelector('#fcWaForm')?.addEventListener('submit', (ev) => {
         ev.preventDefault();
+        if (!waChallenge) { if (msgEl) { msgEl.className = 'admin-msg err'; msgEl.textContent = 'Please select your name (or the person to update) from the Jafri Family Tree dropdown.'; } return; }
+        if (!waChallenge.passed) { if (msgEl) { msgEl.className = 'admin-msg err'; msgEl.textContent = 'Please answer the Family Check question above to verify.'; } return; }
         const sName = (inp?.value || '').trim();
         const tName = (tInp?.value || '').trim();
         try { localStorage.setItem('jafri_wa_sender', JSON.stringify({ name: sName, lineageId: pickedLineage, uid: pickedUid })); } catch {}

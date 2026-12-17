@@ -402,6 +402,48 @@ body.lang-ur .lineage-num {
   border-color: #d4af37;
 }
 .brand-area { cursor: pointer; }
+.tree-verify-box {
+  background: #fffbeb;
+  border: 1.5px solid #d4a345;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 10px 0;
+}
+.tree-verify-q {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #09172e;
+  margin-bottom: 8px;
+  line-height: 1.35;
+}
+.tree-verify-opts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.tree-verify-opt {
+  background: #ffffff;
+  border: 1.5px solid #d2b478;
+  border-radius: 8px;
+  padding: 7px 9px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #132238;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+.tree-verify-opt:hover { background: #fef3c7; border-color: #b45309; }
+.tree-verify-opt.selected { background: #0f2342; color: #fef08a; border-color: #d4af37; }
+.tree-verify-opt.passed { background: #ecfdf5; color: #065f46; border-color: #10b981; }
+.tree-verify-opt.wrong { background: #fef2f2; color: #991b1b; border-color: #ef4444; }
+.tree-verify-status {
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-top: 6px;
+}
+.tree-verify-status.ok { color: #065f46; }
+.tree-verify-status.err { color: #b91c1c; }
 .toc-drawer-backdrop {
   position: fixed;
   inset: 0;

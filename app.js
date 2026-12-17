@@ -1704,6 +1704,102 @@ function buildWhatsAppMessage(updateType, person) {
   return `Assalam-o-Alaikum,\nI would like to request a *Photo Update*:\n• *Person:* ${nameLine}\n• *Family:* ${famLine}\n• I am attaching the photo below.`;
 }
 
+const JAFRI_TREE_BRANCHES = new Set(['Central Trunk', 'Branch A', 'Branch B', 'Branch C']);
+
+function createTreeChallenge(person) {
+  if (!person || !state.model?.individuals) return null;
+  const a1 = getDirectParent(person);
+  const a2 = getDirectParent(a1);
+  if (!a1) return null;
+  const useGrand = Boolean(a2 && Math.random() < 0.5);
+  const answer = useGrand ? a2 : a1;
+  const isFem = (x) => x && (x.gender === 'F' || x.gender === 'female');
+  const L = state.lang;
+  const relLabel = useGrand
+    ? (isFem(answer) ? t(L, 'grandmother') : t(L, 'grandfather'))
+    : (isFem(answer) ? t(L, 'mother') : t(L, 'father'));
+
+  const pool = Object.values(state.model.individuals).filter(x =>
+    x.uid !== answer.uid &&
+    x.uid !== person.uid &&
+    x.name !== answer.name &&
+    JAFRI_TREE_BRANCHES.has(x.originBranch)
+  );
+  const sameGen = pool.filter(x => Math.abs((x.generation || 0) - (answer.generation || 0)) <= 2);
+  const pickFrom = (arr) => {
+    const out = [];
+    const copy = arr.slice();
+    while (copy.length && out.length < 3) {
+      const idx = Math.floor(Math.random() * copy.length);
+      const cand = copy.splice(idx, 1)[0];
+      if (!out.some(o => o.name === cand.name)) out.push(cand);
+    }
+    return out;
+  };
+  let distractors = pickFrom(sameGen);
+  if (distractors.length < 3) {
+    const rest = pool.filter(x => !distractors.some(d => d.name === x.name));
+    distractors = distractors.concat(pickFrom(rest)).slice(0, 3);
+  }
+  const options = [answer, ...distractors].map(x => ({ uid: x.uid, name: x.name }));
+  for (let i = options.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [options[i], options[j]] = [options[j], options[i]];
+  }
+  return {
+    personName: person.name,
+    relLabel,
+    answerUid: answer.uid,
+    options,
+    passed: false
+  };
+}
+
+function mountTreeChallenge(mountEl, challenge) {
+  if (!mountEl) return;
+  if (!challenge) {
+    mountEl.innerHTML = '';
+    return;
+  }
+  const L = state.lang;
+  const qText = L === 'ur'
+    ? `🔒 تصدیق: ${challenge.personName} کے ${challenge.relLabel} کون ہیں؟`
+    : (L === 'hi'
+      ? `🔒 सत्यापन: ${challenge.personName} के ${challenge.relLabel} कौन हैं?`
+      : `🔒 Family Check: Who is the ${challenge.relLabel} of ${challenge.personName}?`);
+  mountEl.innerHTML = `
+    <div class="tree-verify-box">
+      <div class="tree-verify-q">${escapeHtml(qText)}</div>
+      <div class="tree-verify-opts">
+        ${challenge.options.map(o => `<button type="button" class="tree-verify-opt" data-verify-uid="${escapeHtml(o.uid)}">${escapeHtml(o.name)}</button>`).join('')}
+      </div>
+      <div class="tree-verify-status" id="treeVerifyStatus"></div>
+    </div>
+  `;
+  mountEl.querySelectorAll('[data-verify-uid]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const picked = btn.getAttribute('data-verify-uid');
+      const st = mountEl.querySelector('#treeVerifyStatus');
+      mountEl.querySelectorAll('[data-verify-uid]').forEach(b => b.classList.remove('selected', 'passed', 'wrong'));
+      if (picked === challenge.answerUid) {
+        challenge.passed = true;
+        btn.classList.add('passed');
+        if (st) {
+          st.className = 'tree-verify-status ok';
+          st.textContent = L === 'ur' ? '✓ تصدیق مکمل' : (L === 'hi' ? '✓ सत्यापन सफल' : '✓ Verified');
+        }
+      } else {
+        challenge.passed = false;
+        btn.classList.add('wrong');
+        if (st) {
+          st.className = 'tree-verify-status err';
+          st.textContent = L === 'ur' ? '✗ غلط جواب — براہِ کرم دوبارہ کوشش کریں' : (L === 'hi' ? '✗ गलत उत्तर — कृपया पुनः प्रयास करें' : '✗ Incorrect — please select the right ancestor');
+        }
+      }
+    });
+  });
+}
+
 function openPublicSubmitModal() {
   gaEvent('public_submit_open', { language: state.lang });
   document.getElementById('waFlowBackdrop')?.remove();
@@ -1811,6 +1907,7 @@ function openPublicSubmitModal() {
             </div>
           </div>
 
+          <div id="pubVerifyMount"></div>
           <div id="pubMsg" class="admin-msg"></div>
           <button type="submit" id="pubSubmitBtn" class="nav-btn next" style="width:100%;">${escapeHtml(t(L, 'subBtn'))}</button>
           <div class="sub-note-ok">${escapeHtml(t(L, 'subNote'))}</div>
@@ -1821,8 +1918,14 @@ function openPublicSubmitModal() {
 
     const inp = wrap.querySelector('#pubMemberSearch');
     const drop = wrap.querySelector('#pubMemberDrop');
+    const verifyMount = wrap.querySelector('#pubVerifyMount');
+    let pubChallenge = chosenPerson ? createTreeChallenge(chosenPerson) : null;
+    mountTreeChallenge(verifyMount, pubChallenge);
+
     inp?.addEventListener('input', () => {
       chosenPerson = null;
+      pubChallenge = null;
+      mountTreeChallenge(verifyMount, null);
       const q = inp.value.trim().toLowerCase();
       if (!q) { drop.hidden = true; return; }
       const hits = Object.values(state.model.individuals).filter(p =>
@@ -1834,7 +1937,7 @@ function openPublicSubmitModal() {
       drop.innerHTML = hits.map(p => `
         <button type="button" class="search-item" data-pub-pick="${escapeHtml(p.uid)}">
           <strong>${state.pakistanUids.has(p.uid) ? '🇵🇰 ' : ''}${escapeHtml(displayPersonName(p))}</strong>${p.lineageId ? ` <span class="lineage-num">· ${escapeHtml(p.lineageId)}</span>` : ''}
-          <div style="font-size:0.74rem;color:#6b4423;margin-top:2px;">${escapeHtml(getSearchSubtitle(p))}</div>
+          <div style="font-size:0.74rem;color:#6b4423;margin-top:2px;">${escapeHtml(p.originBranch || '')}</div>
         </button>
       `).join('') || `<div class="search-item">${escapeHtml(t(L, 'noMatch'))}</div>`;
       drop.hidden = false;
@@ -1847,6 +1950,11 @@ function openPublicSubmitModal() {
       if (!chosenPerson) {
         msg.className = 'admin-msg err';
         msg.textContent = 'Please select a family member from the dropdown list.';
+        return;
+      }
+      if (pubChallenge && !pubChallenge.passed) {
+        msg.className = 'admin-msg err';
+        msg.textContent = 'Please answer the Family Check question above to verify.';
         return;
       }
       const submittedBy = wrap.querySelector('#pubSubmitter').value.trim();
@@ -1927,10 +2035,7 @@ function openPublicSubmitModal() {
     const pickBtn = e.target.closest('[data-pub-pick]');
     if (pickBtn) {
       chosenPerson = state.model.individuals[pickBtn.dataset.pubPick] || null;
-      const drop = wrap.querySelector('#pubMemberDrop');
-      const inp = wrap.querySelector('#pubMemberSearch');
-      if (drop) drop.hidden = true;
-      if (inp && chosenPerson) inp.value = displayPersonName(chosenPerson);
+      renderModal();
     }
   });
 
@@ -2127,11 +2232,11 @@ function openSmartWaPrompt() {
   const nameLbl = L === 'ur' ? 'آپ کا نام (اگر شجرے میں ہیں تو منتخب کریں)' : (L === 'hi' ? 'आपका नाम (यदि शजरे में हैं तो चुनें)' : 'Your Name (select from tree if listed)');
   const targetLbl = L === 'ur' ? 'کس کی تصویر یا تفصیل اپ ڈیٹ کرنی ہے؟ (اختیاری)' : (L === 'hi' ? 'किसकी फ़ोटो या जानकारी अपडेट करनी है? (वैकल्पिक)' : 'Whose photo / details to update? (optional)');
   const goLbl = L === 'ur' ? 'واٹس ایپ کھولیں ←' : (L === 'hi' ? 'व्हाट्सएप खोलें →' : 'Continue to WhatsApp →');
-  const skipLbl = L === 'ur' ? 'نام کے بغیر واٹس ایپ کھولیں' : (L === 'hi' ? 'बिना नाम व्हाट्सएप खोलें' : 'Skip & Open WhatsApp');
 
   let pickedLineage = saved.lineageId || '';
   let pickedUid = saved.uid || '';
   let targetLineage = (viewed && viewed.lineageId) || '';
+  let targetUid = (viewed && viewed.uid) || '';
 
   const wrap = document.createElement('div');
   wrap.className = 'admin-modal-backdrop';
@@ -2153,12 +2258,11 @@ function openSmartWaPrompt() {
           <div id="waTargetDrop" class="wa-picker-drop" hidden></div>
           <div id="waTargetLinBadge" style="font-size:0.75rem;color:#065f46;margin-top:4px;font-weight:700;">${targetLineage ? `✓ Update For Lineage: ${escapeHtml(targetLineage)}` : ''}</div>
         </div>
+        <div id="waVerifyMount"></div>
+        <div id="waPromptMsg" class="admin-msg"></div>
         <button type="submit" class="wa-cta-btn" style="width:100%;justify-content:center;border:none;cursor:pointer;margin-top:6px;">
           <span>${escapeHtml(goLbl)}</span>
         </button>
-        <div style="text-align:center;margin-top:8px;">
-          <button type="button" id="waSenderSkipBtn" style="background:none;border:none;color:#64748b;font-size:0.78rem;text-decoration:underline;cursor:pointer;">${escapeHtml(skipLbl)}</button>
-        </div>
       </form>
     </div>
   `;
@@ -2170,11 +2274,21 @@ function openSmartWaPrompt() {
   const tInp = wrap.querySelector('#waTargetNameInp');
   const tDrop = wrap.querySelector('#waTargetDrop');
   const tBadge = wrap.querySelector('#waTargetLinBadge');
+  const verifyMount = wrap.querySelector('#waVerifyMount');
+  const promptMsg = wrap.querySelector('#waPromptMsg');
 
-  const JAFRI_TREE_BRANCHES = new Set(['Central Trunk', 'Branch A', 'Branch B', 'Branch C']);
   const inds = (state.model && state.model.individuals)
     ? Object.values(state.model.individuals).filter(p => JAFRI_TREE_BRANCHES.has(p.originBranch))
     : [];
+
+  let waChallenge = null;
+  const refreshWaChallenge = () => {
+    const p = (pickedUid && state.model?.individuals?.[pickedUid]) || (targetUid && state.model?.individuals?.[targetUid]) || null;
+    waChallenge = p ? createTreeChallenge(p) : null;
+    mountTreeChallenge(verifyMount, waChallenge);
+    if (promptMsg) promptMsg.textContent = '';
+  };
+  refreshWaChallenge();
 
   const wirePicker = (inputEl, dropEl, attrName, onClear) => {
     inputEl?.addEventListener('input', () => {
@@ -2202,10 +2316,13 @@ function openSmartWaPrompt() {
     pickedLineage = '';
     pickedUid = '';
     if (badge) badge.textContent = '';
+    refreshWaChallenge();
   });
   wirePicker(tInp, tDrop, 'data-wa-target-pick', () => {
     targetLineage = '';
+    targetUid = '';
     if (tBadge) tBadge.textContent = '';
+    refreshWaChallenge();
   });
 
   wrap.addEventListener('click', (e) => {
@@ -2222,6 +2339,7 @@ function openSmartWaPrompt() {
         pickedUid = p.uid || '';
         if (badge) badge.textContent = pickedLineage ? `✓ Auto-picked Lineage: ${pickedLineage}` : '';
         drop.hidden = true;
+        refreshWaChallenge();
       }
       return;
     }
@@ -2231,20 +2349,31 @@ function openSmartWaPrompt() {
       if (p) {
         tInp.value = p.name;
         targetLineage = p.lineageId || '';
+        targetUid = p.uid || '';
         if (tBadge) tBadge.textContent = targetLineage ? `✓ Update For Lineage: ${targetLineage}` : '';
         tDrop.hidden = true;
+        refreshWaChallenge();
       }
       return;
-    }
-    if (e.target.closest('#waSenderSkipBtn')) {
-      const url = buildSmartWaUrl('', '', (tInp?.value || '').trim(), targetLineage);
-      wrap.remove();
-      window.open(url, '_blank', 'noopener');
     }
   });
 
   wrap.querySelector('#waSenderForm')?.addEventListener('submit', (e) => {
     e.preventDefault();
+    if (!waChallenge) {
+      if (promptMsg) {
+        promptMsg.className = 'admin-msg err';
+        promptMsg.textContent = 'Please select your name (or the person to update) from the Jafri Family Tree dropdown.';
+      }
+      return;
+    }
+    if (!waChallenge.passed) {
+      if (promptMsg) {
+        promptMsg.className = 'admin-msg err';
+        promptMsg.textContent = 'Please answer the Family Check question above to verify.';
+      }
+      return;
+    }
     const sName = (inp?.value || '').trim();
     const tName = (tInp?.value || '').trim();
     try {
