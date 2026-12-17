@@ -465,6 +465,77 @@
         buildMaps();
         openFromRoot('G_IBRAHEEM');
       });
+
+    document.querySelector('.whatsapp-float')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      let saved = { name: '', lineageId: '', uid: '' };
+      try { const raw = localStorage.getItem('jafri_wa_sender'); if (raw) saved = { ...saved, ...JSON.parse(raw) }; } catch {}
+      let viewed = null;
+      for (let i = columns.length - 1; i >= 0; i--) {
+        const uid = columns[i]?.selectedUid;
+        if (uid && MODEL?.individuals?.[uid]) { viewed = MODEL.individuals[uid]; break; }
+      }
+      let pickedLineage = saved.lineageId || '';
+      let pickedUid = saved.uid || '';
+      const buildUrl = (sName, sLin) => {
+        const lines = ['Assalam-o-Alaikum, I would like to share a family photo / update for Shajra Khandan-e-Saadat.'];
+        if (sName) lines.push(sLin ? `From: ${sName} (Lineage: ${sLin})` : `From: ${sName}`);
+        if (viewed?.name) lines.push(viewed.lineageId ? `Regarding: ${viewed.name} (Lineage: ${viewed.lineageId})` : `Regarding: ${viewed.name}`);
+        lines.push(`Page: ${location.href}`);
+        return 'https://wa.me/918777786086?text=' + encodeURIComponent(lines.join('\n'));
+      };
+      const wrap = document.createElement('div');
+      wrap.className = 'admin-modal-backdrop';
+      wrap.innerHTML = `
+        <div class="wa-flow-modal" role="dialog" aria-modal="true" style="max-width:430px;">
+          <button type="button" class="wa-close-btn" data-close="1" aria-label="Close">&times;</button>
+          <h3 class="wa-flow-title" style="text-align:left;margin-bottom:8px;">💬 Message Admin on WhatsApp</h3>
+          ${viewed ? `<div style="font-size:0.8rem;color:#065f46;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:6px 10px;margin-bottom:10px;"><strong>Regarding:</strong> ${esc(viewed.name)}${viewed.lineageId ? ` (${esc(viewed.lineageId)})` : ''}</div>` : ''}
+          <form id="fcWaForm">
+            <div class="admin-field" style="position:relative;">
+              <label for="fcWaName">Your Name (select from tree if listed)</label>
+              <input type="search" id="fcWaName" autocomplete="off" placeholder="Type your name..." value="${esc(saved.name || '')}" />
+              <div id="fcWaDrop" class="wa-picker-drop" hidden></div>
+              <div id="fcWaLin" style="font-size:0.75rem;color:#0e4f63;margin-top:4px;font-weight:700;">${pickedLineage ? `✓ Auto-picked Lineage: ${esc(pickedLineage)}` : ''}</div>
+            </div>
+            <button type="submit" class="wa-cta-btn" style="width:100%;justify-content:center;border:none;cursor:pointer;margin-top:6px;"><span>Continue to WhatsApp →</span></button>
+            <div style="text-align:center;margin-top:8px;"><button type="button" id="fcWaSkip" style="background:none;border:none;color:#64748b;font-size:0.78rem;text-decoration:underline;cursor:pointer;">Skip &amp; Open WhatsApp</button></div>
+          </form>
+        </div>`;
+      document.body.appendChild(wrap);
+      const inp = wrap.querySelector('#fcWaName');
+      const drop = wrap.querySelector('#fcWaDrop');
+      const badge = wrap.querySelector('#fcWaLin');
+      const inds = MODEL?.individuals ? Object.values(MODEL.individuals) : [];
+      inp?.addEventListener('input', () => {
+        pickedLineage = ''; pickedUid = ''; if (badge) badge.textContent = '';
+        const q = inp.value.trim().toLowerCase();
+        if (!q || !inds.length) { drop.hidden = true; return; }
+        const hits = inds.filter(p => p.name.toLowerCase().includes(q) || (p.ur && p.ur.includes(q)) || (p.lineageId && p.lineageId.toLowerCase().includes(q))).slice(0, 12);
+        if (!hits.length) { drop.hidden = true; return; }
+        drop.innerHTML = hits.map(p => `<button type="button" class="search-item" data-pick="${esc(p.uid)}"><span>${esc(p.name)}</span><span style="font-size:0.72rem;color:#64748b;margin-left:6px;">${esc(p.lineageId || '')}</span></button>`).join('');
+        drop.hidden = false;
+      });
+      wrap.addEventListener('click', (ev) => {
+        if (ev.target === wrap || ev.target.closest('[data-close]')) { wrap.remove(); return; }
+        const pk = ev.target.closest('[data-pick]');
+        if (pk) {
+          const p = MODEL?.individuals?.[pk.getAttribute('data-pick')];
+          if (p) { inp.value = p.name; pickedLineage = p.lineageId || ''; pickedUid = p.uid || ''; if (badge) badge.textContent = pickedLineage ? `✓ Auto-picked Lineage: ${pickedLineage}` : ''; drop.hidden = true; }
+          return;
+        }
+        if (ev.target.closest('#fcWaSkip')) { const u = buildUrl('', ''); wrap.remove(); window.open(u, '_blank', 'noopener'); }
+      });
+      wrap.querySelector('#fcWaForm')?.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        const sName = (inp?.value || '').trim();
+        try { localStorage.setItem('jafri_wa_sender', JSON.stringify({ name: sName, lineageId: pickedLineage, uid: pickedUid })); } catch {}
+        const u = buildUrl(sName, pickedLineage);
+        wrap.remove();
+        window.open(u, '_blank', 'noopener');
+      });
+      setTimeout(() => inp?.focus(), 60);
+    });
   </script>
 </body>
 </html>
