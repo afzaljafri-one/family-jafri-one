@@ -2090,16 +2090,22 @@ function getCurrentViewedPerson() {
   return null;
 }
 
-function buildSmartWaUrl(senderName, senderLineageId) {
+function buildSmartWaUrl(senderName, senderLineageId, targetName, targetLineageId) {
   const lines = ['Assalam-o-Alaikum, I would like to share a family photo / update for Shajra Khandan-e-Saadat.'];
   const sName = String(senderName || '').trim();
   const sLin = String(senderLineageId || '').trim();
   if (sName) {
     lines.push(sLin ? `From: ${sName} (Lineage: ${sLin})` : `From: ${sName}`);
   }
-  const viewed = getCurrentViewedPerson();
-  if (viewed && viewed.name) {
-    lines.push(viewed.lineageId ? `Regarding: ${viewed.name} (Lineage: ${viewed.lineageId})` : `Regarding: ${viewed.name}`);
+  const tName = String(targetName || '').trim();
+  const tLin = String(targetLineageId || '').trim();
+  if (tName) {
+    lines.push(tLin ? `Update For: ${tName} (Lineage: ${tLin})` : `Update For: ${tName}`);
+  } else {
+    const viewed = getCurrentViewedPerson();
+    if (viewed && viewed.name) {
+      lines.push(viewed.lineageId ? `Update For: ${viewed.name} (Lineage: ${viewed.lineageId})` : `Update For: ${viewed.name}`);
+    }
   }
   lines.push(`Page: ${location.href}`);
   return 'https://wa.me/918777786086?text=' + encodeURIComponent(lines.join('\n'));
@@ -2119,11 +2125,13 @@ function openSmartWaPrompt() {
   const L = state.lang;
   const titleTxt = L === 'ur' ? 'واٹس ایپ پر ایڈمن کو پیغام بھیجیں' : (L === 'hi' ? 'व्हाट्सएप पर एडमिन को संदेश भेजें' : 'Message Admin on WhatsApp');
   const nameLbl = L === 'ur' ? 'آپ کا نام (اگر شجرے میں ہیں تو منتخب کریں)' : (L === 'hi' ? 'आपका नाम (यदि शजरे में हैं तो चुनें)' : 'Your Name (select from tree if listed)');
+  const targetLbl = L === 'ur' ? 'کس کی تصویر یا تفصیل اپ ڈیٹ کرنی ہے؟ (اختیاری)' : (L === 'hi' ? 'किसकी फ़ोटो या जानकारी अपडेट करनी है? (वैकल्पिक)' : 'Whose photo / details to update? (optional)');
   const goLbl = L === 'ur' ? 'واٹس ایپ کھولیں ←' : (L === 'hi' ? 'व्हाट्सएप खोलें →' : 'Continue to WhatsApp →');
   const skipLbl = L === 'ur' ? 'نام کے بغیر واٹس ایپ کھولیں' : (L === 'hi' ? 'बिना नाम व्हाट्सएप खोलें' : 'Skip & Open WhatsApp');
 
   let pickedLineage = saved.lineageId || '';
   let pickedUid = saved.uid || '';
+  let targetLineage = (viewed && viewed.lineageId) || '';
 
   const wrap = document.createElement('div');
   wrap.className = 'admin-modal-backdrop';
@@ -2131,16 +2139,19 @@ function openSmartWaPrompt() {
   wrap.innerHTML = `
     <div class="wa-flow-modal" role="dialog" aria-modal="true" aria-label="${escapeHtml(titleTxt)}" style="max-width:430px;">
       <button type="button" class="wa-close-btn" data-close-waprompt="1" aria-label="Close">&times;</button>
-      <h3 class="wa-flow-title" style="text-align:left;margin-bottom:8px;">💬 ${escapeHtml(titleTxt)}</h3>
-      ${viewed ? `<div style="font-size:0.8rem;color:#065f46;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:6px 10px;margin-bottom:10px;">
-        <strong>Regarding:</strong> ${escapeHtml(viewed.name)}${viewed.lineageId ? ` <span style="opacity:0.85;">(${escapeHtml(viewed.lineageId)})</span>` : ''}
-      </div>` : ''}
+      <h3 class="wa-flow-title" style="text-align:left;margin-bottom:10px;">💬 ${escapeHtml(titleTxt)}</h3>
       <form id="waSenderForm">
         <div class="admin-field" style="position:relative;">
           <label for="waSenderNameInp">${escapeHtml(nameLbl)}</label>
           <input type="search" id="waSenderNameInp" autocomplete="off" placeholder="Type your name..." value="${escapeHtml(saved.name || '')}" />
           <div id="waSenderDrop" class="wa-picker-drop" hidden></div>
           <div id="waSenderLinBadge" style="font-size:0.75rem;color:#0e4f63;margin-top:4px;font-weight:700;">${pickedLineage ? `✓ Auto-picked Lineage: ${escapeHtml(pickedLineage)}` : ''}</div>
+        </div>
+        <div class="admin-field" style="position:relative;">
+          <label for="waTargetNameInp">${escapeHtml(targetLbl)}</label>
+          <input type="search" id="waTargetNameInp" autocomplete="off" placeholder="Search person to update..." value="${escapeHtml(viewed ? viewed.name : '')}" />
+          <div id="waTargetDrop" class="wa-picker-drop" hidden></div>
+          <div id="waTargetLinBadge" style="font-size:0.75rem;color:#065f46;margin-top:4px;font-weight:700;">${targetLineage ? `✓ Update For Lineage: ${escapeHtml(targetLineage)}` : ''}</div>
         </div>
         <button type="submit" class="wa-cta-btn" style="width:100%;justify-content:center;border:none;cursor:pointer;margin-top:6px;">
           <span>${escapeHtml(goLbl)}</span>
@@ -2156,31 +2167,45 @@ function openSmartWaPrompt() {
   const inp = wrap.querySelector('#waSenderNameInp');
   const drop = wrap.querySelector('#waSenderDrop');
   const badge = wrap.querySelector('#waSenderLinBadge');
+  const tInp = wrap.querySelector('#waTargetNameInp');
+  const tDrop = wrap.querySelector('#waTargetDrop');
+  const tBadge = wrap.querySelector('#waTargetLinBadge');
 
   const JAFRI_TREE_BRANCHES = new Set(['Central Trunk', 'Branch A', 'Branch B', 'Branch C']);
   const inds = (state.model && state.model.individuals)
     ? Object.values(state.model.individuals).filter(p => JAFRI_TREE_BRANCHES.has(p.originBranch))
     : [];
-  inp?.addEventListener('input', () => {
+
+  const wirePicker = (inputEl, dropEl, attrName, onClear) => {
+    inputEl?.addEventListener('input', () => {
+      onClear();
+      const q = inputEl.value.trim().toLowerCase();
+      if (!q || !inds.length) { dropEl.hidden = true; return; }
+      const hits = inds.filter(p =>
+        p.name.toLowerCase().includes(q)
+        || (p.ur && p.ur.includes(q))
+        || (p.lineageId && p.lineageId.toLowerCase().includes(q))
+        || (typeof autoHindiName === 'function' && autoHindiName(p.name).includes(q))
+      ).slice(0, 12);
+      if (!hits.length) { dropEl.hidden = true; return; }
+      dropEl.innerHTML = hits.map(p => `
+        <button type="button" class="search-item" ${attrName}="${escapeHtml(p.uid)}">
+          <span>${escapeHtml(p.name)}</span>
+          <span style="font-size:0.72rem;color:#64748b;margin-left:6px;">${escapeHtml(p.lineageId || ('Gen ' + p.generation))} · ${escapeHtml(p.originBranch || '')}</span>
+        </button>
+      `).join('');
+      dropEl.hidden = false;
+    });
+  };
+
+  wirePicker(inp, drop, 'data-wa-pick', () => {
     pickedLineage = '';
     pickedUid = '';
     if (badge) badge.textContent = '';
-    const q = inp.value.trim().toLowerCase();
-    if (!q || !inds.length) { drop.hidden = true; return; }
-    const hits = inds.filter(p =>
-      p.name.toLowerCase().includes(q)
-      || (p.ur && p.ur.includes(q))
-      || (p.lineageId && p.lineageId.toLowerCase().includes(q))
-      || (typeof autoHindiName === 'function' && autoHindiName(p.name).includes(q))
-    ).slice(0, 12);
-    if (!hits.length) { drop.hidden = true; return; }
-    drop.innerHTML = hits.map(p => `
-      <button type="button" class="search-item" data-wa-pick="${escapeHtml(p.uid)}">
-        <span>${escapeHtml(p.name)}</span>
-        <span style="font-size:0.72rem;color:#64748b;margin-left:6px;">${escapeHtml(p.lineageId || ('Gen ' + p.generation))} · ${escapeHtml(p.originBranch || '')}</span>
-      </button>
-    `).join('');
-    drop.hidden = false;
+  });
+  wirePicker(tInp, tDrop, 'data-wa-target-pick', () => {
+    targetLineage = '';
+    if (tBadge) tBadge.textContent = '';
   });
 
   wrap.addEventListener('click', (e) => {
@@ -2200,8 +2225,19 @@ function openSmartWaPrompt() {
       }
       return;
     }
+    const tPick = e.target.closest('[data-wa-target-pick]');
+    if (tPick) {
+      const p = state.model?.individuals?.[tPick.getAttribute('data-wa-target-pick')];
+      if (p) {
+        tInp.value = p.name;
+        targetLineage = p.lineageId || '';
+        if (tBadge) tBadge.textContent = targetLineage ? `✓ Update For Lineage: ${targetLineage}` : '';
+        tDrop.hidden = true;
+      }
+      return;
+    }
     if (e.target.closest('#waSenderSkipBtn')) {
-      const url = buildSmartWaUrl('', '');
+      const url = buildSmartWaUrl('', '', (tInp?.value || '').trim(), targetLineage);
       wrap.remove();
       window.open(url, '_blank', 'noopener');
     }
@@ -2210,15 +2246,16 @@ function openSmartWaPrompt() {
   wrap.querySelector('#waSenderForm')?.addEventListener('submit', (e) => {
     e.preventDefault();
     const sName = (inp?.value || '').trim();
+    const tName = (tInp?.value || '').trim();
     try {
       localStorage.setItem('jafri_wa_sender', JSON.stringify({ name: sName, lineageId: pickedLineage, uid: pickedUid }));
     } catch {}
-    const url = buildSmartWaUrl(sName, pickedLineage);
+    const url = buildSmartWaUrl(sName, pickedLineage, tName, targetLineage);
     wrap.remove();
     window.open(url, '_blank', 'noopener');
   });
 
-  setTimeout(() => inp?.focus(), 60);
+  setTimeout(() => (saved.name ? tInp : inp)?.focus(), 60);
 }
 
 document.addEventListener('click', (e) => {
