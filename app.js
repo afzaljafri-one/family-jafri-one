@@ -450,13 +450,13 @@ function renderWelcome() {
 
             <div class="shajra-tabs" role="tablist" aria-label="Shajra Preface Sections">
               ${sections.map((s, idx) => `
-                <button type="button" role="tab" aria-selected="${idx === secIdx ? 'true' : 'false'}" class="shajra-tab ${idx === secIdx ? 'active' : ''}" data-shajra-sec="${idx}">
+                <button type="button" id="shajraTab-${idx}" role="tab" aria-selected="${idx === secIdx ? 'true' : 'false'}" aria-controls="shajraPanel" class="shajra-tab ${idx === secIdx ? 'active' : ''}" data-shajra-sec="${idx}">
                   ${escapeHtml(s.label)}
                 </button>
               `).join('')}
             </div>
 
-            <div class="shajra-scroll-body" role="tabpanel"${L === 'ur' && secIdx < 3 ? ' dir="ltr"' : ''}>
+            <div id="shajraPanel" class="shajra-scroll-body" role="tabpanel" aria-labelledby="shajraTab-${secIdx}"${L === 'ur' && secIdx < 3 ? ' dir="ltr"' : ''}>
               ${sections[secIdx].html}
             </div>
 
@@ -911,6 +911,7 @@ function openChaptersDrawer() {
         `).join('')}
       `).join('')}
       <a href="${escapeHtml(ASSET_ROOT)}flowchart/" class="toc-drawer-item flow">🌳 Flowchart (All 733)</a>
+      <a href="${escapeHtml(ASSET_ROOT)}directory/" class="toc-drawer-item flow">📖 A–Z Directory</a>
     </aside>
   `;
   document.body.appendChild(wrap);
@@ -988,6 +989,25 @@ function renderBookTabs() {
     brandArea.addEventListener('click', () => openBook('WELCOME'));
     brandArea.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openBook('WELCOME'); }
+    });
+  }
+  if (!document.body.dataset.shajraTabKeyWired) {
+    document.body.dataset.shajraTabKeyWired = '1';
+    document.addEventListener('keydown', (e) => {
+      if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && e.target.matches?.('.shajra-tab[role="tab"]')) {
+        const tabs = Array.from(document.querySelectorAll('.shajra-tab[role="tab"]'));
+        const cur = tabs.indexOf(e.target);
+        if (cur >= 0 && tabs.length) {
+          e.preventDefault();
+          const next = (cur + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+          const sec = Number(tabs[next].getAttribute('data-shajra-sec'));
+          if (!Number.isNaN(sec)) {
+            state.shajraSec = sec;
+            renderFamilyPage();
+            document.getElementById(`shajraTab-${sec}`)?.focus();
+          }
+        }
+      }
     });
   }
   const tog = document.getElementById('toggleChaptersBtn');

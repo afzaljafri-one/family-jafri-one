@@ -259,6 +259,7 @@ for (const p of canonicalList) {
 
   <footer class="storybook-footer">
     <span>Symbolic Storybook Artwork · Read-Only Family Archive · 466 Canonical People · ₹0 Edition</span>
+    <a href="/directory/" class="admin-footer-btn" style="text-decoration:none;">📖 A–Z Directory</a>
     <span id="lastUpdatedBadge" class="last-updated-pill"></span>
     <button type="button" id="btnAdminAuth" class="admin-footer-btn">🔐 Admin Login</button>
   </footer>
@@ -330,7 +331,7 @@ const dirHtml = `<!DOCTYPE html>
 </head>
 <body>
   <header class="storybook-header">
-    <div class="brand-area">
+    <a href="../" class="brand-area" style="text-decoration:none;">
       <div class="book-emblem" style="padding:0;overflow:hidden;border:none;">
         <img src="../logo.webp?v=${ASSET_VER}" alt="Shajra Khandan-e-Saadat Logo" width="40" height="40" style="width:100%;height:100%;object-fit:contain;display:block;" />
       </div>
@@ -340,7 +341,7 @@ const dirHtml = `<!DOCTYPE html>
           <span class="book-title-sub">(The Jafri Family Tree)</span>
         </div>
       </div>
-    </div>
+    </a>
     <div class="header-controls">
       <a href="../" class="pill-link">← Back to Interactive Tree</a>
     </div>

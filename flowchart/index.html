@@ -290,7 +290,7 @@
       return list;
     }
 
-    function renderColumns() {
+    function renderColumns(scrollRight = true) {
       const wrap = document.getElementById('fcColumnsWrap');
       wrap.innerHTML = columns.map((col, idx) => {
         const cards = col.items.map(uid => {
@@ -357,7 +357,8 @@
           </section>
         `;
       }).join('');
-      wrap.scrollLeft = wrap.scrollWidth;
+      if (scrollRight) wrap.scrollLeft = wrap.scrollWidth;
+      else wrap.scrollLeft = 0;
       const tot = MODEL.meta.canonicalIndividuals;
       document.getElementById('fcStats').textContent = LANG === 'ur'
         ? `${columns.length} کالم کھلے · کل: ${tot}`
@@ -378,7 +379,7 @@
         if (kids.length > 1) break;
         curIdx++;
       }
-      renderColumns();
+      renderColumns(false);
     }
 
     document.getElementById('fcColumnsWrap').addEventListener('click', (e) => {
@@ -393,7 +394,7 @@
         const shortName = MODEL.individuals[uid].name.split('[')[0].trim();
         columns.push({ parentUid: uid, title: `Children of ${shortName}`, items: kids, selectedUid: null });
       }
-      renderColumns();
+      renderColumns(false);
     });
 
     document.getElementById('fcFilters').addEventListener('click', (e) => {
@@ -446,7 +447,7 @@
       if (kids.length) {
         columns.push({ parentUid: targetUid, title: `Children of ${MODEL.individuals[targetUid].name.split('[')[0].trim()}`, items: kids, selectedUid: null });
       }
-      renderColumns();
+      renderColumns(false);
     });
 
     document.querySelectorAll('[data-fc-lang]').forEach(btn => {
