@@ -182,7 +182,7 @@ body.hide-urdu .urdu-block {
 .lang-opt {
   border: none;
   background: transparent;
-  color: #f7e3ab;
+  color: #fff2cc;
   font-size: 0.78rem;
   font-weight: 700;
   padding: 6px 11px;
@@ -1482,7 +1482,7 @@ body.lang-ur .lineage-num {
   background: var(--burgundy-deep);
   color: #e7cf98;
   text-align: center;
-  padding: 10px 12px;
+  padding: 10px 76px 10px 12px;
   font-size: 0.72rem;
   border-top: 1px solid #8b5a1e;
   margin-top: 18px;
@@ -1692,7 +1692,7 @@ body.lang-ur .lineage-num {
 .wa-inline-txt {
   font-size: 0.75rem;
   font-weight: 600;
-  color: #f7e3ab;
+  color: #fff2cc;
   white-space: nowrap;
 }
 .wa-text-mobile, .wa-btn-mobile { display: none; }
@@ -2281,7 +2281,8 @@ body.lang-ur .wa-flow-top { padding-right: 0; padding-left: 28px; }
     font-size: 0.69rem;
   }
   .shajra-scroll-body {
-    max-height: 260px;
+    max-height: none;
+    overflow-y: visible;
     font-size: 0.82rem;
     padding: 10px;
   }

@@ -861,8 +861,9 @@ function openChaptersDrawer() {
   const wrap = document.createElement('div');
   wrap.id = 'chaptersDrawerBackdrop';
   wrap.className = 'toc-drawer-backdrop';
+  const prevFocus = document.activeElement;
   wrap.innerHTML = `
-    <aside class="toc-drawer" role="dialog" aria-label="Shajra Chapters">
+    <aside class="toc-drawer" role="dialog" aria-modal="true" aria-label="Shajra Chapters">
       <div class="toc-drawer-head">
         <span>📖 Shajra Chapters</span>
         <button type="button" class="toc-drawer-close" aria-label="Close">✕</button>
@@ -879,7 +880,34 @@ function openChaptersDrawer() {
     </aside>
   `;
   document.body.appendChild(wrap);
-  const close = () => wrap.remove();
+  const closeBtn = wrap.querySelector('.toc-drawer-close');
+  if (closeBtn) closeBtn.focus();
+  const onKeyDown = (e) => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      close();
+      return;
+    }
+    if (e.key === 'Tab') {
+      const focusables = Array.from(wrap.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])'));
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  };
+  const close = () => {
+    document.removeEventListener('keydown', onKeyDown);
+    wrap.remove();
+    if (prevFocus && typeof prevFocus.focus === 'function') prevFocus.focus();
+  };
+  document.addEventListener('keydown', onKeyDown);
   wrap.addEventListener('click', (e) => {
     if (e.target === wrap || e.target.closest('.toc-drawer-close')) { close(); return; }
     const btn = e.target.closest('[data-drawer-book]');
@@ -2226,16 +2254,27 @@ function scheduleWhatsAppPopup() {
       </div>
     `;
     document.body.appendChild(wrap);
+    const closeWa = () => {
+      document.removeEventListener('keydown', onWaKey);
+      wrap.remove();
+    };
+    const onWaKey = (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeWa();
+      }
+    };
+    document.addEventListener('keydown', onWaKey);
     wrap.addEventListener('click', (e) => {
       const cta = e.target.closest('.wa-cta-btn');
       if (cta) {
         e.preventDefault();
-        wrap.remove();
+        closeWa();
         openSmartWaPrompt();
         return;
       }
       if (e.target === wrap || e.target.closest('[data-close-wa]')) {
-        wrap.remove();
+        closeWa();
       }
     });
   }, 30000);
