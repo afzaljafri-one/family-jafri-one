@@ -1,0 +1,21 @@
+{
+  "name": "Shajra Khandan-e-Saadat (The Jafri Family Tree)",
+  "short_name": "Jafri Shajra",
+  "description": "Interactive heritage archive preserving Shajra Khandan-e-Saadat (The Jafri Family Tree).",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f1e4",
+  "theme_color": "#09172e",
+  "icons": [
+    {
+      "src": "/favicon-192x192.png?v=20261215f",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png?v=20261215f",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

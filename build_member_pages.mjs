@@ -3,7 +3,7 @@ import path from 'path';
 
 const ROOT = '/Users/afzaljafri/.gemini/antigravity/scratch/family-jafri-one';
 const MODEL_PATH = path.join(ROOT, 'storybook-model.json');
-const ASSET_VER = '20261217z2';
+const ASSET_VER = '20261221a';
 
 const model = JSON.parse(fs.readFileSync(MODEL_PATH, 'utf8'));
 
@@ -293,11 +293,11 @@ const dirHtml = `<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A–Z Family Directory (466 Members) — Shajra Khandan-e-Saadat</title>
+  <title>A–Z Family Directory (733 Members) — Shajra Khandan-e-Saadat</title>
   <meta name="description" content="Complete A–Z directory of all 466 documented members of Shajra Khandan-e-Saadat (The Jafri Family Tree) with direct links to every profile." />
   <link rel="canonical" href="https://family.jafri.one/directory/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="A–Z Family Directory (466 Members) — Shajra Khandan-e-Saadat" />
+  <meta property="og:title" content="A–Z Family Directory (733 Members) — Shajra Khandan-e-Saadat" />
   <meta property="og:description" content="Browse all 466 documented Jafri family members alphabetically." />
   <meta property="og:url" content="https://family.jafri.one/directory/" />
   <meta property="og:image" content="https://family.jafri.one/og-preview.jpg" />

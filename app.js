@@ -450,13 +450,13 @@ function renderWelcome() {
 
             <div class="shajra-tabs" role="tablist" aria-label="Shajra Preface Sections">
               ${sections.map((s, idx) => `
-                <button type="button" class="shajra-tab ${idx === secIdx ? 'active' : ''}" data-shajra-sec="${idx}">
+                <button type="button" role="tab" aria-selected="${idx === secIdx ? 'true' : 'false'}" class="shajra-tab ${idx === secIdx ? 'active' : ''}" data-shajra-sec="${idx}">
                   ${escapeHtml(s.label)}
                 </button>
               `).join('')}
             </div>
 
-            <div class="shajra-scroll-body">
+            <div class="shajra-scroll-body" role="tabpanel"${L === 'ur' && secIdx < 3 ? ' dir="ltr"' : ''}>
               ${sections[secIdx].html}
             </div>
 
@@ -844,6 +844,41 @@ function renderFamilyPage() {
   `;
 }
 
+function attachModalA11y(wrap, onClose) {
+  const prevFocus = document.activeElement;
+  const focusables = () => Array.from(wrap.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+  const onKeyDown = (e) => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      close();
+      return;
+    }
+    if (e.key === 'Tab') {
+      const items = focusables();
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (!wrap.contains(document.activeElement) || (e.shiftKey && document.activeElement === first)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  };
+  const close = () => {
+    document.removeEventListener('keydown', onKeyDown);
+    if (typeof onClose === 'function') onClose();
+    else wrap.remove();
+    if (prevFocus && typeof prevFocus.focus === 'function') prevFocus.focus();
+  };
+  document.addEventListener('keydown', onKeyDown);
+  const firstItem = focusables()[0];
+  if (firstItem) firstItem.focus();
+  return close;
+}
+
 function openChaptersDrawer() {
   if (document.getElementById('chaptersDrawerBackdrop')) return;
   const tabDict = t(state.lang, 'tabs');
@@ -861,7 +896,6 @@ function openChaptersDrawer() {
   const wrap = document.createElement('div');
   wrap.id = 'chaptersDrawerBackdrop';
   wrap.className = 'toc-drawer-backdrop';
-  const prevFocus = document.activeElement;
   wrap.innerHTML = `
     <aside class="toc-drawer" role="dialog" aria-modal="true" aria-label="Shajra Chapters">
       <div class="toc-drawer-head">
@@ -876,38 +910,11 @@ function openChaptersDrawer() {
           </button>
         `).join('')}
       `).join('')}
-      <a href="${escapeHtml(BASE_PATH)}flowchart/" class="toc-drawer-item flow">🌳 Flowchart (All 733)</a>
+      <a href="${escapeHtml(ASSET_ROOT)}flowchart/" class="toc-drawer-item flow">🌳 Flowchart (All 733)</a>
     </aside>
   `;
   document.body.appendChild(wrap);
-  const closeBtn = wrap.querySelector('.toc-drawer-close');
-  if (closeBtn) closeBtn.focus();
-  const onKeyDown = (e) => {
-    if (e.key === 'Escape') {
-      e.preventDefault();
-      close();
-      return;
-    }
-    if (e.key === 'Tab') {
-      const focusables = Array.from(wrap.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])'));
-      if (!focusables.length) return;
-      const first = focusables[0];
-      const last = focusables[focusables.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    }
-  };
-  const close = () => {
-    document.removeEventListener('keydown', onKeyDown);
-    wrap.remove();
-    if (prevFocus && typeof prevFocus.focus === 'function') prevFocus.focus();
-  };
-  document.addEventListener('keydown', onKeyDown);
+  const close = attachModalA11y(wrap);
   wrap.addEventListener('click', (e) => {
     if (e.target === wrap || e.target.closest('.toc-drawer-close')) { close(); return; }
     const btn = e.target.closest('[data-drawer-book]');
@@ -960,7 +967,7 @@ function renderBookTabs() {
           <span class="tab-label-mobile">${escapeHtml(flags + (td.mobile || td.label))}</span>
         </span>
       </div>
-      <a href="${escapeHtml(BASE_PATH)}flowchart/" class="toc-flow-btn">
+      <a href="${escapeHtml(ASSET_ROOT)}flowchart/" class="toc-flow-btn">
         <span class="tab-label-desktop">🌳 Flowchart (All 733)</span>
         <span class="tab-label-mobile">🌳 733</span>
       </a>
@@ -1058,7 +1065,7 @@ function jumpToPerson(uid, opts = { pushUrl: true }) {
     document.title = `${p.name}${p.lineageId ? ` · ${p.lineageId}` : ''} — Shajra Khandan-e-Saadat`;
   }
   renderFamilyPage();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({ top: 0, behavior: 'auto' });
 }
 
 function buildBookOrders() {
@@ -1549,8 +1556,9 @@ function openAdminModal(mode) {
     });
   }
 
+  const closeAdmin = attachModalA11y(wrap);
   wrap.addEventListener('click', (e) => {
-    if (e.target === wrap || e.target.closest('[data-close-modal]')) wrap.remove();
+    if (e.target === wrap || e.target.closest('[data-close-modal]')) closeAdmin();
   });
 }
 
@@ -1908,7 +1916,7 @@ function openPublicSubmitModal() {
     if (activeType === 'photo') {
       extraFields = `
         <div class="admin-field">
-          <label>${escapeHtml(t(L, 'subPhotoLbl'))}</label>
+          <label for="pubPhotoFile">${escapeHtml(t(L, 'subPhotoLbl'))}</label>
           <input type="file" id="pubPhotoFile" accept="image/jpeg,image/png,image/webp" required />
         </div>
       `;
@@ -2106,9 +2114,10 @@ function openPublicSubmitModal() {
     });
   };
 
+  let closeWaFlow = () => wrap.remove();
   wrap.addEventListener('click', (e) => {
     if (e.target === wrap || e.target.closest('[data-close-waflow]')) {
-      wrap.remove();
+      closeWaFlow();
       return;
     }
     const tpBtn = e.target.closest('[data-pub-type]');
@@ -2126,6 +2135,7 @@ function openPublicSubmitModal() {
 
   renderModal();
   document.body.appendChild(wrap);
+  closeWaFlow = attachModalA11y(wrap);
 }
 
 async function openPendingQueueModal() {
@@ -2254,17 +2264,7 @@ function scheduleWhatsAppPopup() {
       </div>
     `;
     document.body.appendChild(wrap);
-    const closeWa = () => {
-      document.removeEventListener('keydown', onWaKey);
-      wrap.remove();
-    };
-    const onWaKey = (e) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        closeWa();
-      }
-    };
-    document.addEventListener('keydown', onWaKey);
+    const closeWa = attachModalA11y(wrap);
     wrap.addEventListener('click', (e) => {
       const cta = e.target.closest('.wa-cta-btn');
       if (cta) {

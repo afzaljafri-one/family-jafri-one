@@ -10,7 +10,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=20261215f" />
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png?v=20261215f" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261215f" />
-  <link rel="stylesheet" href="../styles.css?v=20261217z2" />
+  <link rel="stylesheet" href="../styles.css?v=20261221a" />
+  <link rel="manifest" href="/manifest.webmanifest" />
   <style>
     html, body { margin: 0; height: 100%; overflow: hidden; background: #fbf7ee; color: #1e293b; font-family: Inter, system-ui, sans-serif; }
     .fc-shell { display: flex; flex-direction: column; height: 100vh; }
@@ -458,7 +459,7 @@
     });
 
     applyFcLang();
-    fetch('../storybook-model.json?v=20261215t')
+    fetch('../storybook-model.json?v=20261215u')
       .then(r => r.json())
       .then(data => {
         MODEL = data;
