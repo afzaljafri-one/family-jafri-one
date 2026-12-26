@@ -438,6 +438,32 @@ function renderWelcome() {
   const tabDict = t(L, 'tabs');
 
   document.getElementById('storybookPage').innerHTML = `
+    <div class="mobile-home-hero" aria-label="Quick Branch Shortcuts">
+      <div class="mobile-home-hero-title">Find Yourself in the Family Tree</div>
+      <div class="mobile-home-hero-sub">733 Members · Tap a branch or search above</div>
+      <div class="mobile-branch-grid">
+        <button type="button" class="mobile-branch-tile" data-mobile-book="ORIGINS">
+          <span>📜 Origins</span>
+          <span>Hazrat Ali → Ibraheem</span>
+        </button>
+        <button type="button" class="mobile-branch-tile" data-mobile-book="BRANCH_A">
+          <span>🔴 Branch A</span>
+          <span>Syed Sarfaraz Ali</span>
+        </button>
+        <button type="button" class="mobile-branch-tile" data-mobile-book="BRANCH_B">
+          <span>🟢 Branch B</span>
+          <span>Syed Asad Ali</span>
+        </button>
+        <button type="button" class="mobile-branch-tile" data-mobile-book="BRANCH_C">
+          <span>🟠 Branch C</span>
+          <span>Aleemun-nisa</span>
+        </button>
+      </div>
+      <a href="${escapeHtml(BASE_PATH)}flowchart/" class="mobile-flow-tile">
+        <span>🌳 Open Interactive Flowchart (733)</span>
+        <span>→</span>
+      </a>
+    </div>
     <div class="illuminated-book-shell">
       <div class="illuminated-spread">
         <section class="book-leaf left-leaf">
@@ -980,6 +1006,7 @@ function renderBookTabs() {
       openBook('WELCOME');
     });
   }
+  ensureMobileBottomNav();
   const brandArea = document.querySelector('.brand-area');
   if (brandArea && !brandArea.dataset.homeWired) {
     brandArea.dataset.homeWired = '1';
@@ -2503,7 +2530,51 @@ function openSmartWaPrompt() {
   setTimeout(() => (saved.name ? tInp : inp)?.focus(), 60);
 }
 
+function ensureMobileBottomNav() {
+  let nav = document.getElementById('mobileBottomNav');
+  const L = state.lang;
+  const lblHome = L === 'ur' ? 'ہوم' : (L === 'hi' ? 'होम' : 'Home');
+  const lblMenu = L === 'ur' ? 'فہرست' : (L === 'hi' ? 'मेनू' : 'Menu');
+  const lblTree = L === 'ur' ? 'فلو چارٹ' : (L === 'hi' ? 'फ़्लोचार्ट' : 'Flowchart');
+  const lblUpd = L === 'ur' ? 'اپ ڈیٹ' : (L === 'hi' ? 'अपडेट' : 'Update');
+  if (!nav) {
+    nav = document.createElement('nav');
+    nav.id = 'mobileBottomNav';
+    nav.className = 'mobile-bottom-nav';
+    nav.setAttribute('aria-label', 'Mobile Navigation');
+    document.body.appendChild(nav);
+  }
+  nav.innerHTML = `
+    <button type="button" class="mbn-btn ${state.activeBook === 'WELCOME' ? 'active' : ''}" data-mbn="home">
+      <span class="mbn-ico">🏠</span><span>${escapeHtml(lblHome)}</span>
+    </button>
+    <button type="button" class="mbn-btn" data-mbn="menu">
+      <span class="mbn-ico">☰</span><span>${escapeHtml(lblMenu)}</span>
+    </button>
+    <a href="${escapeHtml(BASE_PATH)}flowchart/" class="mbn-btn">
+      <span class="mbn-ico">🌳</span><span>${escapeHtml(lblTree)}</span>
+    </a>
+    <button type="button" class="mbn-btn" data-mbn="update">
+      <span class="mbn-ico">✏️</span><span>${escapeHtml(lblUpd)}</span>
+    </button>
+  `;
+}
+
 document.addEventListener('click', (e) => {
+  const mb = e.target.closest('[data-mobile-book]');
+  if (mb) {
+    openBook(mb.getAttribute('data-mobile-book'));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  const mbn = e.target.closest('[data-mbn]');
+  if (mbn) {
+    const act = mbn.getAttribute('data-mbn');
+    if (act === 'home') { openBook('WELCOME'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    else if (act === 'menu') openChaptersDrawer();
+    else if (act === 'update') openPublicSubmitModal();
+    return;
+  }
   const floatBtn = e.target.closest('.whatsapp-float, .sub-wa-alt');
   if (!floatBtn) return;
   e.preventDefault();
